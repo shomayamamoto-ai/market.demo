@@ -545,3 +545,12 @@ test("3Dの地図:ます目の人口の合計は国勢調査に近く、外国�
   for (const p of ["東京都", "京都府", "北海道"]) assert.ok(Math.abs(byPref[p] / IBD.prefs[p].nights["2025"] - 1) < 0.01, p);
   assert.ok(PG.check.corr > 0.9);
 });
+
+import { shrink } from "../public/js/shrink.js";
+test("ステルス値上げの村:正直な店が先につぶれ、2つのルールで残る。チキンレースでは中身と満足が大きく下がる", () => {
+  const f = (k) => trial(shrink, shrink.presets[k].rules, 6, 1, 36).summary;
+  const a = f("honest"), b = f("race"), d = f("rules");
+  assert.ok(a.honestFirst > 0.8, `${a.honestFirst}`);
+  assert.ok(b.content < 0.65 && b.satisfaction < 0.6);
+  assert.ok(d.bustHonest < 0.5 && d.satisfaction > 0.85 && d.shareHonest > 0.5);
+});

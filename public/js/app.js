@@ -43,6 +43,7 @@ import ELECTIONS from "./election-data.js";
 import { regime } from "./regime.js";
 import { elders } from "./elders.js";
 import { maker } from "./maker.js";
+import { shrink } from "./shrink.js";
 import { persist } from "./persist.js";
 import { queue, spreadModel, schelling, newsvendor, laffer } from "./theory.js";
 import { threshold, tournament, commons, split } from "./experiments.js";
@@ -182,7 +183,7 @@ const NAV = [
   { key: "experiment", label: "実験と比べる", tabs: [] },
   { key: "source", label: "精度と出典", tabs: [["score", "精度の成績表"], ["source", "出典と仮定"]] },
 ];
-const LABS = [economy, labor, maker, town, island, council, regime, elders, climb, persist];
+const LABS = [economy, labor, maker, shrink, town, island, council, regime, elders, climb, persist];
 const THEORY_LABS = [queue, spreadModel, schelling, newsvendor, laffer];
 const EXPERIMENT_LABS = [commons, split, tournament, threshold];
 function buildNav() {
