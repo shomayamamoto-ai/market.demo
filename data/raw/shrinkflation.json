@@ -1,0 +1,1222 @@
+{
+ "meta": {
+  "generated": "2026-11-28",
+  "by": "Claude subagent",
+  "note": "verified=True: numbers read from downloaded documents (page given). 'derived': agent computation on official raw data. 'unverified': from memory/request text; source host not allowed or not fetched.",
+  "download_dir": "/tmp/claude-0/-home-user-market-demo/58797c3c-dab0-558e-9c19-020f9abfe635/scratchpad/shrink_dl",
+  "scripts_dir": "/tmp/claude-0/-home-user-market-demo/58797c3c-dab0-558e-9c19-020f9abfe635/scratchpad/shrink_work"
+ },
+ "series": {
+  "jp_cpi_spec_revisions_package_size_2001_2026": {
+   "desc": "小売物価統計調査（CPIの価格調査）基本銘柄の新旧対照表（2001-2026, 2,184件）から、新旧銘柄の『◯g/mL/枚…入り』表記を機械抽出し容量変化を判定（自作集計）。down/up=容量比<0.995/>1.005。pure_*=数量以外の銘柄記述がほぼ同一（difflib類似度>=0.9）=同一商品の容量変更に近いもの。pure_down_unitpriced=調査単位が100g/1kg等の単位当たり価格の品目（容量変更が自動的に指数へ反映）。",
+   "source": "https://www.stat.go.jp/data/kouri/doukou/zuhyou/shinkyu.xlsx",
+   "source_page": "/data/kouri/doukou/3.html#meigara",
+   "verified": "derived (official raw data; classification is heuristic by this agent; scripts in shrink_work/parse_shinkyu.py, classify.py, agg.py)",
+   "caveats": "CPI調査銘柄（数百品目・代表銘柄）のみ。容量表記のない銘柄（約73%）は判定外。銘柄改正はブランド変更・規格幅変更を含むため、down件数は『実質値上げ』の上限寄り、pure_downは下限寄り。価格変化は含まない。",
+   "by_period": {
+    "2001-2012": {
+     "revisions": 1096,
+     "comparable": 299,
+     "down": 77,
+     "up": 62,
+     "share_down_of_comparable": 0.258,
+     "pure_down": 31,
+     "pure_up": 26,
+     "median_cut_pure_down_pct": -10.0,
+     "mean_cut_pure_down_pct": -10.9,
+     "median_cut_all_down_pct": -10.0,
+     "down_to_up_ratio": 1.24
+    },
+    "2013-2020": {
+     "revisions": 718,
+     "comparable": 190,
+     "down": 53,
+     "up": 35,
+     "share_down_of_comparable": 0.279,
+     "pure_down": 28,
+     "pure_up": 22,
+     "median_cut_pure_down_pct": -9.5,
+     "mean_cut_pure_down_pct": -11.5,
+     "median_cut_all_down_pct": -10.0,
+     "down_to_up_ratio": 1.51
+    },
+    "2021-2026": {
+     "revisions": 370,
+     "comparable": 102,
+     "down": 41,
+     "up": 16,
+     "share_down_of_comparable": 0.402,
+     "pure_down": 28,
+     "pure_up": 7,
+     "median_cut_pure_down_pct": -5.9,
+     "mean_cut_pure_down_pct": -8.2,
+     "median_cut_all_down_pct": -9.1,
+     "down_to_up_ratio": 2.56
+    },
+    "all": {
+     "revisions": 2184,
+     "comparable": 591,
+     "down": 171,
+     "up": 113,
+     "share_down_of_comparable": 0.289,
+     "pure_down": 87,
+     "pure_up": 55,
+     "median_cut_pure_down_pct": -8.6,
+     "mean_cut_pure_down_pct": -10.2,
+     "median_cut_all_down_pct": -10.0,
+     "down_to_up_ratio": 1.51
+    }
+   },
+   "by_year": {
+    "2001": {
+     "revisions": 90,
+     "comparable": 18,
+     "down": 7,
+     "up": 2,
+     "pure_down": 0,
+     "pure_up": 1,
+     "pure_down_pkgpriced": 0,
+     "pure_down_unitpriced": 0,
+     "food_pure_down": 0,
+     "mean_size_change_pct_pure_down": null,
+     "example_items_pure_down": []
+    },
+    "2002": {
+     "revisions": 103,
+     "comparable": 26,
+     "down": 7,
+     "up": 8,
+     "pure_down": 2,
+     "pure_up": 3,
+     "pure_down_pkgpriced": 2,
+     "pure_down_unitpriced": 0,
+     "food_pure_down": 0,
+     "mean_size_change_pct_pure_down": -15.6,
+     "example_items_pure_down": [
+      "ビタミン剤 -25.0%",
+      "胃 腸 薬 -6.2%"
+     ]
+    },
+    "2003": {
+     "revisions": 64,
+     "comparable": 18,
+     "down": 1,
+     "up": 6,
+     "pure_down": 0,
+     "pure_up": 2,
+     "pure_down_pkgpriced": 0,
+     "pure_down_unitpriced": 0,
+     "food_pure_down": 0,
+     "mean_size_change_pct_pure_down": null,
+     "example_items_pure_down": []
+    },
+    "2004": {
+     "revisions": 65,
+     "comparable": 23,
+     "down": 5,
+     "up": 3,
+     "pure_down": 2,
+     "pure_up": 2,
+     "pure_down_pkgpriced": 2,
+     "pure_down_unitpriced": 0,
+     "food_pure_down": 1,
+     "mean_size_change_pct_pure_down": -9.0,
+     "example_items_pure_down": [
+      "スイートコーン缶詰 -10.3%",
+      "ファンデーション -7.7%"
+     ]
+    },
+    "2005": {
+     "revisions": 80,
+     "comparable": 19,
+     "down": 6,
+     "up": 4,
+     "pure_down": 2,
+     "pure_up": 0,
+     "pure_down_pkgpriced": 2,
+     "pure_down_unitpriced": 0,
+     "food_pure_down": 1,
+     "mean_size_change_pct_pure_down": -4.1,
+     "example_items_pure_down": [
+      "即席スープ -5.0%",
+      "紙おむつ -3.1%"
+     ]
+    },
+    "2006": {
+     "revisions": 76,
+     "comparable": 15,
+     "down": 8,
+     "up": 3,
+     "pure_down": 1,
+     "pure_up": 2,
+     "pure_down_pkgpriced": 1,
+     "pure_down_unitpriced": 0,
+     "food_pure_down": 0,
+     "mean_size_change_pct_pure_down": -11.1,
+     "example_items_pure_down": [
+      "台所用洗剤 -11.1%"
+     ]
+    },
+    "2007": {
+     "revisions": 100,
+     "comparable": 24,
+     "down": 7,
+     "up": 6,
+     "pure_down": 3,
+     "pure_up": 1,
+     "pure_down_pkgpriced": 1,
+     "pure_down_unitpriced": 2,
+     "food_pure_down": 2,
+     "mean_size_change_pct_pure_down": -7.4,
+     "example_items_pure_down": [
+      "紙おむつ -4.8%",
+      "ポテトチップス -12.5%",
+      "冷凍調理ピラフ -5.0%"
+     ]
+    },
+    "2008": {
+     "revisions": 100,
+     "comparable": 36,
+     "down": 8,
+     "up": 11,
+     "pure_down": 3,
+     "pure_up": 7,
+     "pure_down_pkgpriced": 3,
+     "pure_down_unitpriced": 0,
+     "food_pure_down": 3,
+     "mean_size_change_pct_pure_down": -13.2,
+     "example_items_pure_down": [
+      "粉ミルク -8.6%",
+      "チーズ -20.0%",
+      "マーガリン -11.1%"
+     ]
+    },
+    "2009": {
+     "revisions": 61,
+     "comparable": 31,
+     "down": 11,
+     "up": 8,
+     "pure_down": 8,
+     "pure_up": 4,
+     "pure_down_pkgpriced": 5,
+     "pure_down_unitpriced": 3,
+     "food_pure_down": 7,
+     "mean_size_change_pct_pure_down": -14.7,
+     "example_items_pure_down": [
+      "牛乳 -10.0%",
+      "冷凍調理ピラフ -2.1%",
+      "マーガリン -20.0%",
+      "ポテトチップス -11.4%",
+      "みそ -25.0%",
+      "即席スープ -26.5%",
+      "ペットフード -12.0%",
+      "ヨーグルト -10.5%"
+     ]
+    },
+    "2010": {
+     "revisions": 173,
+     "comparable": 41,
+     "down": 9,
+     "up": 2,
+     "pure_down": 4,
+     "pure_up": 1,
+     "pure_down_pkgpriced": 4,
+     "pure_down_unitpriced": 0,
+     "food_pure_down": 3,
+     "mean_size_change_pct_pure_down": -11.2,
+     "example_items_pure_down": [
+      "ゼリー -20.5%",
+      "ジャム -2.9%",
+      "カレールウ -4.8%",
+      "生理用ナプキン -16.7%"
+     ]
+    },
+    "2011": {
+     "revisions": 65,
+     "comparable": 26,
+     "down": 3,
+     "up": 6,
+     "pure_down": 1,
+     "pure_up": 2,
+     "pure_down_pkgpriced": 1,
+     "pure_down_unitpriced": 0,
+     "food_pure_down": 0,
+     "mean_size_change_pct_pure_down": -4.8,
+     "example_items_pure_down": [
+      "ボディーソープ -4.8%"
+     ]
+    },
+    "2012": {
+     "revisions": 119,
+     "comparable": 22,
+     "down": 5,
+     "up": 3,
+     "pure_down": 5,
+     "pure_up": 1,
+     "pure_down_pkgpriced": 4,
+     "pure_down_unitpriced": 1,
+     "food_pure_down": 3,
+     "mean_size_change_pct_pure_down": -8.0,
+     "example_items_pure_down": [
+      "乳酸菌飲料 -14.5%",
+      "即席スープ -8.3%",
+      "台所用洗剤 -4.8%",
+      "漢方薬 -6.7%",
+      "粉ミルク -5.9%"
+     ]
+    },
+    "2013": {
+     "revisions": 89,
+     "comparable": 27,
+     "down": 8,
+     "up": 7,
+     "pure_down": 5,
+     "pure_up": 3,
+     "pure_down_pkgpriced": 3,
+     "pure_down_unitpriced": 2,
+     "food_pure_down": 3,
+     "mean_size_change_pct_pure_down": -9.4,
+     "example_items_pure_down": [
+      "シャンプー -4.9%",
+      "ヘアコンディショナー -4.9%",
+      "かつお節 -16.7%",
+      "混ぜごはんのもと -10.5%",
+      "マヨネーズ -10.0%"
+     ]
+    },
+    "2014": {
+     "revisions": 104,
+     "comparable": 35,
+     "down": 10,
+     "up": 6,
+     "pure_down": 4,
+     "pure_up": 4,
+     "pure_down_pkgpriced": 4,
+     "pure_down_unitpriced": 0,
+     "food_pure_down": 3,
+     "mean_size_change_pct_pure_down": -12.0,
+     "example_items_pure_down": [
+      "ドレッシング -11.8%",
+      "ペットフード -15.0%",
+      "アイスクリーム -8.3%",
+      "混ぜごはんのもと -13.0%"
+     ]
+    },
+    "2015": {
+     "revisions": 98,
+     "comparable": 25,
+     "down": 10,
+     "up": 3,
+     "pure_down": 7,
+     "pure_up": 3,
+     "pure_down_pkgpriced": 3,
+     "pure_down_unitpriced": 4,
+     "food_pure_down": 4,
+     "mean_size_change_pct_pure_down": -12.9,
+     "example_items_pure_down": [
+      "生中華めん -33.3%",
+      "冷凍調理ハンバーグ -14.3%",
+      "ファンデーション（カウンセリング） -8.0%",
+      "洗濯用洗剤 -10.5%",
+      "ボディーソープ -5.0%",
+      "ふりかけ -6.5%",
+      "ビスケット -12.5%"
+     ]
+    },
+    "2016": {
+     "revisions": 226,
+     "comparable": 44,
+     "down": 4,
+     "up": 3,
+     "pure_down": 1,
+     "pure_up": 2,
+     "pure_down_pkgpriced": 1,
+     "pure_down_unitpriced": 0,
+     "food_pure_down": 1,
+     "mean_size_change_pct_pure_down": -9.1,
+     "example_items_pure_down": [
+      "ジャム -9.1%"
+     ]
+    },
+    "2017": {
+     "revisions": 58,
+     "comparable": 19,
+     "down": 10,
+     "up": 6,
+     "pure_down": 5,
+     "pure_up": 4,
+     "pure_down_pkgpriced": 2,
+     "pure_down_unitpriced": 3,
+     "food_pure_down": 2,
+     "mean_size_change_pct_pure_down": -17.6,
+     "example_items_pure_down": [
+      "ペットフード -56.2%",
+      "果実飲料 -5.0%",
+      "ボディーソープ -10.5%",
+      "インスタントコーヒー -10.5%",
+      "洗濯用洗剤 -5.6%"
+     ]
+    },
+    "2018": {
+     "revisions": 38,
+     "comparable": 21,
+     "down": 5,
+     "up": 4,
+     "pure_down": 3,
+     "pure_up": 3,
+     "pure_down_pkgpriced": 2,
+     "pure_down_unitpriced": 1,
+     "food_pure_down": 1,
+     "mean_size_change_pct_pure_down": -9.2,
+     "example_items_pure_down": [
+      "乳液（カウンセリング） -15.4%",
+      "ヨーグルト -5.9%",
+      "漢方薬 -6.2%"
+     ]
+    },
+    "2019": {
+     "revisions": 59,
+     "comparable": 8,
+     "down": 1,
+     "up": 3,
+     "pure_down": 1,
+     "pure_up": 1,
+     "pure_down_pkgpriced": 1,
+     "pure_down_unitpriced": 0,
+     "food_pure_down": 0,
+     "mean_size_change_pct_pure_down": -2.4,
+     "example_items_pure_down": [
+      "口紅（カウンセリング） -2.4%"
+     ]
+    },
+    "2020": {
+     "revisions": 46,
+     "comparable": 11,
+     "down": 5,
+     "up": 3,
+     "pure_down": 2,
+     "pure_up": 2,
+     "pure_down_pkgpriced": 0,
+     "pure_down_unitpriced": 2,
+     "food_pure_down": 0,
+     "mean_size_change_pct_pure_down": -5.0,
+     "example_items_pure_down": [
+      "柔軟仕上剤 -7.9%",
+      "洗濯用洗剤 -2.0%"
+     ]
+    },
+    "2021": {
+     "revisions": 38,
+     "comparable": 13,
+     "down": 8,
+     "up": 0,
+     "pure_down": 5,
+     "pure_up": 0,
+     "pure_down_pkgpriced": 2,
+     "pure_down_unitpriced": 3,
+     "food_pure_down": 4,
+     "mean_size_change_pct_pure_down": -10.0,
+     "example_items_pure_down": [
+      "柔軟仕上剤 -14.0%",
+      "炭酸飲料 -15.0%",
+      "混ぜごはんのもと -8.7%",
+      "紅茶 -9.1%",
+      "シリアル -3.1%"
+     ]
+    },
+    "2022": {
+     "revisions": 35,
+     "comparable": 12,
+     "down": 5,
+     "up": 2,
+     "pure_down": 2,
+     "pure_up": 1,
+     "pure_down_pkgpriced": 0,
+     "pure_down_unitpriced": 2,
+     "food_pure_down": 1,
+     "mean_size_change_pct_pure_down": -3.8,
+     "example_items_pure_down": [
+      "柔軟仕上剤 -2.5%",
+      "焼豚 -5.0%"
+     ]
+    },
+    "2023": {
+     "revisions": 26,
+     "comparable": 14,
+     "down": 4,
+     "up": 1,
+     "pure_down": 3,
+     "pure_up": 1,
+     "pure_down_pkgpriced": 2,
+     "pure_down_unitpriced": 1,
+     "food_pure_down": 2,
+     "mean_size_change_pct_pure_down": -11.8,
+     "example_items_pure_down": [
+      "かつお節 -20.0%",
+      "コーヒー豆 -11.5%",
+      "台所用洗剤 -3.9%"
+     ]
+    },
+    "2024": {
+     "revisions": 47,
+     "comparable": 19,
+     "down": 12,
+     "up": 3,
+     "pure_down": 7,
+     "pure_up": 2,
+     "pure_down_pkgpriced": 1,
+     "pure_down_unitpriced": 6,
+     "food_pure_down": 4,
+     "mean_size_change_pct_pure_down": -6.9,
+     "example_items_pure_down": [
+      "マヨネーズ -5.6%",
+      "ふりかけ -10.3%",
+      "洗濯用洗剤 -19.0%",
+      "柔軟仕上剤 -5.1%",
+      "茶飲料 -2.1%",
+      "コーヒー飲料 -2.6%",
+      "ペットトイレ用品 -3.8%"
+     ]
+    },
+    "2025": {
+     "revisions": 103,
+     "comparable": 24,
+     "down": 7,
+     "up": 6,
+     "pure_down": 7,
+     "pure_up": 1,
+     "pure_down_pkgpriced": 4,
+     "pure_down_unitpriced": 3,
+     "food_pure_down": 3,
+     "mean_size_change_pct_pure_down": -8.1,
+     "example_items_pure_down": [
+      "シリアル -3.2%",
+      "ペットフード -14.3%",
+      "シャンプー -5.9%",
+      "ヘアコンディショナー -5.9%",
+      "焼豚 -3.5%",
+      "ポテトチップス -18.1%",
+      "ボディーソープ -5.9%"
+     ]
+    },
+    "2026": {
+     "revisions": 121,
+     "comparable": 20,
+     "down": 5,
+     "up": 4,
+     "pure_down": 4,
+     "pure_up": 2,
+     "pure_down_pkgpriced": 2,
+     "pure_down_unitpriced": 2,
+     "food_pure_down": 3,
+     "mean_size_change_pct_pure_down": -7.9,
+     "example_items_pure_down": [
+      "粉ミルク -2.5%",
+      "コーヒー豆 -14.8%",
+      "冷凍調理ハンバーグ -9.1%",
+      "入浴剤 -5.0%"
+     ]
+    }
+   }
+  },
+  "jp_cpi_headline_yoy_pct": {
+   "source": "https://www.stat.go.jp/data/cpi/sokuhou/nen/pdf/zen-n.pdf",
+   "page": "p.5 表7/表8 (2025年平均)",
+   "verified": true,
+   "総合": {
+    "2013": 0.4,
+    "2014": 2.7,
+    "2015": 0.8,
+    "2016": -0.1,
+    "2017": 0.5,
+    "2018": 1.0,
+    "2019": 0.5,
+    "2020": 0.0,
+    "2021": -0.2,
+    "2022": 2.5,
+    "2023": 3.2,
+    "2024": 2.7,
+    "2025": 3.2
+   },
+   "食料": {
+    "2024": 4.3,
+    "2025": 6.8
+   },
+   "生鮮食品を除く食料": {
+    "2024": 3.8,
+    "2025": 7.0
+   },
+   "生鮮食品": {
+    "2024": 7.0,
+    "2025": 5.6
+   },
+   "2025_contributors": {
+    "穀類": 21.9,
+    "うるち米（コシヒカリを除く）": 67.2,
+    "菓子類": 8.9,
+    "チョコレート": 35.7,
+    "コーヒー豆": 39.8
+   }
+  },
+  "jp_wages_2025": {
+   "source": "https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r07/25cr/dl/pdf25cr.pdf",
+   "page": "p.1 概況",
+   "verified": true,
+   "nominal_total_cash_earnings_yoy_pct": 2.3,
+   "real_wage_yoy_pct_cpi_ex_imputed_rent": -1.3,
+   "cpi_ex_imputed_rent_yoy_pct": 3.7,
+   "real_wage_yoy_pct_cpi_total": -0.8,
+   "food_cpi_minus_nominal_wage_gap_pt": 4.5
+  },
+  "jp_boj_household_survey_2026_09": {
+   "source": "https://www.boj.or.jp/research/o_survey/data/ishiki2610.pdf",
+   "page": "Q12/Q12-a/Q13 (集計表, PDF p.33; 本文 p.15)",
+   "verified": true,
+   "price_up_vs_1y_ago_pct": 95.5,
+   "of_which_'troublesome'_pct": 84.9,
+   "of_which_'desirable'_pct": 3.1,
+   "neutral_pct": 11.8,
+   "perceived_inflation_mean_pct": 16.2,
+   "prev_survey_troublesome_pct": 86.2,
+   "prev_perceived_inflation_pct": 16.5
+  },
+  "jp_nli_survey_2022_09_reason_for_feeling_inflation_pct": {
+   "source": "https://www.jstage.jst.go.jp/article/deiryutsujoho/54/5/54_24/_pdf/-char/ja",
+   "page": "流通情報 No.560 (2023.1) p.27 図表5・6",
+   "verified": true,
+   "n": 2215,
+   "ages": "20-74",
+   "価格は同じでも内容量が減った商品が増えたから": {
+    "全体": 52.4,
+    "男性": 44.5,
+    "女性": 59.7,
+    "20代": 36.3,
+    "30代": 43.7,
+    "40代": 54.7,
+    "50代": 56.2,
+    "60代": 54.9,
+    "70-74歳": 62.8
+   },
+   "食料品が値上がり": 89.3,
+   "日用品が値上がり": 69.6,
+   "報道": 60.3
+  },
+  "jp_coop_survey_2024_05_purchase_criteria_pct": {
+   "source": "https://www.jstage.jst.go.jp/article/jfsr/32/2/32_003/_pdf/-char/ja",
+   "page": "フードシステム研究32(2) p.104 表7",
+   "verified": true,
+   "columns": [
+    "コスパが良い",
+    "グラム・個数あたりの価格の安さ",
+    "商品自体の価格の安さ",
+    "他店より安いか",
+    "セール品か"
+   ],
+   "全体": [
+    57.8,
+    49.5,
+    45.9,
+    39.2,
+    36.7
+   ],
+   "節約を強く意識": [
+    58.0,
+    61.6,
+    56.6,
+    46.6,
+    47.2
+   ],
+   "ある程度意識": [
+    59.3,
+    49.0,
+    45.5,
+    39.4,
+    35.4
+   ],
+   "あまり意識せず": [
+    50.2,
+    34.6,
+    32.3,
+    27.0,
+    28.2
+   ],
+   "全く意識せず": [
+    19.6,
+    14.3,
+    14.3,
+    12.5,
+    25.0
+   ],
+   "note": "日本生協連 組合員調査。一般消費者より品質志向のサンプル。"
+  },
+  "jp_caa_price_gouging_reports": {
+   "source": "https://www.caa.go.jp/policies/policy/consumer_partnerships/price_measures/trends/assets/consumer_partnerships_cms201_260417_01.pdf",
+   "page": "p.1",
+   "verified": true,
+   "FY2022": 390,
+   "FY2023": 138,
+   "FY2024": 103,
+   "FY2025": 90,
+   "unit": "便乗値上げ情報 ウェブ窓口 受付件数"
+  }
+ },
+ "findings": [
+  {
+   "id": "JP-CPI-01",
+   "topic": "1_cpi_treatment",
+   "cite": "総務省統計局「消費者物価指数に関するQ&A」G-10",
+   "url": "https://www.stat.go.jp/data/cpi/4-1.html#G10",
+   "country": "JP",
+   "numbers": {
+    "example_jam_g_old": 165,
+    "example_jam_g_new": 150,
+    "adjustment_factor": "165/150=1.10 (price of new 150g item multiplied)"
+   },
+   "interpretation_ja": "品質不変で容量のみ減った場合は容量比で実質値上げとしてCPIに反映。ポテトチップス・オレンジジュース・洗濯用洗剤など単位重量当たり価格で調べる品目は随時反映。→シミュレータでは『公式CPIは実質値上げを捕捉する（調査銘柄の範囲で）』と仮定可能。",
+   "page": "Q&A G-10",
+   "verified": true
+  },
+  {
+   "id": "JP-CPI-02",
+   "topic": "1_cpi_treatment",
+   "cite": "総務省統計局『2025年基準消費者物価指数の解説』第2 比較時価格の算出時における品質調整 (2)容量比による換算",
+   "url": "https://www.stat.go.jp/data/cpi/2025/kaisetsu/pdf/3-2.pdf",
+   "country": "JP",
+   "numbers": {
+    "example": "旧150g 135円→新160g 150円, link=150/160=0.9375, 比較時価格140.63円",
+    "potato_chips": "1袋価格を100g当たりに換算; 70g→80g増量・価格据置なら指数下落",
+    "methods": [
+     "オーバーラップ法",
+     "容量比による換算",
+     "回帰式",
+     "オプションコスト法",
+     "インピュート法",
+     "ヘドニック法",
+     "直接比較"
+    ]
+   },
+   "interpretation_ja": "銘柄改正時の品質調整7手法のうち『容量比による換算』が実質値上げ対応。個別銘柄改正で用いた手法は年報に掲載（脚注16）。",
+   "page": "pp.1-2 (第2章)",
+   "verified": true
+  },
+  {
+   "id": "JP-CPI-03",
+   "topic": "1_counts",
+   "cite": "総務省統計局 小売物価統計調査『調査品目及び基本銘柄の新旧対照表 2001-2026』を本エージェントが集計",
+   "url": "https://www.stat.go.jp/data/kouri/doukou/zuhyou/shinkyu.xlsx",
+   "country": "JP",
+   "numbers": {
+    "revisions_total": 2184,
+    "qty_comparable": 591,
+    "down_all_period": 171,
+    "up_all_period": 113,
+    "share_down_2001_12": 0.258,
+    "share_down_2013_20": 0.279,
+    "share_down_2021_26": 0.402,
+    "down_to_up_2001_12": 1.24,
+    "down_to_up_2021_26": 2.56,
+    "median_cut_pct_all_down": -10.0,
+    "median_cut_pct_pure_down_2021_26": -5.9,
+    "mean_cut_pct_pure_down_all": -10.2
+   },
+   "interpretation_ja": "CPI調査銘柄の改正で容量が比較できるもののうち、容量縮小は2001-12年26%→2021-26年40%に上昇し、縮小:拡大比は1.24→2.56。縮小幅の中央値は約-10%（純粋な同一商品の縮小は2021-26年で中央値-6%）。2021年以降のコスト高局面で『実質値上げ』型の規格変更が相対的に増えたことを示唆。",
+   "page": "series.jp_cpi_spec_revisions_package_size_2001_2026",
+   "verified": "derived"
+  },
+  {
+   "id": "JP-SURV-01",
+   "topic": "2_noticing",
+   "cite": "久我尚子「物価高進行下の消費者意識」流通情報54(5) No.560, 2023（ニッセイ基礎研究所 第10回新型コロナによる暮らしの変化に関する調査, 2022年9月, n=2,215）",
+   "url": "https://www.jstage.jst.go.jp/article/deiryutsujoho/54/5/54_24/_pdf/-char/ja",
+   "country": "JP",
+   "numbers": {
+    "share_citing_content_reduction_as_reason_for_inflation_feeling": 0.524,
+    "female": 0.597,
+    "male": 0.445,
+    "age20s": 0.363,
+    "age70_74": 0.628
+   },
+   "interpretation_ja": "物価上昇を実感した理由として『価格は同じでも内容量が減った商品が増えた』を52.4%が選択。→少なくとも約半数の消費者は実質値上げを認識している（気づかない層は残り半数程度、若年・男性で多い）。noticing確率パラメータの日本ベンチマーク。",
+   "page": "pp.26-27 図表5・6",
+   "verified": true
+  },
+  {
+   "id": "JP-SURV-02",
+   "topic": "3_unit_price_use",
+   "cite": "松島学「生協組合員の消費意識について」フードシステム研究32(2), 2025（日本生協連 組合員調査 2024年5月）",
+   "url": "https://www.jstage.jst.go.jp/article/jfsr/32/2/32_003/_pdf/-char/ja",
+   "country": "JP",
+   "numbers": {
+    "share_using_per_gram_or_per_piece_price": 0.495,
+    "strong_savers": 0.616,
+    "non_savers": 0.143
+   },
+   "interpretation_ja": "購入時に『グラム・個数あたりの価格の安さ』を重視する組合員は49.5%（節約意識が強い層61.6%、全くない層14.3%）。筆者はステルス値上げ下では単価比較が有効と指摘。単位価格利用率のベンチマーク（生協員のため一般より高めの可能性）。",
+   "page": "p.104 表7",
+   "verified": true
+  },
+  {
+   "id": "JP-BOJ-01",
+   "topic": "4_honest_pricing",
+   "cite": "日本銀行 生活意識に関するアンケート調査 第107回（2026年9月調査）",
+   "url": "https://www.boj.or.jp/research/o_survey/data/ishiki2610.pdf",
+   "country": "JP",
+   "numbers": {
+    "price_rose_pct": 95.5,
+    "troublesome_pct": 84.9,
+    "desirable_pct": 3.1,
+    "perceived_inflation_pct": 16.2
+   },
+   "interpretation_ja": "物価上昇を『困ったこと』とする人が84.9%、体感物価上昇率は平均+16.2%（CPIの約5倍）。値上げへの心理的反発（=明示的値上げのペナルティ）が強く、実質値上げの誘因の背景。",
+   "page": "Q12-a, Q13 (PDF p.33)",
+   "verified": true
+  },
+  {
+   "id": "JP-CAA-01",
+   "topic": "4_honest_pricing",
+   "cite": "消費者庁『賃金上昇と物価上昇の関係についての周知』チラシ 2026年4月版",
+   "url": "https://www.caa.go.jp/policies/policy/consumer_partnerships/assets/consumer_partnerships_cms101_20260410_01.pdf",
+   "country": "JP",
+   "numbers": {
+    "years_firms_could_not_raise_prices": "約30年間（2022年頃まで）"
+   },
+   "interpretation_ja": "政府（消費者庁）自身が『コストが上昇しても企業が消費者離れをおそれて値上げできない状況が約30年続いた』と認定し、適切な価格転嫁を消費者に呼びかけ。明示値上げが罰せられる（と企業が信じる）環境の公式認識。",
+   "page": "p.1",
+   "verified": true
+  },
+  {
+   "id": "JP-BOJ-02",
+   "topic": "4_honest_pricing",
+   "cite": "古川・法眼・大高「わが国企業の価格設定行動とゼロインフレ・ノルム」日銀WP 24-J-18 (2024)",
+   "url": "https://www.boj.or.jp/research/wps_rev/wps_2024/data/wp24j18.pdf",
+   "country": "JP",
+   "numbers": {
+    "price_threshold_rise_effect_on_inflation_pt": -0.3,
+    "period": "~2010年代前半",
+    "QQE_2013_17_actual_inflation_pct": 0.7,
+    "counterfactual_uplift_pt": "最大+0.8"
+   },
+   "interpretation_ja": "低インフレ下で需要曲線の屈折度合い（値上げすると客が大きく離れる）と価格改定コストが上昇し、価格据え置きが拡大。これがインフレ率を約-0.3pt押し下げ、2013-17年は最大+0.8pt分の上昇を抑えた。kinked demand=明示値上げのペナルティの定量根拠。",
+   "page": "要旨; p.21-22",
+   "verified": true
+  },
+  {
+   "id": "JP-BOJ-03",
+   "topic": "5_pass_through",
+   "cite": "池田・倉知・近藤・松田・八木「短観からみた最近の企業の価格設定スタンス」日銀レビュー 2022-J-17",
+   "url": "https://www.boj.or.jp/research/wps_rev/rev_2022/data/rev22j17.pdf",
+   "country": "JP",
+   "numbers": {
+    "share_price_cautious_firms": 0.2,
+    "definition": "1991-2019年の大半で販売価格判断『もちあい』",
+    "period": "1991-2022 retail 10業態"
+   },
+   "interpretation_ja": "全企業の約2割は30年近く価格判断を変えなかったが、2022年には30年ぶりに引き上げ。競合先の値上げが広がると自社も非線形に値上げ（戦略的補完性）。→シミュレータでは『競合の値上げ率』が明示値上げの確率を押し上げる設計が妥当。",
+   "page": "pp.2-4 図表5-10",
+   "verified": true
+  },
+  {
+   "id": "JP-BOJ-04",
+   "topic": "5_pass_through",
+   "cite": "八木・倉知・高橋・山田・河田「コストプッシュ圧力の消費者物価へのパススルー」日銀WP 22-J-16",
+   "url": "https://www.boj.or.jp/research/wps_rev/wps_2022/data/wp22j16.pdf",
+   "country": "JP",
+   "numbers": {
+    "finding": "為替パススルー率は輸入浸透度上昇で上昇傾向; 原材料コストのパススルーは最終需要全体では大きな変化なし、一部品目で上昇"
+   },
+   "interpretation_ja": "パススルー率はコストショックの大きさ・景気局面・需給で変わる。数値は本文図表（未抽出）。",
+   "page": "要旨",
+   "verified": true
+  },
+  {
+   "id": "JP-BOJ-05",
+   "topic": "5_pass_through",
+   "cite": "佐々木ほか「消費者物価への非線形なコストパススルー：閾値モデルによるアプローチ」日銀WP 23-J-05",
+   "url": "https://www.boj.or.jp/research/wps_rev/wps_2023/data/wp23j05.pdf",
+   "country": "JP",
+   "numbers": {
+    "finding": "企業物価・為替・賃金の上昇率が閾値を超えるとCPIへのパススルーが拡大; 賃金の非線形パススルーは持続的"
+   },
+   "interpretation_ja": "大きなコストショック時は明示的値上げが通りやすくなる（閾値型）。シミュレータで『コスト上昇が閾値を超えると価格転嫁率がジャンプ』とする根拠。",
+   "page": "要旨",
+   "verified": true
+  },
+  {
+   "id": "JP-BOJ-06",
+   "topic": "5_wages",
+   "cite": "Kido et al.「Labor cost passthrough: prefecture-level data」日銀WP 25-E-5",
+   "url": "https://www.boj.or.jp/en/research/wps_rev/wps_2025/data/wp25e05.pdf",
+   "country": "JP",
+   "numbers": {
+    "finding": "1985-2018の労働コスト→サービス価格パススルーは有意だが1990年代半ば以降弱化; 1990年代半ば以前は上方>下方の非対称（rockets & feathers）"
+   },
+   "interpretation_ja": "デフレ期に賃金→価格の連関が弱まった。賃上げが価格に乗らない＝企業は明示値上げ以外（容量削減など）で調整した可能性と整合。",
+   "page": "Abstract",
+   "verified": true
+  },
+  {
+   "id": "JP-BOJ-07",
+   "topic": "5_wages",
+   "cite": "Abe, Hirano, Kaihatsu「Why did productivity gains not translate into wages?」日銀WP 26-E-12",
+   "url": "https://www.boj.or.jp/en/research/wps_rev/wps_2026/data/wp26e12.pdf",
+   "country": "JP",
+   "numbers": {
+    "finding": "デフレ期の賃金は上方・下方とも硬直、上方硬直がより顕著→賃金・生産性ギャップ拡大"
+   },
+   "interpretation_ja": "賃金が上がらない→消費者の値上げ耐性が低い→企業が明示値上げを避ける、という循環の賃金側の証拠。",
+   "page": "Abstract",
+   "verified": true
+  },
+  {
+   "id": "JP-BOJ-08",
+   "topic": "5_pass_through",
+   "cite": "日本銀行 展望レポート 2023年7月 BOX2「輸入物価上昇を起点としたコスト上昇圧力と企業の価格設定行動」",
+   "url": "https://www.boj.or.jp/mopo/outlook/gor2307b.pdf",
+   "country": "JP",
+   "numbers": {
+    "finding": "2022年後半は仕入コスト急騰に価格転嫁が追い付かず、その後コスト低下下でも既往コストの転嫁が継続; 値上げに慎重だった業態・企業にも拡大; 市場集中度の低い品目にも値上げ拡大"
+   },
+   "interpretation_ja": "多くの企業が同時にコスト上昇に直面すると『競争上の難しさ』が緩和され明示値上げが可能になる。",
+   "page": "BOX2",
+   "verified": true
+  },
+  {
+   "id": "JP-STAT-01",
+   "topic": "5_wages",
+   "cite": "厚生労働省 毎月勤労統計調査 2025年分結果確報 / 総務省 CPI 2025年平均",
+   "url": "https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r07/25cr/dl/pdf25cr.pdf",
+   "country": "JP",
+   "numbers": {
+    "nominal_wage_2025_pct": 2.3,
+    "real_wage_2025_pct": -1.3,
+    "food_cpi_2025_pct": 6.8,
+    "food_ex_fresh_2025_pct": 7.0,
+    "cpi_total_2025_pct": 3.2
+   },
+   "interpretation_ja": "2025年は名目賃金+2.3%に対し食料+6.8%、実質賃金-1.3%。食料価格と賃金のギャップ約4.5pt。",
+   "page": "MHLW p.1; stat.go.jp zen-n.pdf p.5",
+   "verified": true
+  },
+  {
+   "id": "INT-NBER-01",
+   "topic": "2_hidden_price_salience",
+   "cite": "Chetty, Looney & Kroft (2007/2009) Salience and Taxation, NBER WP 13330 (AER 2009)",
+   "url": "https://www.nber.org/papers/w13330",
+   "country": "US",
+   "numbers": {
+    "demand_reduction_when_tax_inclusive_price_posted": 0.08,
+    "products": 750,
+    "weeks": 3
+   },
+   "interpretation_ja": "価格に含まれない（目立たない）負担には消費者が過小反応。税込表示で需要が約8%減。実質値上げ（単価の隠れた上昇）の過小反応のアナロジー。",
+   "page": "Abstract",
+   "verified": true
+  },
+  {
+   "id": "INT-NBER-02",
+   "topic": "2_hidden_price_salience",
+   "cite": "Blake, Moshary, Sweeney & Tadelis (2018) Price Salience and Product Choice, NBER WP 25186 (StubHub field experiment)",
+   "url": "https://www.nber.org/papers/w25186",
+   "country": "US",
+   "numbers": {
+    "revenue_uplift_when_fees_shrouded": 0.21,
+    "transaction_rate_uplift_10day": 0.141,
+    "per_session_purchase_uplift": 0.1243,
+    "fee_share_of_price": 0.15,
+    "salience_elasticity": 0.87,
+    "chetty_elasticity_ref": 1.1
+   },
+   "interpretation_ja": "手数料を隠すと支出+21%、購入率+14%。隠れた価格要素への反応は明示価格の弾力性で約0.87相当。→『隠れた値上げは明示値上げより需要減が小さい』の定量アンカー。",
+   "page": "p.16 (Section 5)",
+   "verified": true
+  },
+  {
+   "id": "INT-UV-01",
+   "topic": "2_price_vs_size_elasticity",
+   "cite": "Çakır, M. & Balagtas, J.V. (2014) Consumer Response to Package Downsizing: Evidence from the Chicago Ice Cream Market, Journal of Retailing 90(1) [依頼文ではAJAE表記]",
+   "url": "https://doi.org/10.1016/j.jretai.2013.06.002 (not fetched)",
+   "country": "US",
+   "numbers": {
+    "price_to_size_sensitivity_ratio": "~4 (consumers ~4x more responsive to price than to package size) - UNVERIFIED"
+   },
+   "interpretation_ja": "アイスクリームの容量縮小（1.75qt等）を構造推計。消費者は価格に対し容量の約4倍敏感（未検証）。シミュレータの price/size 感応度比の中心値候補。",
+   "page": "n/a",
+   "verified": "unverified"
+  },
+  {
+   "id": "INT-UV-02",
+   "topic": "2_price_vs_size_elasticity",
+   "cite": "Gourville, J. & Koehler, J. (2004) Downsizing Price Increases: A Greater Sensitivity to Price than Quantity in Consumer Markets, HBS Working Paper",
+   "url": "https://www.hbs.edu (not allowed)",
+   "country": "US",
+   "numbers": {
+    "finding": "consumers more sensitive to price increases than to equivalent quantity decreases (lab + market data) - UNVERIFIED"
+   },
+   "interpretation_ja": "等価な値上げと容量減では値上げへの反応が大きい（未検証）。",
+   "page": "n/a",
+   "verified": "unverified"
+  },
+  {
+   "id": "INT-UV-03",
+   "topic": "2_size_perception",
+   "cite": "Chandon, P. & Ordabayeva, N. (2009) Supersize in One Dimension, Downsize in Three Dimensions, Journal of Marketing Research 46(6)",
+   "url": "https://journals.sagepub.com (not allowed)",
+   "country": "INT",
+   "numbers": {
+    "finding": "perceived size change is an inelastic (power <1) function of actual change; 3-D downsizing perceived much less than actual - UNVERIFIED (exponent not checked)"
+   },
+   "interpretation_ja": "容量変化の知覚は実際より小さい（特に3次元で縮小時）。noticing確率を縮小率の凹関数にする根拠（未検証）。",
+   "page": "n/a",
+   "verified": "unverified"
+  },
+  {
+   "id": "INT-UV-04",
+   "topic": "2_competition_package_size",
+   "cite": "Yonezawa, K. & Richards, T.J. (2016) Competitive Package Size Decisions, Journal of Retailing 92(4)",
+   "url": "https://www.sciencedirect.com (not allowed)",
+   "country": "US",
+   "numbers": {
+    "finding": "package size as strategic variable; downsizing raises unit margin while consumers respond less than to price - UNVERIFIED"
+   },
+   "interpretation_ja": "容量は競争上の戦略変数（未検証）。",
+   "page": "n/a",
+   "verified": "unverified"
+  },
+  {
+   "id": "INT-UV-05",
+   "topic": "3_unit_pricing",
+   "cite": "Russo, J.E. (1977) The Value of Unit Price Information, Journal of Marketing Research 14(2)",
+   "url": "https://journals.sagepub.com (not allowed)",
+   "country": "US",
+   "numbers": {
+    "savings_from_organized_unit_price_list": "~1-3% of spending in category (per request; original ~1%?) - UNVERIFIED",
+    "shelf_tag_effect": "small - UNVERIFIED"
+   },
+   "interpretation_ja": "単位価格を一覧表示すると購入単価が1-3%程度下がる（未検証）。棚札単体の効果は小さい。",
+   "page": "n/a",
+   "verified": "unverified"
+  },
+  {
+   "id": "JP-UV-01",
+   "topic": "1_boj_downsizing",
+   "cite": "Imai, S. & Watanabe, T. (2014) Product Downsizing and Hidden Price Increases: Evidence from Japan's Deflationary Period, Asian Economic Policy Review 9(1)",
+   "url": "https://onlinelibrary.wiley.com (not allowed); UTokyo Price Project WP",
+   "country": "JP",
+   "numbers": {
+    "finding": "POS data show frequent downsizing at product turnover during 2000s deflation, used as hidden price increase - magnitudes NOT retrieved"
+   },
+   "interpretation_ja": "日本の代表的な実質値上げ実証（POS）。数値は未取得。日銀WP/レビューには同テーマの論文は見つからず。",
+   "page": "n/a",
+   "verified": "unverified"
+  },
+  {
+   "id": "REG-FR",
+   "topic": "6_regulation",
+   "cite": "France: Arrêté du 16 avril 2024 relatif à l'information du consommateur sur les produits ayant subi une réduflation",
+   "url": "https://www.legifrance.gouv.fr ; https://www.economie.gouv.fr/dgccrf (not allowed)",
+   "country": "FR",
+   "numbers": {
+    "effective": "2024-07-01 - UNVERIFIED",
+    "rule": "中・大規模店舗は容量減かつ単位価格上昇の商品に『このパッケージの数量はX→Yに減り、単位価格が+Z%』を表示（約2か月）- UNVERIFIED"
+   },
+   "interpretation_ja": "仏は小売側の店頭表示義務。",
+   "page": "n/a",
+   "verified": "unverified"
+  },
+  {
+   "id": "REG-KR",
+   "topic": "6_regulation",
+   "cite": "Korea: KFTC 告示改正（単位価格・容量変更表示）2024",
+   "url": "https://www.ftc.go.kr (not allowed)",
+   "country": "KR",
+   "numbers": {
+    "effective": "2024-08 (approx) - UNVERIFIED",
+    "rule": "一定の生活用品で容量縮小を3か月以上表示しないと過料（初回500万ウォン、再違反1,000万ウォン程度）- UNVERIFIED"
+   },
+   "interpretation_ja": "韓国は製造者側の告知義務＋過料。",
+   "page": "n/a",
+   "verified": "unverified"
+  },
+  {
+   "id": "REG-BR",
+   "topic": "6_regulation",
+   "cite": "Brazil: Portaria MJSP nº 392/2021 (旧 Portaria 81/2002)",
+   "url": "https://www.gov.br/mj (not allowed)",
+   "country": "BR",
+   "numbers": {
+    "rule": "数量減少時、包装に旧・新数量と減少率を一定期間（6か月程度）表示 - UNVERIFIED"
+   },
+   "interpretation_ja": "ブラジルは包装表示義務（2002年から）。",
+   "page": "n/a",
+   "verified": "unverified"
+  },
+  {
+   "id": "REG-US",
+   "topic": "6_regulation",
+   "cite": "US: Shrinkflation Prevention Act of 2024 (S.3819, Sen. Casey) 等",
+   "url": "https://www.congress.gov (not allowed)",
+   "country": "US",
+   "numbers": {
+    "status": "提出のみ・未成立 - UNVERIFIED",
+    "rule": "容量減によるステルス値上げをFTC法の不公正・欺瞞的行為とみなす"
+   },
+   "interpretation_ja": "米国は連邦法未成立。",
+   "page": "n/a",
+   "verified": "unverified"
+  },
+  {
+   "id": "REG-EU",
+   "topic": "6_regulation",
+   "cite": "EU Unit Price Directive 98/6/EC",
+   "url": "https://eur-lex.europa.eu (not allowed)",
+   "country": "EU",
+   "numbers": {
+    "rule": "販売価格と単位価格の併記を義務化（加盟国実施）"
+   },
+   "interpretation_ja": "EUは単位価格表示が義務。日本は全国義務なし。",
+   "page": "n/a",
+   "verified": "unverified"
+  },
+  {
+   "id": "REG-JP",
+   "topic": "6_regulation",
+   "cite": "日本：単位価格表示は全国義務なし（一部自治体条例・事業者の自主表示）；計量法 特定商品は内容量表記・量目公差を規定",
+   "url": "https://www.meti.go.jp (403) ; 東京都 消費生活条例 (not allowed)",
+   "country": "JP",
+   "numbers": {
+    "rule": "実質値上げそのものの開示義務はなし - UNVERIFIED"
+   },
+   "interpretation_ja": "日本は内容量の正確表示は求めるが、縮小の告知義務はない。消費者庁サイト上に単位価格表示ガイドラインは見当たらず。",
+   "page": "n/a",
+   "verified": "unverified"
+  }
+ ],
+ "hosts_needed": [
+  {
+   "host": "www.tdb.co.jp",
+   "url": "https://www.tdb.co.jp/report/economic/ (食品主要195社 価格改定動向調査)",
+   "what": "年別値上げ品目数（2022約2.6万, 2023約3.2万, 2024約1.25万, 2025約2万 程度・未検証）と『実質値上げ（内容量減）』の比率"
+  },
+  {
+   "host": "www.ons.gov.uk",
+   "url": "https://www.ons.gov.uk/economy/inflationandpriceindices (Shrinkflation articles 2017, 2023)",
+   "what": "UK CPI items with size change counts, share downsized vs upsized, CPI impact"
+  },
+  {
+   "host": "www.bls.gov",
+   "url": "https://www.bls.gov/cpi/ (product downsizing / size change adjustment, 2015-2023 analyses)",
+   "what": "US CPI downsizing frequency and impact"
+  },
+  {
+   "host": "www.economie.gouv.fr / www.legifrance.gouv.fr",
+   "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049438262 (arrêté 16 avril 2024; id unverified)",
+   "what": "France réduflation display rule text, effective date, DGCCRF enforcement counts"
+  },
+  {
+   "host": "www.ftc.go.kr / www.korea.kr",
+   "url": "https://www.ftc.go.kr",
+   "what": "Korea 2024 shrinkflation disclosure rule & fines; Korea Consumer Agency counts (e.g., products downsized 2023)"
+  },
+  {
+   "host": "ec.europa.eu (Eurostat)",
+   "url": "https://ec.europa.eu/eurostat/web/hicp",
+   "what": "HICP quality/quantity adjustment guidance, any shrinkflation estimates"
+  },
+  {
+   "host": "www.gov.br",
+   "url": "https://www.gov.br/mj/pt-br (Portaria 392/2021)",
+   "what": "Brazil package-reduction labeling rule"
+  },
+  {
+   "host": "www.congress.gov",
+   "url": "https://www.congress.gov/bill/118th-congress/senate-bill/3819",
+   "what": "US Shrinkflation Prevention Act status"
+  },
+  {
+   "host": "www.sciencedirect.com / doi.org",
+   "url": "https://doi.org/10.1016/j.jretai.2013.06.002",
+   "what": "Çakır & Balagtas (2014) price vs size elasticities (verify ~4x ratio)"
+  },
+  {
+   "host": "www.hbs.edu",
+   "url": "https://www.hbs.edu/faculty/Pages/item.aspx?num=19337 (id unverified)",
+   "what": "Gourville & Koehler (2004) Downsizing price increases"
+  },
+  {
+   "host": "journals.sagepub.com",
+   "url": "https://doi.org/10.1509/jmkr.46.6.739",
+   "what": "Chandon & Ordabayeva (2009) size-perception exponent; Russo (1977) unit price savings"
+  },
+  {
+   "host": "onlinelibrary.wiley.com / www.price.e.u-tokyo.ac.jp",
+   "url": "https://doi.org/10.1111/aepr.12045 (doi unverified)",
+   "what": "Imai & Watanabe (2014) Japan POS downsizing share & implied price increase"
+  },
+  {
+   "host": "www.jftc.go.jp",
+   "url": "https://www.jftc.go.jp/dk/guideline/unyoukijun/romuhitenka.html",
+   "what": "労務費の適切な転嫁のための価格交渉に関する指針 (2023) and 価格転嫁 survey results"
+  },
+  {
+   "host": "www.shouhiseikatsu.metro.tokyo.lg.jp",
+   "url": "https://www.shouhiseikatsu.metro.tokyo.lg.jp",
+   "what": "東京都 単位価格表示 制度（対象品目・実施状況）"
+  },
+  {
+   "host": "ageconsearch.umn.edu / academic.oup.com",
+   "url": "https://ageconsearch.umn.edu",
+   "what": "open versions of Çakır & Balagtas; Yonezawa & Richards"
+  },
+  {
+   "host": "papers.ssrn.com (returned 403)",
+   "url": "https://papers.ssrn.com",
+   "what": "recent shrinkflation working papers (e.g., US scanner-data downsizing studies 2023-25)"
+  }
+ ],
+ "not_found": [
+  "消費者庁の実質値上げ/容量減に関する意識調査: 消費者意識基本調査(FY2022-2025概要)と消費生活意識調査52 PDF(2022-2026)を検索、該当設問なし",
+  "消費者庁の単位価格表示ガイドライン: caa.go.jp 物価対策/表示関連ページで見当たらず（全国義務なしと推定, unverified）",
+  "総務省統計局の『容量変更による品質調整件数』公表表: 解説書脚注16で年報掲載とされるが、年報(2021-)はe-StatのJS描画で取得不可、2015年年譜PDFはフォント符号化で文字化け。代替として基本銘柄新旧対照表から自作集計",
+  "日銀のWP/日銀レビュー(2022-2026一覧)・展望レポート(2022/4-2025/10)に『実質値上げ/内容量』を扱う論文・BOXなし（grep 0件）",
+  "arXiv 'shrinkflation' 0件; NBER API 'shrinkflation' 0件; LMU epub 0件",
+  "J-STAGE: 実質値上げを定量測定した日本語学術論文は見当たらず（消費者意識調査2件のみ）"
+ ],
+ "failures": [
+  {
+   "host": "papers.ssrn.com",
+   "status": "403 at top page; not retried"
+  },
+  {
+   "host": "link.springer.com",
+   "status": "'Client Challenge' bot page on search; gave up"
+  },
+  {
+   "host": "pmc.ncbi.nlm.nih.gov",
+   "status": "search worked, but article pages (PMC8151470, PMC9368387, PMC13771254) returned reCAPTCHA; gave up"
+  },
+  {
+   "host": "www.meti.go.jp",
+   "status": "403 (計量法 pages)"
+  },
+  {
+   "host": "www.e-stat.go.jp",
+   "status": "CPI年報 file listing is JS-rendered; no file links in HTML"
+  },
+  {
+   "host": "repub.eur.nl / osf.io / www.iser.osaka-u.ac.jp",
+   "status": "search/listing JS-rendered; no results parsed"
+  },
+  {
+   "host": "www.jstage.jst.go.jp",
+   "status": "proceedings PDF jskeproceedings 3.2_911 (22MB, whole volume) corrupted/unparseable; economics1986 42(2) note is scanned image"
+  },
+  {
+   "host": "www.stat.go.jp",
+   "status": "2015年CPI年譜 PDF text extraction garbled (custom font encoding)"
+  },
+  {
+   "host": "www.boj.or.jp",
+   "status": "WP 22-J-02 Japanese text not extractable (font)"
+  }
+ ]
+}
