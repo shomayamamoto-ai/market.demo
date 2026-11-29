@@ -631,3 +631,33 @@ test("面談の評価:名前を伏せる・2回の評価をまとめる・聞く
   assert.equal(m.unstable, 2); assert.deepEqual(m.items.y.quotes, ["q2", "q4"]);
   const f = avoidFlags("現住所の略図を出してください。健康診断の結果は?"); assert.equal(f.length, 2);
 });
+import { decodePolyline, inTown, shareInCircle, townsInCircle, densityClass } from "../public/js/storemap.js";
+import { storeSummary } from "../public/js/storefc.js";
+test("地図:町の形の読み込み(Polyline)・町の中かどうか・円に入る割合", () => {
+  const d = decodePolyline("_p~iF~ps|U_ulLnnqC_mqNvxq`@"); // Google の説明にある例
+  assert.deepEqual(d, [[-120.2, 38.5], [-120.95, 40.7], [-126.453, 43.252]]);
+  const sq = { name: "テスト町", pop: 1000, area: 4, rings: [[[134.99, 34.99], [134.99, 35.01], [135.01, 35.01], [135.01, 34.99], [134.99, 34.99]]] };
+  assert.equal(inTown(sq, 135, 35), true); assert.equal(inTown(sq, 135.02, 35), false);
+  assert.equal(shareInCircle(sq, 35, 135, 10), 1); assert.equal(shareInCircle(sq, 36, 135, 1), 0);
+  const half = shareInCircle(sq, 35, 135.01, 0.9); assert.ok(half > 0.2 && half < 0.5, half); // 町の東の端に店。円の右半分は町の外
+  assert.equal(townsInCircle([sq], 35, 135, 10)[0].pop, 1000); assert.equal(densityClass(sq), 0); assert.equal(densityClass({ pop: 50000, area: 2 }), 4);
+});
+test("売上予測の一文まとめ:基準との差と、その理由を書く", () => {
+  const T = { name: "喫茶店・カフェ" }, base = { base: 2e7, annualLow: 1e7, annualHigh: 2.5e7, expected: 14, localComp: 20, index: 0.66 };
+  const s = storeSummary({ label: "東京都渋谷区神宮前一丁目", T, form: "avg", fc: { ...base, annualMid: 1.6e7 }, r: 0.5 });
+  assert.ok(s.includes("約20%低め") && s.includes("需要から見た目安より多い") && s.includes("1,600万円"), s);
+  const t = storeSummary({ label: "A", T, form: "avg", fc: { ...base, annualMid: 2e7, index: 1, localComp: 10, expected: 10 }, r: 1 }); assert.ok(t.includes("ほぼ同じ") && t.includes("つり合って"), t);
+});
+import { lineLabel, lineColor, cityPop } from "../public/js/storemap.js";
+test("地図:路線の名前と色・市区町村の人口(令和7年国勢調査)", () => {
+  assert.equal(lineLabel({ kind: 4, name: "3号線銀座線", comp: "東京地下鉄" }), "銀座線");
+  assert.equal(lineLabel({ kind: 4, name: "1号線(御堂筋線)", comp: "大阪市高速電気軌道" }), "御堂筋線");
+  assert.equal(lineLabel({ kind: 2, name: "山手線", comp: "東日本旅客鉄道" }), "JR山手線");
+  assert.equal(lineLabel({ kind: 4, name: "本線", comp: "京成電鉄" }), "京成本線");
+  assert.equal(lineColor({ kind: 4, name: "3号線銀座線", comp: "東京地下鉄" }), "#f39700");
+  assert.equal(lineColor({ kind: 1, name: "東海道新幹線", comp: "東海旅客鉄道" }), "#1e50a2");
+  assert.equal(lineColor({ kind: 4, name: "小田原線", comp: "小田急電鉄" }), lineColor({ kind: 4, name: "小田原線", comp: "小田急電鉄" })); // 名前から決まる色は毎回同じ
+  const s = cityPop("東京都", "渋谷区"); assert.equal(s.pop, 238826); assert.equal(s.pop2020, 243883); // 2020年の値は国勢調査の公表値と一致
+  const k = cityPop("大阪府", "大阪市北区"); assert.equal(k.parent.name, "大阪市"); assert.ok(k.parent.pop > 2.7e6);
+  assert.equal(cityPop("東京都", "存在しない区"), null);
+});
