@@ -1,6 +1,7 @@
 // 案件(クライアント)の管理:作る・切り替える・消す・ファイルに書き出す・読み込む。各画面の入力と結果のまとめを一覧で見る。
 import { esc } from "./charts.js";
 import { getCase, saveCase, listCases, newCase, switchCase, deleteCase, exportCases, importCases } from "./consult-case.js";
+import { saveFile } from "./savefile.js";
 
 const man = (v) => (v == null ? "―" : `${(v / 1e4).toLocaleString("ja-JP", { maximumFractionDigits: 0 })}万円`);
 export function caseSummary(c) {
@@ -31,7 +32,9 @@ export function mountCases({ before }) {
   $("cs-list").onchange = () => switchCase($("cs-list").value);
   $("cs-new").onclick = () => newCase(`案件 ${listCases().length + 1}`);
   $("cs-del").onclick = () => { if (confirm("この案件を消します。元に戻せません。よろしいですか?")) deleteCase(getCase().id); };
-  $("cs-exp").onclick = () => { const blob = new Blob([exportCases()], { type: "application/json" }), a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "consult-cases.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); $("cs-msg").textContent = "書き出しました(この機能が使えない画面では、ダウンロードが止められることがあります)。"; };
+  // 書き出し:案件の入力と結果(売上予測の実績・補正も含む)を1つのファイルに。別の端末では「読み込む」で戻せる
+  $("cs-exp").onclick = async () => { $("cs-msg").textContent = "書き出しの準備をしています…"; const r = await saveFile("consult-cases.json", exportCases(), "application/json");
+    $("cs-msg").textContent = r.ok ? (r.direct ? "書き出しを始めました。保存されない場合は、ブラウザのダウンロードの設定をご確認ください。" : "書き出しました。") : r.code === "declined" ? "書き出しをやめました。" : r.code === "rate_limited" ? "ほかの保存の確認が開いています。少し待ってから、もう一度押してください。" : r.code === "host_unavailable" ? "このアプリでは保存できません。ブラウザかパソコンで開いて書き出してください。" : "この画面では書き出せませんでした。"; };
   $("cs-impbtn").onclick = () => $("cs-imp").click();
   $("cs-imp").onchange = async (e) => { const f = e.target.files?.[0]; if (!f) return; try { const n = importCases(await f.text()); $("cs-msg").textContent = `読み込みました(案件 ${n}件)。`; } catch (err) { $("cs-msg").textContent = `読み込めませんでした:${err.message}`; } finally { e.target.value = ""; } };
   $("cs-copy").onclick = async () => { const c = getCase(), text = [`案件:${c.name}`, `クライアント:${c.client?.name ?? ""}(${c.client?.industry ?? ""})`, ...caseSummary(c).map(([a, b]) => `・${a}:${b.replace(/<[^>]+>/g, "")}`), "※ 統計と研究にもとづく試算です。"].join("\n"); try { await navigator.clipboard.writeText(text); $("cs-msg").textContent = "コピーしました。"; } catch { $("cs-msg").textContent = "コピーできませんでした。"; } };
