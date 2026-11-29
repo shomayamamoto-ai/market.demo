@@ -104,6 +104,8 @@ main{padding-block:16px 36px}
 .step{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:inline-grid;place-items:center;font-size:15px;font-family:var(--display);font-weight:900}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-bottom:16px}.grid2>.card{margin-bottom:0}.grid2>div{min-width:0}
 .note{color:var(--sub);font-size:13px;margin:4px 0 10px}
+.sf-chart svg{display:block;width:100%;max-width:620px;margin:0 auto}#tab-store .a-card i{display:block;margin-top:2px}
+.note.warn{color:var(--warn);border-left:3px solid var(--warn);padding:4px 0 4px 10px;overflow-wrap:anywhere}
 .form-row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin:8px 0}
 .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,148px),1fr));gap:10px 16px;margin:8px 0;align-items:end}
 label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--sub);font-weight:500}

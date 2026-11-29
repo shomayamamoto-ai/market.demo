@@ -49,6 +49,7 @@ import { mountABTest } from "./abtest.js";
 import { mountInterview } from "./interview.js";
 import { mountCases } from "./cases.js";
 import { mountOrgDesign } from "./orgdesign.js";
+import { mountStoreForecast } from "./storefc.js";
 import { mountOrgEvidence } from "./orgevidence.js";
 import { persist } from "./persist.js";
 import { queue, spreadModel, schelling, newsvendor, laffer } from "./theory.js";
@@ -203,6 +204,7 @@ function buildNav() {
   NAV.find((g) => g.key === "region").tabs.push(...mountTravel({ before: $("tab-score") }).tabs);
   NAV.find((g) => g.key === "japan").tabs.push(...mountMarriage({ before: $("tab-score") }).tabs);
   // 経営コンサル:クライアントの情報から、店舗・会社・組織の「もし〇〇だったら」を試算する
+  NAV.find((g) => g.key === "consult").tabs.push(...mountStoreForecast({ before: $("tab-score"), getSample: () => state.sample, onAIError: pageAIFailed }).tabs);
   NAV.find((g) => g.key === "consult").tabs.push(...mountABTest({ before: $("tab-score"), getPersonas: () => state.personas, getSample: () => state.sample, onAIError: pageAIFailed }).tabs);
   NAV.find((g) => g.key === "consult").tabs.push(...mountOrgDesign({ before: $("tab-score") }).tabs);
   mountOrgEvidence(); // 「職場のルール」に、組織心理学の研究との照合を足す

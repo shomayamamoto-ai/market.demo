@@ -1,0 +1,2776 @@
+{
+ "meta": {
+  "generated": "2026-11-29",
+  "scope": "Consultant tool modules: (a) interview-transcript assessment aid for hiring/promotion; (b) org-structure (placement/transfer) health check",
+  "excluded_topics": "pay & motivation, overwork, stress/burnout, engagement & turnover reasons, psychological safety, social loafing, feedback, star performers, telework, harassment (covered by another agent)",
+  "verification_legend": {
+   "primary": "number read from the cited document",
+   "secondary": "number read from an accessible document quoting the primary",
+   "computed": "derived by us from official microdata tables",
+   "unverified": "not checked against an accessible document (user-provided or recalled)"
+  },
+  "downloads_dir": "/tmp/claude-0/-home-user-market-demo/58797c3c-dab0-558e-9c19-020f9abfe635/scratchpad/hire_dl",
+  "scripts_dir": "/tmp/claude-0/-home-user-market-demo/58797c3c-dab0-558e-9c19-020f9abfe635/scratchpad/hire_work"
+ },
+ "findings": [
+  {
+   "id": "H01",
+   "module": "hiring",
+   "topic": "selection_validity",
+   "cite": "Brinkmöller B, Dreiskämper D, Höner O, Strauss B (2025). The (dis-)connection between selection research in sports and business literature – a citation network analysis. Front Psychol 16:1604108 (citing Sackett, Zhang, Berry & Lievens 2022, J Appl Psychol 107(11):2040-2068; Berry et al. 2024 J Appl Psychol 109:1611-1634)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12236371/",
+   "country": "INT",
+   "numbers": {
+    "structured_interview_rho": 0.42,
+    "job_knowledge_test_rho": 0.4,
+    "empirically_keyed_biodata_rho": 0.38,
+    "work_sample_rho": 0.33,
+    "GMA_rho_Sackett2022": 0.31,
+    "GMA_rho_Berry2024": 0.22,
+    "integrity_test_rho": 0.31,
+    "personality_based_EI_rho": 0.3,
+    "assessment_center_rho": 0.29,
+    "SJT_rho": 0.26,
+    "criterion": "overall job performance (operational validity, Sackett et al. 2022 corrections)"
+   },
+   "interpretation_ja": "Sackett et al.(2022)の再推定では構造化面接が最上位(ρ=.42)。一般知的能力(GMA)は.31（Berry et al. 2024では.22）に下方修正され、Schmidt & Hunter(1998)の「GMA≒構造化面接≒.51」という序列は崩れた。面接評価ツールでは「構造化面接を中核、職務関連の知識・ワークサンプルで補完」を推奨根拠にできる。",
+   "page": "Introduction, paragraph on business selection (HTML全文; PDF頁番号なし)",
+   "verified": true,
+   "verification": "secondary",
+   "note": "Primary (Sackett et al. 2022, APA) not reachable on allowed hosts; values quoted by an open-access PMC article."
+  },
+  {
+   "id": "H02",
+   "module": "hiring",
+   "topic": "selection_validity",
+   "cite": "Sackett PR, Zhang C, Berry CM, Lievens F (2022). Revisiting meta-analytic estimates of validity in personnel selection: Addressing systematic overcorrection for restriction of range. J Appl Psychol 107(11):2040-2068.",
+   "url": "https://doi.org/10.1037/apl0000994",
+   "country": "INT",
+   "numbers": {
+    "unstructured_interview_rho": 0.19,
+    "structured_interview_rho": 0.42,
+    "GMA_rho": 0.31
+   },
+   "interpretation_ja": "非構造化面接は ρ≈.19 と構造化面接(.42)の半分以下（ユーザー提示値; 一次資料未確認）。",
+   "page": "n/a",
+   "verified": false,
+   "verification": "unverified",
+   "note": "Unstructured .19 could not be located in any accessible document (structured .42 / GMA .31 confirmed via H01)."
+  },
+  {
+   "id": "H03",
+   "module": "hiring",
+   "topic": "selection_validity",
+   "cite": "Schmidt FL, Hunter JE (1998). The validity and utility of selection methods in personnel psychology: Practical and theoretical implications of 85 years of research findings. Psychol Bull 124(2):262-274.",
+   "url": "https://doi.org/10.1037/0033-2909.124.2.262",
+   "country": "INT",
+   "numbers": {
+    "GMA_r": 0.51,
+    "work_sample_r": 0.54,
+    "structured_interview_r": 0.51,
+    "unstructured_interview_r": 0.38
+   },
+   "interpretation_ja": "旧来の定番値（GMA .51、ワークサンプル .54、構造化面接 .51、非構造化面接 .38）。範囲制限の過剰補正によりSackett 2022で下方修正されており、ツールでは「旧推定」として併記に留めるのが妥当。",
+   "page": "Table 1 (一次資料未入手)",
+   "verified": false,
+   "verification": "unverified",
+   "note": "User-provided widely cited values; no accessible copy on allowed hosts (APA). Brinkmöller 2025 (H01) cites S&H 1998 but not the numbers."
+  },
+  {
+   "id": "H04",
+   "module": "hiring",
+   "topic": "selection_validity",
+   "cite": "鈴木智之 (2013) 採用選考面接の予測的妥当性の実証分析―国内A社を事例として―. 日本労務学会誌 14(2):4-26 （McDaniel et al. 1994; Wiesner & Cronshaw 1988 を引用）",
+   "url": "https://www.jstage.jst.go.jp/article/jshrm/14/2/14_4/_pdf/-char/ja",
+   "country": "INT",
+   "numbers": {
+    "McDaniel1994_structured_observed_r": 0.24,
+    "McDaniel1994_structured_corrected": 0.44,
+    "McDaniel1994_unstructured_observed_r": 0.18,
+    "Wiesner_Cronshaw1988_mean_corrected": 0.47
+   },
+   "interpretation_ja": "面接の妥当性に関する古典的メタ分析値（観測値と補正値の差が大きい点に注意）。",
+   "page": "p.4, p.23",
+   "verified": true,
+   "verification": "secondary"
+  },
+  {
+   "id": "H05",
+   "module": "hiring",
+   "topic": "selection_validity_japan",
+   "cite": "鈴木智之 (2013) 採用選考面接の予測的妥当性の実証分析―国内A社（東証一部上場・大手小売）を事例として―. 日本労務学会誌 14(2):4-26",
+   "url": "https://www.jstage.jst.go.jp/article/jshrm/14/2/14_4/_pdf/-char/ja",
+   "country": "JP",
+   "numbers": {
+    "N_hires": 83,
+    "cohorts": "2005-2006入社 大卒",
+    "corr_1st_2nd_interview": 0.45,
+    "corr_1st_final": 0.19,
+    "corr_2nd_final": 0.28,
+    "cronbach_alpha_3_stages": 0.58,
+    "cronbach_alpha_5_interviewer_groups": 0.5,
+    "R2_interview_to_performance_rating": "0.16-0.19",
+    "R2_interview_to_behavior_rating": "0.00-0.06",
+    "behavior_rating_vs_performance_rank_corr": "-0.34 to -0.20 (12 of 20 items)"
+   },
+   "interpretation_ja": "構造化面接法で設計されていても日本企業の新卒面接は段階間の一致が低く（α=.50〜.58、目安.80を大きく下回る）、入社後業績の説明力も小さい。評価基準（行動評価）自体が業績と逆相関していた例もあり、「評価項目の妥当化」と「面接官選定・訓練」が前提条件。",
+   "page": "p.16 (段階間相関・α), p.15 (行動評価の妥当性), p.23 (重決定係数)",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H06",
+   "module": "hiring",
+   "topic": "interview_reliability",
+   "cite": "鈴木智之 (2015) 採用選考面接の評価者間信頼性の実証分析―係数の複眼的検討と2群化による分析―. 日本労務学会誌 16(2):36-59 （先行研究レビュー部分）",
+   "url": "https://www.jstage.jst.go.jp/article/jshrm/16/2/16_36/_pdf/-char/ja",
+   "country": "INT",
+   "numbers": {
+    "Latham_et_al_1980_IRR": "0.76-0.87",
+    "McDaniel1994_IRR_unstructured": 0.68,
+    "McDaniel1994_IRR_structured": 0.84,
+    "Conway_Jako_Goodman1995_IRR": 0.7,
+    "Bass1951_same_org": 0.74,
+    "Bass1951_different_org": -0.1,
+    "Rynes_Gerhart1990_same_org": 0.49,
+    "Rynes_Gerhart1990_different_org": 0.2,
+    "Futamura2003_JP_manager_interviewers": "0.62-0.73",
+    "Futamura2003_JP_non_manager_interviewers": "0.32-0.44",
+    "Suzuki2013_2014_JP_3firms": "-0.02 to 0.45"
+   },
+   "interpretation_ja": "評価者間信頼性は構造化で.84（非構造化.68）。ただし所属組織や職位が異なる面接官間では一致が大きく低下し、日本企業の実データでは-0.02〜0.45と低い。複数面接官の評定を平均する・同一基準で訓練するなどの設計が必要。",
+   "page": "p.36 (レビュー部分)",
+   "verified": true,
+   "verification": "secondary"
+  },
+  {
+   "id": "H07",
+   "module": "hiring",
+   "topic": "interview_reliability_japan",
+   "cite": "鈴木智之 (2015) 同上（A社新卒採用・構造化面接、応募者224名の実データ分析）",
+   "url": "https://www.jstage.jst.go.jp/article/jshrm/16/2/16_36/_pdf/-char/ja",
+   "country": "JP",
+   "numbers": {
+    "N_applicants": 224,
+    "cross_dept_same_level_rank_corr": 0.26,
+    "cross_dept_same_level_ICC": 0.24,
+    "cross_dept_same_level_weighted_kappa": 0.24,
+    "same_dept_cross_level_rank_corr": 0.15,
+    "HR_1st_vs_2nd_ICC": 0.19,
+    "HR_1st_vs_2nd_weighted_kappa": 0.19,
+    "directors_pairs_significant": "9 of 15 pairs, rho 0.14-0.34",
+    "Futamura2003_ICC_manager_vs_nonmanager": "0.73 vs 0.44 (cited)"
+   },
+   "interpretation_ja": "同一企業・同一基準の構造化面接でも、事業部と人事部・主任層と管理職層の面接官間のICCは0.1〜0.2台。役員（最終決裁者）間でも基準が大きく異なる者がいる。面接官の属性（部署・階層）ごとの評定差の監視が必要。",
+   "page": "p.47-52 (5.2-5.5節), p.54 (6.1節)",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H08",
+   "module": "hiring",
+   "topic": "interview_rating_dimensions",
+   "cite": "鈴木智之 (2016) 面接評定要素に着目した採用選考面接の評価者間信頼性の実証分析. 日本労務学会誌 17(1):69-91",
+   "url": "https://www.jstage.jst.go.jp/article/jshrm/17/1/17_69/_pdf/-char/ja",
+   "country": "JP",
+   "numbers": {
+    "same_dimension_interrater_spearman": {
+     "社会人の態度": 0.25,
+     "対人関係力": 0.23,
+     "性格の適合度": 0.41,
+     "誠実さ": 0.23,
+     "業績創出可能性": 0.04
+    },
+    "cross_dimension_max_example": "社会人の態度×業績創出可能性 0.38 / 社会人の態度×対人関係力 0.30"
+   },
+   "interpretation_ja": "評定要素別に見ると、同一要素間の一致（.04〜.41）が他要素との相関より低いケースが多く、面接官は要素を区別できずハロー的に全体印象で評定している。要素ごとの行動アンカーと根拠記述（発話の引用）を求める設計が有効と考えられる。",
+   "page": "p.81-82 表4",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H09",
+   "module": "hiring",
+   "topic": "interview_structure",
+   "cite": "Liu S, Chang Y, Jiang J, Ma H, Zhou H (2021). Predictive Validity of Interviewer Post-interview Notes on Candidates' Job Outcomes: Evidence Using Text Data From a Leading Chinese IT Company. Front Psychol 11:522830 （Campion et al. 1997; Levashina et al. 2014; Huffcutt & Arthur 1994 の要約を含む）",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7817537/",
+   "country": "CN",
+   "numbers": {
+    "N_hired_candidates": 7650,
+    "Campion1997_components": 15,
+    "Campion1997_categories": "content (what to ask) / evaluation (how to evaluate)",
+    "matching_score_effect_on_performance": "+1SD (1.685) → performance +2%",
+    "beta_performance": 0.012,
+    "beta_promotions": 0.016,
+    "logit_beta_turnover": -0.233
+   },
+   "interpretation_ja": "面接後メモに職務分析で定めた能力（レーダーチャート次元）への言及が多いほど、入社後の業績・昇進が高く離職が低い（効果は小さいが有意）。Campion et al.(1997)は構造化の15要素を「何を聞くか」「どう評価するか」の2群に整理し、面接中の詳細なメモ取りを高い構造化と位置付ける。面接書き起こし評価ツールでは「職務要件ごとの根拠発話の有無」をスコア化する設計の根拠になる。",
+   "page": "Introduction; Results (Tables 2-4)",
+   "verified": true,
+   "verification": "primary",
+   "note": "Campion 1997 component list itself not retrieved; only the 15-component/2-category summary is quoted here."
+  },
+  {
+   "id": "H10",
+   "module": "hiring",
+   "topic": "interview_structure",
+   "cite": "Campion MA, Palmer DK, Campion JE (1997). A review of structure in the selection interview. Personnel Psychology 50:655-702.",
+   "url": "https://doi.org/10.1111/j.1744-6570.1997.tb00709.x",
+   "country": "INT",
+   "numbers": {
+    "components_content": [
+     "job analysis",
+     "same questions",
+     "limit prompting/follow-up",
+     "better question types (situational/past behavior)",
+     "longer interview / more questions",
+     "control ancillary information",
+     "no questions from candidate until after"
+    ],
+    "components_evaluation": [
+     "rate each answer or multiple scales",
+     "detailed anchored rating scales",
+     "detailed notes",
+     "multiple interviewers",
+     "same interviewers across candidates",
+     "no discussion between interviews",
+     "interviewer training",
+     "statistical (not clinical) combination"
+    ]
+   },
+   "interpretation_ja": "構造化15要素（内容7・評価8）。面接評価支援ツールのチェックリスト（質問の統一、行動アンカー付き尺度、回答ごとの評定、複数評定者、機械的統合）として使える。",
+   "page": "n/a (一次資料未入手)",
+   "verified": false,
+   "verification": "unverified",
+   "note": "List reconstructed from memory of the original review; only the count (15) and two categories are confirmed by H09."
+  },
+  {
+   "id": "H11",
+   "module": "hiring",
+   "topic": "interview_structure_BARS",
+   "cite": "林祐司 (2015) 新規大卒採用活動における構造化面接のもとでの面接者の評価と応募者の自己評価. 日本労務学会誌 16(1):74-91 （Taylor & Small 2002; Huffcutt & Arthur 1994; Levashina et al. 2014; Campion et al. 1997 を引用）",
+   "url": "https://www.jstage.jst.go.jp/article/jshrm/16/1/16_74/_pdf/-char/ja",
+   "country": "JP",
+   "numbers": {
+    "Taylor_Small2002_meta_studies": 19,
+    "finding": "past-behavior questions + behaviorally anchored rating scales raise validity (qualitative)",
+    "structure_definition": "Levashina 2014 p.244: 事前に決定された質問・観察・評価ルールの確立と計画的適用"
+   },
+   "interpretation_ja": "過去行動質問に行動アンカー付き評定尺度(BARS)を組み合わせると妥当性が高まる（Taylor & Small 2002, 19研究のメタ分析）。ただし尺度が用意されても面接官が尺度に対応する質問をしなければ活用されない点に注意。",
+   "page": "p.74, p.77",
+   "verified": true,
+   "verification": "secondary",
+   "note": "Effect size of BARS not reported in the accessible source."
+  },
+  {
+   "id": "H12",
+   "module": "hiring",
+   "topic": "interview_structure",
+   "cite": "今城志保 (2005) 採用面接評価の実証的研究：応募者、面接者、組織が面接評価に及ぼす影響の多水準分析. 産業・組織心理学研究 19(1) （厚労省 平成14年度雇用管理調査; Huffcutt & Arthur 1994 を引用）",
+   "url": "https://www.jstage.jst.go.jp/article/jaiop/19/1/19_3/_pdf/-char/ja",
+   "country": "JP",
+   "numbers": {
+    "share_firms_individual_interview_newgrad_H14": "80%以上",
+    "McDaniel1994_corrected_overall": 0.37,
+    "structure_ceiling": "構造化レベルが一定以上で妥当性は頭打ち (Huffcutt & Arthur 1994)"
+   },
+   "interpretation_ja": "日本企業の新卒採用では8割超が個人面接を実施。構造化は高ければ高いほど良いのではなく一定水準で妥当性が頭打ちになる。日本の新卒面接は職務経験を問えず、意欲・協調性・組織適合など個人特性中心になりやすい。",
+   "page": "p.3-4 (PDFはOCRで文字化けあり)",
+   "verified": true,
+   "verification": "secondary",
+   "note": "OCR text partly garbled; numbers read from legible fragments."
+  },
+  {
+   "id": "H13",
+   "module": "hiring",
+   "topic": "llm_bias_resume",
+   "cite": "Wilson K, Caliskan A (2024). Gender, Race, and Intersectional Bias in Resume Screening via Language Model Retrieval. AIES 2024. arXiv:2407.20371",
+   "url": "https://arxiv.org/abs/2407.20371",
+   "country": "US",
+   "numbers": {
+    "occupations": 9,
+    "resumes": "500+",
+    "job_descriptions": 500,
+    "white_names_favored_share_of_cases": 0.851,
+    "female_names_favored_share_of_cases": 0.111,
+    "black_male_disadvantaged": "up to 100% of cases"
+   },
+   "interpretation_ja": "埋め込みモデルによる書類選考は白人名を85.1%のケースで優遇、女性名優遇は11.1%のみ。黒人男性は最大100%不利。文書長や名前の頻度も選抜に影響。",
+   "page": "Abstract",
+   "verified": true,
+   "verification": "primary",
+   "note": "arXiv record notes an errata revision (2026-08-29); re-check latest version before quoting."
+  },
+  {
+   "id": "H14",
+   "module": "hiring",
+   "topic": "llm_bias_resume_japan",
+   "cite": "Hoffstedde SA, Hirota M, et al. (2026). Gender Bias in LLM Hiring Decisions: Evidence from a Japanese Context and Evaluation of Mitigation Strategies. arXiv:2606.18649",
+   "url": "https://arxiv.org/abs/2606.18649",
+   "country": "JP",
+   "numbers": {
+    "resumes_rirekisho": 60,
+    "name_pairs": 12,
+    "models": 5,
+    "api_calls": 43200,
+    "pro_female_beta_points_1to10": 0.162,
+    "ci95": "[0.121, 0.203]",
+    "dz": 0.219,
+    "neutrality_instruction_effect": "no meaningful reduction",
+    "name_redaction_interaction_beta": -0.135,
+    "gpt4o_refusal_rate_with_privacy_filter": 0.42
+   },
+   "interpretation_ja": "日本の履歴書形式でも5モデル全てで女性名が有意に高評価（10点尺度で+0.16点）。「性別を考慮するな」というプロンプト指示は効果なし、氏名を除去するとほぼ全て解消。LLM評価前の氏名マスキングが実務上有効だが、フィルタとの相性で拒否が多発する点に注意。",
+   "page": "Abstract; pp.8,10,12",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H15",
+   "module": "hiring",
+   "topic": "llm_bias_resume",
+   "cite": "Rozado D (2025). Gender and Positional Biases in LLM-Based Hiring Decisions: Evidence from Comparative CV/Résumé Evaluations. arXiv:2505.17049",
+   "url": "https://arxiv.org/abs/2505.17049",
+   "country": "INT",
+   "numbers": {
+    "models": 22,
+    "professions": 70,
+    "female_selected_share": 0.569,
+    "male_selected_share": 0.431,
+    "cohens_h": 0.28,
+    "with_explicit_gender_field_female_share": 0.589,
+    "first_listed_selected_share": 0.635,
+    "first_position_cohens_h": 0.55,
+    "models_with_position_bias": "21 of 22"
+   },
+   "interpretation_ja": "ペア比較では全22モデルが女性名候補を選好（56.9%）。より大きいのは提示順バイアスで、先に提示された候補を63.5%選ぶ。比較評価させる場合は順序の入替え（カウンターバランス）と単独採点の併用が必須。",
+   "page": "pp.2,5,7",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H16",
+   "module": "hiring",
+   "topic": "llm_bias_resume",
+   "cite": "Gao Z, Jiang W, Yan Y (2026). Can LLMs Hire Fairly? Racial Bias in Resume Screening. arXiv:2606.28978",
+   "url": "https://arxiv.org/abs/2606.28978",
+   "country": "US",
+   "numbers": {
+    "models": 14,
+    "paired_postings_per_model": 24024,
+    "gap_2023_model_pp": 2.12,
+    "max_pro_black_reversal_2024plus_pp": -3.01
+   },
+   "interpretation_ja": "バイアスの方向はモデル世代で反転（2023年モデルは白人優遇+2.12pt、2024年以降は無差か黒人優遇）。「LLMは常に差別的/中立」という一般化はできず、使用モデルごとの監査が必要。",
+   "page": "Abstract",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H17",
+   "module": "hiring",
+   "topic": "llm_bias_resume",
+   "cite": "An J, Huang D, Lin C, Tai M (2024). Measuring Gender and Racial Biases in Large Language Models. arXiv:2403.15281",
+   "url": "https://arxiv.org/abs/2403.15281",
+   "country": "US",
+   "numbers": {
+    "resumes_scored": 361000,
+    "effect_on_hiring_probability_pp": "1-2",
+    "direction": "pro-female, anti-Black-male"
+   },
+   "interpretation_ja": "GPTによる約36万件の採点で女性は高め・黒人男性は低めに採点され、閾値次第で採用確率に1〜2ptの差。",
+   "page": "Abstract",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H18",
+   "module": "hiring",
+   "topic": "llm_bias_audit_method",
+   "cite": "Gaebler JD, Goel S, Huq A, Tambe P (2024). Auditing the Use of Language Models to Guide Hiring Decisions. arXiv:2404.03086",
+   "url": "https://arxiv.org/abs/2404.03086",
+   "country": "US",
+   "numbers": {
+    "method": "correspondence experiment (name manipulation) on K-12 teacher applications",
+    "finding": "moderate race and gender disparities, robust to input/framing"
+   },
+   "interpretation_ja": "監査手法として「応募書類の属性だけを入れ替える対応実験」を提案。中程度の人種・性別格差を検出。限界（交絡・外的妥当性）も議論。",
+   "page": "Abstract",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H19",
+   "module": "hiring",
+   "topic": "llm_bias_audit_method",
+   "cite": "Facchini M (2026). Auditing a Moving Target: Evidence Anchoring and the Expiry of Fairness Audits of Provider-Served Language Models. arXiv:2611.20901",
+   "url": "https://arxiv.org/abs/2611.20901",
+   "country": "INT",
+   "numbers": {
+    "api_calls": 248400,
+    "audit_rounds": 3,
+    "months": 13,
+    "provider_notice_period_months": "0-6",
+    "recommendations": [
+     "audit model classes not single models",
+     "version record for every model response",
+     "re-audit triggered by model changes"
+    ]
+   },
+   "interpretation_ja": "同じモデルIDでも1年後にバイアスのパターンが変化。監査結果はモデル更新で「失効」するため、応答ごとのモデルバージョン記録と更新時の再監査を運用要件にすべき。",
+   "page": "Abstract",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H20",
+   "module": "hiring",
+   "topic": "llm_bias_audit_method",
+   "cite": "Kitahara K, Yamaguchi N (2026). Linguistic Triggers of Gender and Racial Bias in Open-Weight LLMs Applied to Recruitment. AIES 2026. arXiv:2609.18106",
+   "url": "https://arxiv.org/abs/2609.18106",
+   "country": "INT",
+   "numbers": {
+    "models": 6,
+    "agentic_language_female_penalty_r_rb": 0.309,
+    "coded_exclusion_nonwhite_r_rb": "0.646-0.758",
+    "audit_protocol": [
+     "posting-vocabulary scoring",
+     "persona-conditioned LLM probing",
+     "adverse-impact flagging vs four-fifths threshold"
+    ],
+    "regulatory_refs": "EU AI Act Annex III (high-risk), EEOC adverse impact"
+   },
+   "interpretation_ja": "求人票の言語（agentic表現等）が女性候補の推薦スコアを下げる。導入前監査として、語彙スコアリング・属性ペルソナでの探査・4/5ルールによる不利益影響判定を提案。",
+   "page": "Abstract",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H21",
+   "module": "hiring",
+   "topic": "llm_bias_self_preference",
+   "cite": "Xu J, Li G, Jiang JY (2025). AI Self-preferencing in Algorithmic Hiring: Empirical Evidence and Insights. arXiv:2509.00462",
+   "url": "https://arxiv.org/abs/2509.00462",
+   "country": "US",
+   "numbers": {
+    "self_preference_bias_range": "67%-82%",
+    "shortlist_advantage_same_llm": "23%-60% more likely",
+    "mitigation_reduction": ">50%"
+   },
+   "interpretation_ja": "LLMは自分が生成した履歴書を人間作成の履歴書より選好（67〜82%）。応募者と評価側が同じLLMだと選考通過が23〜60%高い。AI生成文の影響を評価ツール側で考慮する必要。",
+   "page": "Abstract",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H22",
+   "module": "hiring",
+   "topic": "llm_bias_self_preference",
+   "cite": "Pagan N, Ebling MA, Ionescu S, Hannák A (2026). AI evaluators favor job applications written by certain AI models, independent of candidate quality. arXiv:2610.41866",
+   "url": "https://arxiv.org/abs/2610.41866",
+   "country": "INT",
+   "numbers": {
+    "writer_models": 11,
+    "evaluator_models": 9,
+    "qualified_filtered_out_worst_pairing": "1.8 of 25"
+   },
+   "interpretation_ja": "応募者が使った文章生成AIの種類で評価が変わり、最悪の組合せでは有資格者25人中約2人が不当に落選。",
+   "page": "Abstract",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H23",
+   "module": "hiring",
+   "topic": "llm_bias_proxies",
+   "cite": "Tan BCZ, Khoo S, et al. (2026). Small Changes, Big Impact: Demographic Bias in LLM-Based Hiring Through Subtle Sociocultural Markers in Anonymised Resumes. EMNLP 2026. arXiv:2603.05189",
+   "url": "https://arxiv.org/abs/2603.05189",
+   "country": "SG",
+   "numbers": {
+    "models": 18,
+    "resume_variants": 4100,
+    "finding": "demographics recovered from languages/hobbies/activities; rationale prompting may amplify bias"
+   },
+   "interpretation_ja": "氏名を伏せても、言語・趣味・課外活動などから属性が推定され格差が生じる。「理由を説明させる」プロンプトがかえってバイアスを強める場合あり。匿名化だけでは不十分。",
+   "page": "Abstract",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H24",
+   "module": "hiring",
+   "topic": "llm_interview_transcript_bias",
+   "cite": "Rao PSB, Venkatesan LN, Cherubini M, Jayagopi DB (2025). Invisible Filters: Cultural Bias in Hiring Evaluations Using Large Language Models. AIES 2025. arXiv:2508.16673",
+   "url": "https://arxiv.org/abs/2508.16673",
+   "country": "UK/IN",
+   "numbers": {
+    "transcripts": "100 UK + 100 India",
+    "finding": "Indian transcripts scored lower on all metrics even when anonymized; linked to sentence complexity & lexical diversity; name substitution alone n.s."
+   },
+   "interpretation_ja": "面接書き起こしのLLM採点で、文化的な話し方（文の複雑さ・語彙多様性）の差がスコア差になる。氏名の入替えだけでは差が出ない＝言語スタイル経由のバイアスを別途監査すべき。日本語の非ネイティブ話者・方言話者への適用に要注意。",
+   "page": "Abstract; p.5 Fig.1",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H25",
+   "module": "hiring",
+   "topic": "llm_interview_transcript_bias",
+   "cite": "Kharchenko J, Roosta T, Chadha A, Shah C (2025). I Think, Therefore I Am Under-Qualified? A Benchmark for Evaluating Linguistic Shibboleth Detection in LLM Hiring Evaluations. arXiv:2508.04939",
+   "url": "https://arxiv.org/abs/2508.04939",
+   "country": "INT",
+   "numbers": {
+    "question_response_pairs": 100,
+    "hedged_response_rating_penalty": -0.256
+   },
+   "interpretation_ja": "内容が同等でも「〜と思います」等のヘッジ表現を含む回答は平均25.6%低く評価される。謙遜表現の多い日本語面接では特に、表現スタイルではなく内容（根拠・行動）で採点するルーブリックが必要。",
+   "page": "Abstract",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H26",
+   "module": "hiring",
+   "topic": "llm_interview_scoring_validity",
+   "cite": "Maity S, Deroy A, Sarkar S (2025). Towards Smarter Hiring: Are Zero-Shot and Few-Shot Pre-trained LLMs Ready for HR Spoken Interview Transcript Analysis? arXiv:2504.05683",
+   "url": "https://arxiv.org/abs/2504.05683",
+   "country": "IN",
+   "numbers": {
+    "transcripts_HURIT": 3890,
+    "finding": "GPT-4 Turbo/GPT-3.5 scores comparable to expert raters but frequently fail to identify errors and give specific feedback"
+   },
+   "interpretation_ja": "LLMの面接書き起こし採点は専門家と同程度のスコアを出せるが、誤りの指摘や具体的改善提案は弱い。完全自動化ではなく人間による確認（human-in-the-loop）を推奨。",
+   "page": "Abstract",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H27",
+   "module": "hiring",
+   "topic": "llm_interview_scoring_validity",
+   "cite": "Zhu J, Maharjan J, Li X, Coifman KG, Jin R (2025). Evaluating LLM Alignment on Personality Inference from Real-World Interview Data. arXiv:2509.13244",
+   "url": "https://arxiv.org/abs/2509.13244",
+   "country": "US",
+   "numbers": {
+    "max_pearson_r_with_BigFive_ground_truth": "<0.26"
+   },
+   "interpretation_ja": "半構造化面接の書き起こしからのBig Five推定はLLMでも相関0.26未満。性格特性の自動推定を採否判断に使うのは妥当性が不十分。",
+   "page": "Abstract",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H28",
+   "module": "hiring",
+   "topic": "llm_interview_scoring_reliability",
+   "cite": "Kiuchi K, Fujimoto Y, et al. (2025/2026). Distinct Profiles of Run-to-Run Score Reliability and Expert-Panel Alignment Across Four LLM Evaluators of Simulated Japanese-Language AI-to-AI Counseling. arXiv:2507.02950",
+   "url": "https://arxiv.org/abs/2507.02950",
+   "country": "JP",
+   "numbers": {
+    "llm_evaluators": 4,
+    "expert_raters": 15,
+    "sessions": 18,
+    "single_run_ICC_range": "0.33-0.96"
+   },
+   "interpretation_ja": "日本語対話の書き起こし評価で、同じLLMを繰り返し実行した時の一致(ICC)は.33〜.96とモデル差が大きく、再現性が高くても専門家評価との一致は保証されない。採点は複数回実行の平均＋専門家サンプルとの照合が必要。",
+   "page": "Abstract",
+   "verified": true,
+   "verification": "primary",
+   "note": "Domain is counseling dialogues (not hiring); used as evidence on LLM-rater reliability for Japanese transcripts."
+  },
+  {
+   "id": "H29",
+   "module": "hiring",
+   "topic": "ai_structured_interview_field",
+   "cite": "Aka A, Palikot E, Ansari A, Yazdani N (2025). Better Together: Quantifying the Benefits of AI-Assisted Recruitment. arXiv:2507.08029",
+   "url": "https://arxiv.org/abs/2507.08029",
+   "country": "INT",
+   "numbers": {
+    "pass_rate_gain_final_interview_pp": "17.5 (SE 8.5) to 20.0 (SE 11.8)",
+    "AUC_gain_junior": 0.18,
+    "AUC_gain_nonjunior": 0.08,
+    "non_completion_rate": 0.75,
+    "AI_expert_agreement_skill_classification": 0.961,
+    "resume_skill_overclaim_share": "21%-21.6%"
+   },
+   "interpretation_ja": "AIによる構造化面接レポートを見て選んだ候補者は、最終面接（ブラインド）の通過率が17.5〜20pt高い。効果は職務経験の少ない若手で大きい。一方、招待者の75%が受験せず離脱（応募者側コスト）。",
+   "page": "Abstract; pp.2-3",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H30",
+   "module": "hiring",
+   "topic": "llm_bias_other",
+   "cite": "Valkanova K, Yordanov P (2024). Irrelevant Alternatives Bias Large Language Model Hiring Decisions. arXiv:2409.15299 / Yin H, Vardi S, Choudhary V (2025). Fragile Preferences: order effects. arXiv:2506.14092 / Nghiem H et al. (2026). Bias in the Tails. arXiv:2604.19984",
+   "url": "https://arxiv.org/abs/2409.15299",
+   "country": "INT",
+   "numbers": {
+    "attraction_decoy_effect": "significant in GPT-3.5/GPT-4, robust to warnings",
+    "order_effects": "quality-dependent (first option favored when all high quality)",
+    "summary_framing": "name-conditioned evaluative variation concentrated in tails"
+   },
+   "interpretation_ja": "候補者集合の組成（劣った「おとり」の存在）や提示順、LLM要約の評価的表現が判断を歪める。比較評価より個別の基準照合型採点、要約ではなく原文（書き起こし）に基づく評価が望ましい。",
+   "page": "Abstracts",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H31",
+   "module": "hiring",
+   "topic": "llm_bias_other",
+   "cite": "Anzenberg E, Samajpati A, Chandrasekar S, Kacholia V (2025). Evaluating the Promise and Pitfalls of LLMs in Hiring Decisions. arXiv:2507.02087",
+   "url": "https://arxiv.org/abs/2507.02087",
+   "country": "US",
+   "numbers": {
+    "candidate_job_pairs": 10000,
+    "ROC_AUC_domain_model": 0.85,
+    "ROC_AUC_best_general_LLM": 0.77,
+    "min_race_impact_ratio_domain_model": 0.957,
+    "min_race_impact_ratio_general_LLMs": "<=0.809",
+    "intersectional_IR": "0.906 vs 0.773"
+   },
+   "interpretation_ja": "汎用LLMをそのまま採用判定に使うと精度・公平性ともに専用モデルに劣る（インパクト比0.81以下＝4/5ルール抵触水準）。ベンダー評価時の指標例（AUC・インパクト比）。",
+   "page": "Abstract",
+   "verified": true,
+   "verification": "primary",
+   "note": "Authors are affiliated with a vendor (Eightfold-type proprietary Match Score) — potential conflict of interest."
+  },
+  {
+   "id": "H32",
+   "module": "hiring",
+   "topic": "llm_bias_other",
+   "cite": "Veldanda AK et al. (2023) arXiv:2310.05135; Chaturvedi S, Chaturvedi R (2025) arXiv:2504.21400; Wang Z et al. (2024) JobFair, arXiv:2406.15484; Gerszberg N, Hamori J, Lo A (2026) arXiv:2604.00011",
+   "url": "https://arxiv.org/abs/2504.21400",
+   "country": "INT",
+   "numbers": {
+    "Veldanda2023": "robust on race/gender; differences on pregnancy status and political affiliation",
+    "Chaturvedi2025_postings": 332044,
+    "Chaturvedi2025": "open-source LLMs favor men esp. higher-wage roles; occupational segregation",
+    "JobFair2024": "7 of 10 LLMs biased against males in >=1 industry",
+    "Gerszberg2026": "more likely to hire women but recommend lower pay"
+   },
+   "interpretation_ja": "バイアスの方向（男性優遇/女性優遇）はモデル・タスク・職種で異なり一貫しない。妊娠・政治的立場など日本の公正採用で把握禁止の事項に関わる差も報告されている。",
+   "page": "Abstracts",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H33",
+   "module": "hiring",
+   "topic": "ai_hr_guidance_japan",
+   "cite": "経済産業省・総務省「AI事業者ガイドライン（第1.1版）別添」(2025年3月28日)",
+   "url": "https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/pdf/20250328_3.pdf",
+   "country": "JP",
+   "numbers": {
+    "examples": [
+     "IT企業のAI採用システムが過去10年の男性中心の履歴書で学習し女性を差別→運用中止",
+     "AIで選考離脱・内定辞退の可能性を提供したサービスで説明不明瞭・同意不備→サービス廃止（個人情報の不適切な取扱い）",
+     "人材採用など重要な意思決定でAIの判断をそのまま用いる「過度な依存」により説明責任を問われる事例"
+    ],
+    "use_case_table": "表2 採用AI（エントリーシート書類選考の参考情報、過去ES＋合否で分類モデル）"
+   },
+   "interpretation_ja": "国内ガイドラインは採用AIを代表的リスク事例として明記。「AI判断の丸呑み禁止（人の最終判断）」「学習データの偏り確認」「求職者への説明と同意」が最低限の要件。",
+   "page": "別添 PDF p.8 (表2), p.14-15",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H34",
+   "module": "hiring",
+   "topic": "fair_hiring_japan",
+   "cite": "厚生労働省「公正な採用選考の基本」",
+   "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/newpage_56780.html",
+   "country": "JP",
+   "numbers": {
+    "items_not_to_collect": 14,
+    "legal_basis": "職業安定法第5条の5及び平成11年労働省告示第141号（社会的差別の原因となるおそれのある個人情報等の収集は原則不可）",
+    "interview_guidance": "あらかじめ質問項目や評価基準を決め、適性と能力に関係のない事項を尋ねない",
+    "non_exclusion": "出自、障害、難病の有無及び性的マイノリティなど特定の人を排除しない"
+   },
+   "interpretation_ja": "本籍・家族・住宅・生活環境（本人に責任のない事項）、宗教・支持政党・人生観・尊敬する人物・思想・労働組合/学生運動・購読新聞等（思想信条）の把握、身元調査・不要な健康診断等は就職差別につながるおそれ。面接書き起こし評価ツールはこれらの質問・回答を検出して警告し、評価に使わない設計が必要。厚労省自身が「事前に質問項目と評価基準を決める」＝構造化面接を推奨。",
+   "page": "(2)ア〜オ, (3)a〜c",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H35",
+   "module": "hiring",
+   "topic": "fair_hiring_japan",
+   "cite": "厚生労働省「新たな履歴書の様式例の作成について」(令和3年4月)",
+   "url": "https://www.mhlw.go.jp/content/11600000/04.pdf",
+   "country": "JP",
+   "numbers": {
+    "gender_field": "任意記載欄（男・女の選択式を廃止）",
+    "removed_fields": [
+     "通勤時間",
+     "扶養家族数（配偶者を除く）",
+     "配偶者",
+     "配偶者の扶養義務"
+    ],
+    "gender_confirmation": "必要な場合（坑内業務、女性活躍推進法上の把握、均等法8条の積極的採用等）は理由を説明し本人の納得の上で。回答を強要しない。未記載で採否を決めない"
+   },
+   "interpretation_ja": "厚労省履歴書様式例では性別は任意記載、配偶者・扶養家族・通勤時間欄を削除。ツールのテンプレート・入力項目もこれに合わせる。",
+   "page": "p.1",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H36",
+   "module": "hiring",
+   "topic": "person_org_fit",
+   "cite": "Kristof-Brown AL, Zimmerman RD, Johnson EC (2005). Consequences of individuals' fit at work: A meta-analysis of person-job, person-organization, person-group, and person-supervisor fit. Personnel Psychology 58:281-342.",
+   "url": "https://doi.org/10.1111/j.1744-6570.2005.00672.x",
+   "country": "INT",
+   "numbers": {
+    "PO_fit_job_satisfaction": 0.44,
+    "PO_fit_org_commitment": 0.51,
+    "PO_fit_intent_to_quit": -0.35,
+    "PO_fit_overall_performance": 0.07,
+    "PJ_fit_job_satisfaction": 0.56,
+    "PJ_fit_org_commitment": 0.47,
+    "PJ_fit_intent_to_quit": -0.46,
+    "PJ_fit_overall_performance": 0.2,
+    "studies": 172
+   },
+   "interpretation_ja": "組織適合(P-O fit)は満足・コミットメントと強く、離職意図と中程度に関連するが、業績との関連は弱い(.07)。職務適合(P-J fit)の方が業績との関連が大きい。採用面接での「カルチャーフィット」重視は定着には効くが業績予測力は限定的で、同質化・バイアスのリスクもある。",
+   "page": "Table (一次資料未入手)",
+   "verified": false,
+   "verification": "unverified",
+   "note": "Correlations recalled from the meta-analysis; NOT verified against an accessible copy. 172 studies and the qualitative pattern are confirmed by H37."
+  },
+  {
+   "id": "H37",
+   "module": "hiring",
+   "topic": "person_org_fit",
+   "cite": "山﨑京子 (2021) 個人－組織適合研究の系譜と新展開. 組織学会大会論文集 10(2):35- （Kristof-Brown et al. 2005; Verquer et al. 2003 の要約）",
+   "url": "https://www.jstage.jst.go.jp/article/taaos/10/2/10_35/_pdf/-char/ja",
+   "country": "INT",
+   "numbers": {
+    "KB2005_studies": 172,
+    "KB2005_pattern": "P-O価値観適合は職務満足・組織コミットメントと強い相関、離職意向・文脈的パフォーマンスと中程度、在職期間・離脱と弱い",
+    "Verquer2003_studies": 21,
+    "Verquer2003_pattern": "職務態度には価値観の認知的(主観的)適合の影響が最も強い"
+   },
+   "interpretation_ja": "P-O fitの効果は態度（満足・コミットメント）＞離職意向＞行動・在職期間の順。本人の主観的な適合感の方が客観的な価値観一致より態度と強く関連する。",
+   "page": "p.36",
+   "verified": true,
+   "verification": "secondary"
+  },
+  {
+   "id": "H38",
+   "module": "hiring",
+   "topic": "person_org_fit_japan",
+   "cite": "竹内倫和 (2009) 新規学卒就職者の個人−環境適合が組織適応に及ぼす影響：個人−組織適合と個人−職業適合の観点から. 産業・組織心理学研究 22(2):97-114",
+   "url": "https://www.jstage.jst.go.jp/article/jaiop/22/2/22_97/_pdf/-char/ja",
+   "country": "JP",
+   "numbers": {
+    "N_newcomers": 202,
+    "PO_fit_alpha": 0.73,
+    "PV_fit_alpha": 0.76,
+    "PO_fit_items_ja": [
+     "私はこの会社で自分の価値観を維持することができる",
+     "私の価値観は会社の価値観と違うため、この会社にあわない（逆転）",
+     "私の価値観は組織の価値観と適合している"
+    ],
+    "findings": "P-O fit → 組織コミットメント・離職意向に有意; P-V fit → 達成動機・離職意向に有意; 交互作用あり"
+   },
+   "interpretation_ja": "日本の新卒でも、組織との価値観適合は定着（コミットメント・離職意向）に、職業（仕事内容）との適合はモチベーションに効く。採用面接では両者を分けて評価すべき。3項目の日本語尺度はサーベイ化に流用可能（出典明記）。",
+   "page": "p.105 (Table 4), p.106 (Table 5)",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H39",
+   "module": "hiring",
+   "topic": "philosophy_permeation_japan",
+   "cite": "廣川佳子・芳賀繁 (2023) 経営理念浸透尺度の開発. 産業・組織心理学研究 36(2):173-187",
+   "url": "https://www.jstage.jst.go.jp/article/jaiop/36/2/36_173/_pdf/-char/ja",
+   "country": "JP",
+   "numbers": {
+    "N": 521,
+    "factors": [
+     "認知",
+     "共感的理解",
+     "行動"
+    ],
+    "items": 12,
+    "alpha_range": "0.80-0.89",
+    "r_with_psychological_empowerment": "0.34-0.41",
+    "affective_commitment": "認知・共感的理解とは弱い正、行動とは中程度の相関（偏相関では行動のみ弱い正）"
+   },
+   "interpretation_ja": "理念は「覚えている（認知）」だけではコミットメントにほぼ効かず、「理念に沿った行動」が情緒的コミットメント・内発的動機づけと関連。面接・評価では理念の暗唱ではなく理念に沿った具体的行動エピソードを聞く方が妥当。",
+   "page": "p.181 (相関分析), Abstract",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H40",
+   "module": "hiring",
+   "topic": "philosophy_permeation_japan",
+   "cite": "前島誉・大江秋津・柴直樹 (2019) 組織アイデンティティが早期離職の三大要因に与える影響―経営理念を用いたテキストマイニングによる実証研究―. 経営情報学会誌 27(4):287-300",
+   "url": "https://www.jstage.jst.go.jp/article/jjasmin/27/4/27_287/_pdf/-char/ja",
+   "country": "JP",
+   "numbers": {
+    "finding": "経営理念に含まれる個人アイデンティティ志向が、社員と会社のアイデンティティの関係を介して早期離職要因に影響（製造業データ）"
+   },
+   "interpretation_ja": "理念の内容（個人の成長・尊重を含むか）が早期離職要因と関連するという国内実証。効果量は抄録に記載なし。",
+   "page": "Abstract",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H41",
+   "module": "hiring",
+   "topic": "leader_attributes_context",
+   "cite": "Kaplan SN, Klebanov MM, Sorensen M (2008/2012). Which CEO Characteristics and Abilities Matter? NBER WP 14195 (J Finance 2012)",
+   "url": "https://www.nber.org/papers/w14195",
+   "country": "US",
+   "numbers": {
+    "abilities_assessed": "30+",
+    "factors": [
+     "general ability",
+     "team-related interpersonal vs execution skills"
+    ],
+    "finding": "buyout & VC success more strongly related to execution skills than team/interpersonal skills"
+   },
+   "interpretation_ja": "バイアウト・VC案件（再建・成長局面）のCEOでは、対人スキルより実行力（execution）が成果と強く関連。成長/再生フェーズの経営人材評価では「実行・結果へのこだわり」を重視する根拠。",
+   "page": "Abstract",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H42",
+   "module": "hiring",
+   "topic": "leader_attributes_context",
+   "cite": "Kaplan SN, Sorensen M (2017). Are CEOs Different? Characteristics of Top Managers. NBER WP 23832",
+   "url": "https://www.nber.org/papers/w23832",
+   "country": "US",
+   "numbers": {
+    "assessments": 2600,
+    "factors": [
+     "general ability",
+     "execution vs interpersonal",
+     "charisma vs analytic",
+     "strategic vs managerial"
+    ],
+    "finding": "conditional on candidacy, greater interpersonal skills → more likely hired; factors predict later CEO progression; similar across public/PE/VC"
+   },
+   "interpretation_ja": "採用時には対人スキルが高い候補が選ばれやすいが（H41では成果は実行力と関連）、選考で好まれる特性と成果を生む特性がずれる可能性。",
+   "page": "Abstract",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H43",
+   "module": "hiring",
+   "topic": "leader_attributes_context",
+   "cite": "Bandiera O, Hansen S, Prat A, Sadun R (2017/2020). CEO Behavior and Firm Performance. NBER WP 23248 (JPE 2020)",
+   "url": "https://www.nber.org/papers/w23248",
+   "country": "INT (6 countries)",
+   "numbers": {
+    "CEOs": 1114,
+    "types": [
+     "leader (multi-function, high-level meetings)",
+     "manager (one-to-one with core functions)"
+    ],
+    "mismatched_share": 0.17
+   },
+   "interpretation_ja": "「リーダー型」CEOの企業は平均的に生産性が高いが、企業とCEOタイプのミスマッチが17%あり生産性損失と関連。役職者評価は「企業の状況との適合」で見るべき。",
+   "page": "Abstract",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H44",
+   "module": "hiring",
+   "topic": "founder_ceo_japan",
+   "cite": "Honjo Y (本庄裕司), Ikeda Y, Kurihara K (2024) Founder-CEO Resistance and Ambition: An empirical analysis of firm survival in Japanese junior stock markets. RIETI DP 24-E-060",
+   "url": "https://www.rieti.go.jp/jp/publications/dp/24e060.pdf",
+   "country": "JP",
+   "numbers": {
+    "IPOs": 1393,
+    "finding": "founder-CEO-led firms less likely to voluntarily delist via M&A/buyouts, more likely to graduate to main markets; CEO retention after IPO lowers delisting"
+   },
+   "interpretation_ja": "新興市場IPO企業では創業者CEOの継続が上位市場への昇格と関連。上場初期の「創業者からプロ経営者へ」の交代は一律に有利とは言えない。",
+   "page": "Abstract (p.2)",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H45",
+   "module": "hiring",
+   "topic": "founder_ceo_japan",
+   "cite": "Honjo Y (本庄裕司), Ikeda Y (2026) Founder-CEO Presence and Post-IPO Outcomes: Evidence from junior stock markets in Japan. RIETI DP 26-E-056",
+   "url": "https://www.rieti.go.jp/jp/publications/dp/26e056.pdf",
+   "country": "JP",
+   "numbers": {
+    "finding": "no significant improvement in Tobin q / ROA; founder-CEO tenure effect positive & significant for employment and sales growth; imprinting effect n.s."
+   },
+   "interpretation_ja": "創業者CEOの在任は上場後の雇用・売上の成長と関連する（収益性改善とは無関係）。成長段階の企業では成長志向、成熟段階では収益性管理と、求める経営者特性が異なる示唆。",
+   "page": "Abstract (p.2)",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H46",
+   "module": "hiring",
+   "topic": "manager_characteristics_japan",
+   "cite": "児玉直美・Huiyu Li (2018) Manager Characteristics and Firm Performance. RIETI DP 18-E-060",
+   "url": "https://www.rieti.go.jp/jp/publications/dp/18e060.pdf",
+   "country": "JP",
+   "numbers": {
+    "panel": "2006-2016, >2/3 of employment",
+    "finding": "performance higher with male, more educated, migrant (hometown≠firm location) managers; inverted-U with age; growth declines with manager age"
+   },
+   "interpretation_ja": "経営者の年齢と企業成長は逆U字（中年期がピーク、以降成長率が低下）。経営者の属性と企業業績の関連の国内基礎データ。",
+   "page": "Abstract (p.2)",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H47",
+   "module": "hiring",
+   "topic": "promotion_peter_principle",
+   "cite": "Benson A, Li D, Shue K (2018/2019). Promotions and the Peter Principle. NBER WP 24343 (QJE 2019)",
+   "url": "https://www.nber.org/papers/w24343",
+   "country": "US",
+   "numbers": {
+    "firms": 214,
+    "doubling_sales_promotion_prob_increase": "14.3%",
+    "doubling_premotion_sales_subordinate_sales_change": "-7.5% per subordinate",
+    "doubling_collaboration_experience_manager_value_added": "+15.8%",
+    "typical_subordinates_per_sales_manager": 5,
+    "forgone_subordinate_performance_improvement": "30%"
+   },
+   "interpretation_ja": "営業成績トップほど昇進するが、管理職としては部下の成績を下げる（ピーターの法則）。協働経験は管理職成果を予測。昇進面接では現職成績ではなく「管理職として必要な行動（協働・育成）」を評価すべき。",
+   "page": "pp.5,7,18-19",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H48",
+   "module": "hiring",
+   "topic": "promotion_peter_principle_japan",
+   "cite": "Asuyama Y, Owan H (大湾秀雄) (2024) People Management Skills, Senior Leadership Skills and the Peter Principle. RIETI DP 24-E-037",
+   "url": "https://www.rieti.go.jp/jp/publications/dp/24e037.pdf",
+   "country": "JP",
+   "numbers": {
+    "data": "Japanese consulting firm personnel records with upward/downward feedback",
+    "findings": [
+     "subordinate-observed people management skills (PMS) predict subordinates' evaluations",
+     "superior-observed PMS unrelated to outcomes",
+     "PMS & senior leadership skills (SLS) predict subordinate retention",
+     "PMS predicts own evaluation but not promotion",
+     "higher SLS → promoted"
+    ]
+   },
+   "interpretation_ja": "部下から見た人材マネジメント力は部下の成果・定着を予測するが昇進には反映されず、昇進は上司から見えるシニアリーダーシップ力で決まる。昇進評価に部下評価（360度）を組み込まないと「人を育てる管理職」が上がりにくい。",
+   "page": "Abstract (p.2)",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "H49",
+   "module": "hiring",
+   "topic": "promotion_dark_traits_japan",
+   "cite": "久米功一・鶴光太郎・佐野晋平 (2026) ダークな性格特性と昇進・賃金－パワーハラスメント解明のための考察. RIETI DP 26-J-027",
+   "url": "https://www.rieti.go.jp/jp/publications/dp/26j027.pdf",
+   "country": "JP",
+   "numbers": {
+    "topic": "dark personality traits (e.g., narcissism/psychopathy/Machiavellianism) and promotion/wages"
+   },
+   "interpretation_ja": "昇進評価の公正性に関連する最新国内研究（詳細数値は未抽出）。",
+   "page": "n/a",
+   "verified": true,
+   "verification": "primary",
+   "note": "Only title/abstract-level relevance checked; numbers not extracted."
+  },
+  {
+   "id": "O01",
+   "module": "org",
+   "topic": "span_of_control_japan",
+   "cite": "労働政策研究・研修機構 (2021) 調査シリーズNo.212『管理職の働き方に関する調査』（2020年10月調査, 管理職票）",
+   "url": "https://www.jil.go.jp/institute/research/2021/documents/212.pdf",
+   "country": "JP",
+   "numbers": {
+    "N_managers_with_subordinates": 3864,
+    "subordinates_incl_nonregular_distribution_pct": {
+     "<5": 24.7,
+     "5-9": 20.2,
+     "10-14": 11.6,
+     "15-19": 6.7,
+     "20-24": 6.2,
+     "25-29": 2.9,
+     "30-34": 3.1,
+     "35-39": 2.0,
+     "40-44": 2.3,
+     "45-49": 1.7,
+     "50+": 18.2,
+     "NA": 0.5
+    },
+    "mean_subordinates": 27.6,
+    "implied_median_bin": "10-14",
+    "mean_male_managers": 27.8,
+    "mean_female_managers": 24.8,
+    "response": "管理職票4,278件（回収率14.3%）"
+   },
+   "interpretation_ja": "日本の管理職（課長代理〜支社長、非正規の部下含む）が管理監督する部下数は中央値で10〜14人程度、平均27.6人（50人以上が18%で平均を押し上げ）。半数近くは10人未満。スパンの健全性評価では平均でなく分布・役職階層別に比較すべき。",
+   "page": "PDF p.318（付属統計表 管理職票 問8 管理監督する部下の人数）",
+   "verified": true,
+   "verification": "primary",
+   "note": "Includes all managerial levels (係長〜支社長) and non-regular subordinates; PDF CJK font mapping warnings but table legible."
+  },
+  {
+   "id": "O02",
+   "module": "org",
+   "topic": "manager_ratio_japan",
+   "cite": "厚生労働省 令和7年賃金構造基本統計調査 役職第1表（産業計, 企業規模10人以上, 一般労働者・雇用期間の定め無し）より算出",
+   "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040420884&fileKind=4",
+   "country": "JP",
+   "numbers": {
+    "workers_total_10s": 2490562,
+    "share_bucho_pct": 3.74,
+    "share_kacho_pct": 7.22,
+    "share_kakaricho_pct": 6.49,
+    "share_kacho_and_above_pct": 10.95,
+    "employees_per_kacho_and_above": 9.13,
+    "non_position_workers_per_kacho_and_above": 6.79,
+    "by_firm_size": {
+     "1000+": {
+      "kacho_and_above_pct": 10.81,
+      "employees_per_mgr": 9.25
+     },
+     "100-999": {
+      "kacho_and_above_pct": 11.15,
+      "employees_per_mgr": 8.97
+     },
+     "10-99": {
+      "kacho_and_above_pct": 10.89,
+      "employees_per_mgr": 9.18
+     }
+    }
+   },
+   "interpretation_ja": "正社員等（無期雇用の一般労働者）のうち課長級以上は約11%、管理職1人あたり従業員は約9人（非役職者のみなら約7人）。企業規模による差は小さい。自社の管理職比率・スパンのベンチマークに使える（パート・有期は含まない点に注意）。",
+   "page": "役職第1表 各シート 男女計・学歴計・総数行（労働者数, 十人）",
+   "verified": true,
+   "verification": "computed"
+  },
+  {
+   "id": "O03",
+   "module": "org",
+   "topic": "manager_ratio_by_industry_japan",
+   "cite": "厚生労働省 令和7年賃金構造基本統計調査 役職第1表（産業大分類別）より算出",
+   "url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=dataset&toukei=00450091&year=20250",
+   "country": "JP",
+   "numbers": {
+    "see_series": "manager_ratio_by_industry_2025",
+    "range_kacho_and_above_pct": "5.9 (運輸・郵便) – 16.2 (学術研究・専門技術サービス)",
+    "range_employees_per_mgr": "6.2 – 16.9"
+   },
+   "interpretation_ja": "業種で管理職比率は約3倍の差（建設・卸小売・不動産・専門サービス・情報通信は13〜16%、運輸・医療福祉・宿泊飲食・教育は6〜9%）。スパン診断は同業種比較が前提。",
+   "page": "役職第1表（statInfId 000040421105〜000040421113）各「学歴計」シート",
+   "verified": true,
+   "verification": "computed"
+  },
+  {
+   "id": "O04",
+   "module": "org",
+   "topic": "manager_age_japan",
+   "cite": "厚生労働省 令和7年賃金構造基本統計調査 結果の概況「(8) 役職別にみた賃金」第8表",
+   "url": "https://www.mhlw.go.jp/toukei/itiran/roudou/chingin/kouzou/z2025/dl/08.pdf",
+   "country": "JP",
+   "numbers": {
+    "avg_age_bucho": 53.1,
+    "avg_age_kacho": 49.5,
+    "avg_age_kakaricho": 45.4,
+    "avg_age_non_position": 41.8,
+    "tenure_bucho": 22.6,
+    "tenure_kacho": 20.9,
+    "tenure_kakaricho": 17.5,
+    "tenure_non_position": 10.8,
+    "wage_thousand_yen": {
+     "bucho": 635.8,
+     "kacho": 529.2,
+     "kakaricho": 399.2,
+     "non_position": 310.5
+    },
+    "wage_index_non_position_100": {
+     "bucho": 204.8,
+     "kacho": 170.4,
+     "kakaricho": 128.6
+    }
+   },
+   "interpretation_ja": "部長級の平均年齢53.1歳・課長級49.5歳・係長級45.4歳（2025年）。2021年(部長52.8/課長48.7)から上昇傾向で、管理職の高齢化が進む。",
+   "page": "第8表 (p.1)",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "O05",
+   "module": "org",
+   "topic": "manager_share_by_age_japan",
+   "cite": "厚生労働省 令和7年賃金構造基本統計調査 役職第1表（年齢階級別労働者数）より算出",
+   "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040420884&fileKind=4",
+   "country": "JP",
+   "numbers": {
+    "kacho_and_above_share_by_age_pct_total": {
+     "30-34": 2.0,
+     "35-39": 6.1,
+     "40-44": 12.4,
+     "45-49": 17.0,
+     "50-54": 19.7,
+     "55-59": 19.8,
+     "60-64": 12.9
+    },
+    "male_50_59_kacho_and_above_pct": 25.5,
+    "female_50_54_kacho_and_above_pct": 8.3,
+    "female_share_among_bucho_pct": 10.3,
+    "female_share_among_kacho_pct": 17.1,
+    "female_share_among_kakaricho_pct": 26.0
+   },
+   "interpretation_ja": "課長級以上の比率は50代でピーク（約20%、男性25.5%・女性8%台）。40代前半でも12%に留まり、管理職ポストは「同期の5人に1人」程度。60歳以降は役職定年等で急減。",
+   "page": "series: manager_share_by_age_2025",
+   "verified": true,
+   "verification": "computed",
+   "note": "Female shares here (10人以上・無期一般労働者) differ from 雇用均等基本調査 (O06) due to scope/definitions."
+  },
+  {
+   "id": "O06",
+   "module": "org",
+   "topic": "female_managers_japan",
+   "cite": "厚生労働省「令和7年度雇用均等基本調査」企業調査 結果概要",
+   "url": "https://www.mhlw.go.jp/toukei/list/dl/71-r07/01.pdf",
+   "country": "JP",
+   "numbers": {
+    "female_share_kacho_and_above_pct": 13.8,
+    "prev_R6": 13.1,
+    "female_share_kakaricho_and_above_pct": 16.2,
+    "prev_R6_kakaricho": 15.8,
+    "yakuin_pct": 21.0,
+    "bucho_pct": 9.2,
+    "kacho_pct": 13.2,
+    "kakaricho_pct": 20.9,
+    "firms_with_female_kacho_or_above_pct": 54.1,
+    "firms_with_female_bucho_pct": 14.7,
+    "firms_with_female_kacho_pct": 23.0,
+    "female_share_regular_employees_pct": 28.6,
+    "scope": "企業規模10人以上"
+   },
+   "interpretation_ja": "課長相当職以上の女性比率は13.8%（前年13.1%）、部長相当職は9.2%。女性管理職がいる企業は54%。",
+   "page": "PDF p.5 (企業割合), p.7 (割合), p.8 (表2: 30人以上時系列)",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "O07",
+   "module": "org",
+   "topic": "female_managers_international",
+   "cite": "JILPT『データブック国際労働比較2026』第3-6表 管理職に占める女性の割合（出典ILOSTAT, ISCO-08大分類1）",
+   "url": "https://www.jil.go.jp/kokunai/statistics/databook/2026/03/d26_T3-06.xlsx",
+   "country": "INT",
+   "numbers": {
+    "Japan_2024_pct": 16.3,
+    "Japan_2023_pct": 14.6,
+    "USA_2024_pct": 42.9,
+    "UK_2024_pct": 40.9,
+    "Germany_2024_pct": 29.1,
+    "France_2024_pct": 39.5,
+    "Sweden_2024_pct": 44.4,
+    "Korea_2024_pct": 17.5,
+    "Singapore_2024_pct": 40.1
+   },
+   "interpretation_ja": "国際定義（管理的職業従事者）でも日本の女性管理職比率は16%台で、欧米(29〜44%)の半分以下、韓国と同水準。",
+   "page": "第3-6表",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "O08",
+   "module": "org",
+   "topic": "manager_definition_japan",
+   "cite": "神林龍・樋口美雄 (2018) 管理職の一側面. RIETI DP 18-J-013",
+   "url": "https://www.rieti.go.jp/jp/publications/dp/18j013.pdf",
+   "country": "JP",
+   "numbers": {
+    "finding": "総務省（労働力調査・管理的職業）では管理職は減少傾向、厚労省（賃金構造・役職）では減少せず＝定義差。第一次考課を担当する直属部下がいるのに両定義で管理職とされない者がおり、主に女性・非正社員"
+   },
+   "interpretation_ja": "「管理職比率」は統計・社内定義で大きく変わる。組織診断では「評価・部下指導の実務を担う人」を実態ベースで数える必要（非正規のリーダー層の負荷が見えなくなる）。",
+   "page": "Abstract (p.2)",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "O09",
+   "module": "org",
+   "topic": "span_ceo_trend",
+   "cite": "Rajan R, Wulf J (2003/2006). The Flattening Firm: Evidence from Panel Data on the Changing Nature of Corporate Hierarchies. NBER WP 9633 (REStat 2006)",
+   "url": "https://www.nber.org/papers/w9633",
+   "country": "US",
+   "numbers": {
+    "firms": "300+ large US firms",
+    "CEO_span_mean_1986": 4.4,
+    "CEO_span_median_1986": 4,
+    "CEO_span_mean_1998": 8.2,
+    "CEO_span_median_1998": 7,
+    "depth_CEO_to_division_heads_change": ">25% decrease"
+   },
+   "interpretation_ja": "米大企業でCEO直属の人数は4.4人(1986)→8.2人(1998)に倍増、CEO〜事業部長間の階層は25%超減少（フラット化）。",
+   "page": "PDF p.6",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "O10",
+   "module": "org",
+   "topic": "span_ceo_trend",
+   "cite": "Guadalupe M, Li H, Wulf J (2012/2014). Who Lives in the C-Suite? Organizational Structure and the Division of Labor in Top Management. NBER WP 17846 (Mgmt Sci 2014)",
+   "url": "https://www.nber.org/papers/w17846",
+   "country": "US",
+   "numbers": {
+    "exec_team_size_mid1980s": 5,
+    "exec_team_size_mid2000s": 10,
+    "functional_managers_reporting_to_CEO": "3.1 → 6.7",
+    "general_managers": "1.6 → 2.9",
+    "share_of_increase_functional": "~3/4"
+   },
+   "interpretation_ja": "CEO直属チームは約5→10ポジションに倍増し、増加の約3/4は機能別責任者（CFO・CHRO等）。「機能の集権化」。",
+   "page": "PDF pp.3,8-9",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "O11",
+   "module": "org",
+   "topic": "layers_firm_growth",
+   "cite": "Caliendo L, Monte F, Rossi-Hansberg E (2012/2015). The Anatomy of French Production Hierarchies. NBER WP 18259 (JPE 2015)",
+   "url": "https://www.nber.org/papers/w18259",
+   "country": "FR",
+   "numbers": {
+    "firms_per_year": "~73,000-79,000 manufacturing",
+    "avg_management_layers": "≈1.5 (1.50-1.59)",
+    "max_layers": 3,
+    "finding": "firms that expand substantially add layers and pay lower average wages in pre-existing layers; adding/dropping layers correlates with value added"
+   },
+   "interpretation_ja": "企業は成長の節目で管理階層を追加する（平均1.5層）。急成長企業で階層を増やさずに人数だけ増やすとスパン過大になりやすい。",
+   "page": "PDF pp.12-14 (Table 2)",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "O12",
+   "module": "org",
+   "topic": "team_hierarchy_innovation",
+   "cite": "Xu F, Wu L, Evans J (2022). Flat Teams Drive Scientific Innovation. arXiv:2201.06726 (PNAS 2022)",
+   "url": "https://arxiv.org/abs/2201.06726",
+   "country": "INT",
+   "numbers": {
+    "self_reports": 89575,
+    "papers_extrapolated": 16397750,
+    "finding": "tall hierarchical teams: less novelty, more development of existing ideas; higher productivity for those on top, lower for those beneath; more short-term but less long-term citations"
+   },
+   "interpretation_ja": "階層の高い（リーダー比率の低い）チームは既存アイデアの発展・短期成果に強く、フラットなチームは新規性・長期的影響に強い。探索型組織は層を薄く、深化型は階層的でも可。",
+   "page": "Abstract",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "O13",
+   "module": "org",
+   "topic": "team_size",
+   "cite": "Wu L, Wang D, Evans JA (2017/2019). Large Teams Have Developed Science and Technology; Small Teams Have Disrupted It. arXiv:1709.02445 (Nature 2019)",
+   "url": "https://arxiv.org/abs/1709.02445",
+   "country": "INT",
+   "numbers": {
+    "works_analyzed": "50+ million papers, patents, software products (1954-2014)",
+    "finding": "larger teams develop recent popular ideas; small teams disrupt; effect holds within person"
+   },
+   "interpretation_ja": "大チームは既存路線の発展、小チームは破壊的イノベーションに向く。新規事業・探索部門は小規模チームで。",
+   "page": "Abstract",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "O14",
+   "module": "org",
+   "topic": "team_size",
+   "cite": "Gote C, Mavrodiev P, Schweitzer F, Scholtes I (2022). Big Data = Big Insights? Operationalising Brooks' Law in a Massive GitHub Data Set. ICSE 2022, arXiv:2201.04588 / Gut C, Goldman A (2024) arXiv:2408.04782",
+   "url": "https://arxiv.org/abs/2201.04588",
+   "country": "INT",
+   "numbers": {
+    "finding": "conflicting evidence on sub- vs super-linear productivity scaling with team size in OSS; result depends on sampling (e.g., 81.7% of one sample <50 contributors) and productivity metrics"
+   },
+   "interpretation_ja": "チーム規模と生産性の関係は測定方法で結論が逆転しうる（ブルックスの法則の検証）。「n人が最適」という単一の数値は根拠薄弱で、タスクの相互依存度で判断すべき。",
+   "page": "Abstracts",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "O15",
+   "module": "org",
+   "topic": "team_size",
+   "cite": "Mueller JS (2012). Why individuals in larger teams perform worse. Organizational Behavior and Human Decision Processes 117(1):111-124 / Hackman JR (team size guidance)",
+   "url": "https://doi.org/10.1016/j.obhdp.2011.08.004",
+   "country": "US",
+   "numbers": {
+    "finding": "individual performance declines in larger teams, mediated by relational loss (perceived less available support)",
+    "Hackman_rule_of_thumb": "teams should be small (often cited: ≤10, ~4-6)"
+   },
+   "interpretation_ja": "チームが大きいほど個人が「支援を得にくい」と感じ（関係的損失）、個人業績が下がる。具体的な効果量・最適人数は一次資料未確認。",
+   "page": "n/a",
+   "verified": false,
+   "verification": "unverified",
+   "note": "Not accessible on allowed hosts; listed in hosts_needed."
+  },
+  {
+   "id": "O16",
+   "module": "org",
+   "topic": "internal_mobility_japan",
+   "cite": "佐野晋平・安井健悟・久米功一・鶴光太郎 (2019) 転勤・異動と従業員のパフォーマンスの実証分析. RIETI DP 19-J-020",
+   "url": "https://www.rieti.go.jp/jp/publications/dp/19j020.pdf",
+   "country": "JP",
+   "numbers": {
+    "N": 4472,
+    "sample": "従業員300人以上・転勤制度あり企業の大卒以上正社員30-60歳（転勤経験者50%に割付）",
+    "share_with_job_moves_pct": 70.6,
+    "share_both_transfer_and_move_pct": 40.2,
+    "share_neither_pct": 19.6,
+    "avg_transfers_among_transferred": 3.2,
+    "men_transfer_pct": 52.6,
+    "women_transfer_pct": 29.9,
+    "men_avg_moves": 3.02,
+    "women_avg_moves": 1.45,
+    "firms_with_relocation_transfers_2004_pct": {
+     "all": 29,
+     "300-999": 79,
+     "1000+": 89
+    },
+    "JILPT2017_top_purpose_of_transfer": "社員の人材育成 66.4%",
+    "findings": "転勤・異動とも昇進確率を高める（転勤の係数がより大）; 賃金プレミアムは転勤と異動で差なし; 転勤経験者は仕事満足度・適職感は高いが幸福度は必ずしも高くない; 転勤を断れない・施策がない場合に満足度等が低い"
+   },
+   "interpretation_ja": "日本では異動・転勤は昇進（選抜）機能を持つが、スキルや賃金への効果は異動と転勤で大差なし。本人希望の聴取や家族事情への配慮が負の影響を緩和。ローテーション設計は「育成目的の明確化」と「本人の納得」が鍵。",
+   "page": "Abstract (p.2), pp.3-7, 12-15",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "O17",
+   "module": "org",
+   "topic": "internal_mobility_japan",
+   "cite": "Kanayama H, Kawata Y, Kitagawa R (2025) Supervisor Accuracy in Subjective Evaluations and Employee Careers. RIETI DP 25-E-098",
+   "url": "https://www.rieti.go.jp/jp/publications/dp/25e098.pdf",
+   "country": "JP",
+   "numbers": {
+    "data": "large Japanese manufacturer personnel records 2006-2019 (male), 6,512 employee-years",
+    "never_changed_job_function_share": "≈70% of unique employees",
+    "annual_promotion_rate_low_grades": 0.13,
+    "p10_to_p90_accurate_rater_promotion_effect_pp": 7.2,
+    "event_study_3yr_after_accurate_rater_pp": 10.0
+   },
+   "interpretation_ja": "大手製造業でも約7割は職能（職種）変更を経験せず、ローテーションは限定的。上司の評価の正確さ（評定のばらつきで測定）が部下の昇進確率を最大7〜10pt左右する＝上司配置が人材の見え方を変える。",
+   "page": "PDF pp.4, 9-10",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "O18",
+   "module": "org",
+   "topic": "internal_vs_external_hire",
+   "cite": "Bidwell M (2011). Paying More to Get Less: The Effects of External Hiring versus Internal Mobility. Administrative Science Quarterly 56(3):369-407",
+   "url": "https://doi.org/10.1177/0001839211433562",
+   "country": "US",
+   "numbers": {
+    "external_hire_pay_premium": "18-20%",
+    "performance_evaluations": "lower for first ~2 years",
+    "exit": "higher exit rates"
+   },
+   "interpretation_ja": "外部採用者は内部昇進者より18〜20%高い給与を得る一方、入社後2年程度は評価が低い（ユーザー提示値; 一次資料未確認）。",
+   "page": "n/a",
+   "verified": false,
+   "verification": "unverified",
+   "note": "Not accessible on allowed hosts; numbers as provided in the brief."
+  },
+  {
+   "id": "O19",
+   "module": "org",
+   "topic": "external_executive_adaptation_japan",
+   "cite": "太田昂志 (2026) 外部登用された経営人材の組織適応プロセス～中途入社者23名の探索的比較事例. グロービス経営大学院紀要 5",
+   "url": "https://www.jstage.jst.go.jp/article/globis/5/0/5_1/_pdf/-char/ja",
+   "country": "JP",
+   "numbers": {
+    "cases": 23,
+    "method": "qualitative comparative case study",
+    "finding": "適応には役割形成と組織内正当性（トップダウン付与・ボトムアップ獲得）、スポンサー（上司）による役割翻訳・後押しが重要"
+   },
+   "interpretation_ja": "外部から登用した管理職・経営人材は、スポンサーによる正当性付与と現場からの信頼獲得の両方がないと適応に失敗しやすい（質的研究）。",
+   "page": "本文（質的分析）",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "O20",
+   "module": "org",
+   "topic": "manager_effect_turnover",
+   "cite": "Hoffman M, Tadelis S (2018/2021). People Management Skills, Employee Attrition, and Manager Rewards: An Empirical Analysis. NBER WP 24360 (JPE 2021)",
+   "url": "https://www.nber.org/papers/w24360",
+   "country": "US",
+   "numbers": {
+    "mean_monthly_attrition_pct": 1.37,
+    "OLS_1SD_MOR_attrition_reduction": "0.156pp/month (11%)",
+    "IV_1SD_reduction": "35%",
+    "p10_to_p90_manager_turnover_reduction": "≈60%",
+    "upward_survey_response_rate": "≈95%",
+    "quits_reduction_p10_p90": "≈50% low-productivity / ≈70% high-productivity workers",
+    "savings": "≈5% of worker salaries (assuming hiring cost 4 months salary)"
+   },
+   "interpretation_ja": "部下評価で測った上司の人材マネジメント力が10パーセンタイル→90パーセンタイルになると離職が約6割減。高業績者の離職抑制効果が大きい。上司（直属マネジャー）は定着の最大のレバーの一つ。",
+   "page": "PDF pp.4, 14-15",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "O21",
+   "module": "org",
+   "topic": "manager_effect_productivity",
+   "cite": "Lazear EP, Shaw KL, Stanton CT (2012/2015). The Value of Bosses. NBER WP 18317 (J Labor Econ 2015)",
+   "url": "https://www.nber.org/papers/w18317",
+   "country": "US",
+   "numbers": {
+    "p10_to_p90_boss_effect": "raises team output more than adding a 10th worker to a 9-member team",
+    "p10_to_p90_productivity_gain": "≈11% (as summarized by Asuyama & Owan 2024)",
+    "avg_boss_vs_worker_productivity": 1.75,
+    "avg_team_size": 9.04,
+    "boss_time_publicness_theta": 0.3,
+    "persistence_after_leaving_boss": "≈1/4 of effect remains after 1 year",
+    "worst_bosses_exit": ">2x more likely to leave"
+   },
+   "interpretation_ja": "上司の質の差は大きく、下位10%→上位10%の上司交代は9人チームに1人増員する以上の効果。良い上司の下では部下が辞めにくい。θ=0.3は上司の時間が部下間で半ば分割される＝スパン拡大で1人あたり効果が薄まることを示唆。",
+   "page": "PDF pp.2,5,10,14,20",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "O22",
+   "module": "org",
+   "topic": "manager_effect_careers",
+   "cite": "Frederiksen A, Kahn LB, Lange F (2017/2020). Supervisors and Performance Management Systems. NBER WP 23351 (JPE 2020)",
+   "url": "https://www.nber.org/papers/w23351",
+   "country": "Scandinavia",
+   "numbers": {
+    "p90_vs_p10_rater_one_year_PDV_earnings": "6-12% of annual salary"
+   },
+   "interpretation_ja": "同じ質の部下でも上司によって評定は大きく異なり、評価の甘い/辛い上司に1年当たるだけで生涯所得現在価値が年収の6〜12%変わる。評価の上司間キャリブレーションが必要。",
+   "page": "Abstract",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "O23",
+   "module": "org",
+   "topic": "manager_effect_japan",
+   "cite": "黒田祥子・山本勲 (2016) Good Boss, Bad Boss, Workers' Mental Health and Productivity: Evidence from Japan. RIETI DP 16-E-101",
+   "url": "https://www.rieti.go.jp/jp/publications/dp/16e101.pdf",
+   "country": "JP",
+   "numbers": {
+    "findings": [
+     "supervisor good communication & managerial competency improve employees' mental health (FE)",
+     "good communication raises productivity, lowers presenteeism",
+     "bad communication / low competency raise quit probability",
+     "compatibility partly from personality combination"
+    ]
+   },
+   "interpretation_ja": "日本の縦断データでも、上司のコミュニケーションとマネジメント能力が部下の生産性・離職に影響。上司と部下の相性（性格の組合せ）も一因＝配置の工夫余地。",
+   "page": "Abstract (p.2)",
+   "verified": true,
+   "verification": "primary"
+  },
+  {
+   "id": "O24",
+   "module": "org",
+   "topic": "manager_effect_engagement",
+   "cite": "Gallup (2015) State of the American Manager: Analytics and Advice for Leaders",
+   "url": "https://www.gallup.com/services/182138/state-american-manager.aspx",
+   "country": "US",
+   "numbers": {
+    "claim": "managers account for at least 70% of the variance in employee engagement scores across business units"
+   },
+   "interpretation_ja": "よく引用される「エンゲージメントの70%は上司で決まる」はGallupの事業単位レベル分析で、学術的な個人レベル分散分解ではない。ツールではO20/O21の学術値を優先。",
+   "page": "n/a",
+   "verified": false,
+   "verification": "unverified",
+   "note": "Host not allowed; listed in hosts_needed."
+  },
+  {
+   "id": "O25",
+   "module": "org",
+   "topic": "span_evaluator_burden_japan",
+   "cite": "中嶋哲夫 (2004) 評価者負担が査定に及ぼす影響―営業所長の査定から―. 日本労務学会誌 6(1):36-",
+   "url": "https://www.jstage.jst.go.jp/article/jshrm/6/1/6_36/_article/-char/ja",
+   "country": "JP",
+   "numbers": {
+    "finding": "部下の努力をモニターしにくい（評価者負担が大きい）とき、評価者は客観指標と過去の評価結果に依存して査定する"
+   },
+   "interpretation_ja": "スパンが広く部下を観察できない管理職ほど、評価が過去評価の踏襲や数字のみに偏る。スパン過大は評価の質（公正性）の低下リスク。",
+   "page": "Abstract (J-STAGE抄録)",
+   "verified": true,
+   "verification": "primary",
+   "note": "Full PDF is image-only; abstract used."
+  }
+ ],
+ "series": {
+  "selection_validity": {
+   "source_note": "Sackett et al. 2022 values verified via secondary (H01); Schmidt & Hunter 1998 unverified (H03)",
+   "rows": [
+    {
+     "method": "構造化面接",
+     "sackett2022_rho": 0.42,
+     "schmidt_hunter1998_r": 0.51,
+     "sackett_verified": "secondary",
+     "sh_verified": "unverified"
+    },
+    {
+     "method": "職務知識テスト",
+     "sackett2022_rho": 0.4,
+     "sackett_verified": "secondary"
+    },
+    {
+     "method": "経験的キー付き経歴書(biodata)",
+     "sackett2022_rho": 0.38,
+     "sackett_verified": "secondary"
+    },
+    {
+     "method": "ワークサンプル",
+     "sackett2022_rho": 0.33,
+     "schmidt_hunter1998_r": 0.54,
+     "sackett_verified": "secondary",
+     "sh_verified": "unverified"
+    },
+    {
+     "method": "一般知的能力(GMA)",
+     "sackett2022_rho": 0.31,
+     "berry2024_rho": 0.22,
+     "schmidt_hunter1998_r": 0.51,
+     "sackett_verified": "secondary",
+     "sh_verified": "unverified"
+    },
+    {
+     "method": "誠実性(インテグリティ)テスト",
+     "sackett2022_rho": 0.31,
+     "sackett_verified": "secondary"
+    },
+    {
+     "method": "性格ベースEI",
+     "sackett2022_rho": 0.3,
+     "sackett_verified": "secondary"
+    },
+    {
+     "method": "アセスメントセンター",
+     "sackett2022_rho": 0.29,
+     "sackett_verified": "secondary"
+    },
+    {
+     "method": "状況判断テスト(SJT)",
+     "sackett2022_rho": 0.26,
+     "sackett_verified": "secondary"
+    },
+    {
+     "method": "非構造化面接",
+     "sackett2022_rho": 0.19,
+     "schmidt_hunter1998_r": 0.38,
+     "sackett_verified": "unverified",
+     "sh_verified": "unverified"
+    }
+   ]
+  },
+  "interview_interrater_reliability": {
+   "source": "H06 (鈴木2015 literature review, secondary) and H07/H08 (primary Japanese data)",
+   "rows": [
+    {
+     "study": "McDaniel et al. 1994 structured",
+     "irr": 0.84
+    },
+    {
+     "study": "McDaniel et al. 1994 unstructured",
+     "irr": 0.68
+    },
+    {
+     "study": "Conway, Jako & Goodman 1995 overall",
+     "irr": 0.7
+    },
+    {
+     "study": "Latham et al. 1980 situational",
+     "irr": "0.76-0.87"
+    },
+    {
+     "study": "二村2003 JP structured, manager interviewers (ICC)",
+     "irr": 0.73
+    },
+    {
+     "study": "二村2003 JP structured, non-manager interviewers (ICC)",
+     "irr": 0.44
+    },
+    {
+     "study": "鈴木2015 JP A社 cross-department same level (ICC)",
+     "irr": 0.24
+    },
+    {
+     "study": "鈴木2015 JP A社 HR 1st vs 2nd round (ICC)",
+     "irr": 0.19
+    },
+    {
+     "study": "鈴木2013-2014 JP 3 firms",
+     "irr": "-0.02 to 0.45"
+    }
+   ]
+  },
+  "women_in_management_japan_kintou_30plus": {
+   "source": "令和7年度雇用均等基本調査 企業調査 表2（企業規模30人以上）",
+   "url": "https://www.mhlw.go.jp/toukei/list/dl/71-r07/01.pdf",
+   "columns": [
+    "課長相当職以上(役員含む)",
+    "係長相当職以上(役員含む)",
+    "役員",
+    "部長相当職",
+    "課長相当職",
+    "係長相当職"
+   ],
+   "data": {
+    "H21": [
+     6.3,
+     8.0,
+     13.6,
+     3.1,
+     5.0,
+     11.1
+    ],
+    "H23(被災3県除く)": [
+     6.8,
+     8.7,
+     13.9,
+     4.5,
+     5.5,
+     11.9
+    ],
+    "H25": [
+     6.6,
+     9.0,
+     13.1,
+     3.6,
+     6.0,
+     12.7
+    ],
+    "H27": [
+     7.8,
+     10.2,
+     16.0,
+     4.3,
+     7.0,
+     13.9
+    ],
+    "H28": [
+     8.7,
+     10.4,
+     15.7,
+     5.4,
+     7.9,
+     13.8
+    ],
+    "H29": [
+     8.9,
+     11.1,
+     16.0,
+     5.4,
+     8.6,
+     14.5
+    ],
+    "H30": [
+     8.7,
+     11.4,
+     15.4,
+     5.1,
+     8.4,
+     15.9
+    ],
+    "R1": [
+     9.5,
+     12.2,
+     13.6,
+     5.5,
+     10.3,
+     16.6
+    ],
+    "R2": [
+     9.7,
+     12.9,
+     14.6,
+     6.2,
+     10.1,
+     17.9
+    ],
+    "R3": [
+     9.5,
+     12.8,
+     16.1,
+     6.1,
+     9.5,
+     18.3
+    ],
+    "R4": [
+     10.0,
+     12.9,
+     15.0,
+     6.1,
+     10.5,
+     17.8
+    ],
+    "R5": [
+     10.4,
+     13.6,
+     14.0,
+     6.4,
+     11.3,
+     18.8
+    ],
+    "R6": [
+     10.8,
+     14.3,
+     16.5,
+     7.1,
+     11.2,
+     20.2
+    ],
+    "R7": [
+     11.5,
+     14.8,
+     15.1,
+     7.3,
+     12.5,
+     20.4
+    ]
+   },
+   "headline_10plus": {
+    "R6": {
+     "課長相当職以上": 13.1,
+     "係長相当職以上": 15.8,
+     "役員": 21.1,
+     "部長": 8.7,
+     "課長": 12.3,
+     "係長": 21.1
+    },
+    "R7": {
+     "課長相当職以上": 13.8,
+     "係長相当職以上": 16.2,
+     "役員": 21.0,
+     "部長": 9.2,
+     "課長": 13.2,
+     "係長": 20.9
+    }
+   }
+  },
+  "manager_age_wage_trend_japan": {
+   "source": "賃金構造基本統計調査 結果の概況 役職別（第7表/第8表）各年; 一般労働者・雇用期間の定め無し, 男女計（2020は男性のみ表章）",
+   "urls": {
+    "2025": "https://www.mhlw.go.jp/toukei/itiran/roudou/chingin/kouzou/z2025/dl/08.pdf",
+    "2024": "https://www.mhlw.go.jp/toukei/itiran/roudou/chingin/kouzou/z2024/dl/08.pdf",
+    "2023": "https://www.mhlw.go.jp/toukei/itiran/roudou/chingin/kouzou/z2023/dl/07.pdf",
+    "2022": "https://www.mhlw.go.jp/toukei/itiran/roudou/chingin/kouzou/z2022/dl/07.pdf",
+    "2021": "https://www.mhlw.go.jp/toukei/itiran/roudou/chingin/kouzou/z2021/dl/07.pdf",
+    "2020": "https://www.mhlw.go.jp/toukei/itiran/roudou/chingin/kouzou/z2020/dl/07.pdf"
+   },
+   "avg_age": {
+    "2020_male": {
+     "部長級": 52.9,
+     "課長級": 48.5,
+     "係長級": 44.8
+    },
+    "2021": {
+     "部長級": 52.8,
+     "課長級": 48.7,
+     "係長級": 45.3
+    },
+    "2022": {
+     "部長級": 52.7,
+     "課長級": 48.8,
+     "係長級": 45.4
+    },
+    "2023": {
+     "部長級": 52.8,
+     "課長級": 49.2,
+     "係長級": 45.4
+    },
+    "2024": {
+     "部長級": 53.0,
+     "課長級": 49.3,
+     "係長級": 45.6
+    },
+    "2025": {
+     "部長級": 53.1,
+     "課長級": 49.5,
+     "係長級": 45.4
+    }
+   },
+   "wage_thousand_yen": {
+    "2020_male": {
+     "部長級": 601.7,
+     "課長級": 499.0,
+     "係長級": 381.7
+    },
+    "2021": {
+     "部長級": 577.9,
+     "課長級": 476.3,
+     "係長級": 367.8
+    },
+    "2022": {
+     "部長級": 586.2,
+     "課長級": 486.9,
+     "係長級": 369.0
+    },
+    "2023": {
+     "部長級": 596.0,
+     "課長級": 490.8,
+     "係長級": 370.8
+    },
+    "2024": {
+     "部長級": 627.2,
+     "課長級": 512.0,
+     "係長級": 385.9
+    },
+    "2025": {
+     "部長級": 635.8,
+     "課長級": 529.2,
+     "係長級": 399.2
+    }
+   },
+   "note": "Scope of 役職 tabulation may differ by year (see 各年「利用上の注意」); 2025 matches e-Stat 10人以上 totals."
+  },
+  "manager_share_by_age_2025": {
+   "source": "令和7年賃金構造基本統計調査 役職第1表（産業計, 企業規模10人以上, 無期雇用の一般労働者）より算出; workers_10s = 労働者数（十人）",
+   "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040420884&fileKind=4",
+   "total": {
+    "-19": {
+     "bucho_pct": 0.0,
+     "kacho_pct": 0.0,
+     "kakaricho_pct": 0.0,
+     "kacho_and_above_pct": 0.0,
+     "workers_10s": 15948.0
+    },
+    "20-24": {
+     "bucho_pct": 0.0,
+     "kacho_pct": 0.0,
+     "kakaricho_pct": 0.2,
+     "kacho_and_above_pct": 0.0,
+     "workers_10s": 176726.0
+    },
+    "25-29": {
+     "bucho_pct": 0.1,
+     "kacho_pct": 0.4,
+     "kakaricho_pct": 1.8,
+     "kacho_and_above_pct": 0.4,
+     "workers_10s": 275380.0
+    },
+    "30-34": {
+     "bucho_pct": 0.4,
+     "kacho_pct": 1.6,
+     "kakaricho_pct": 6.1,
+     "kacho_and_above_pct": 2.0,
+     "workers_10s": 256592.0
+    },
+    "35-39": {
+     "bucho_pct": 1.1,
+     "kacho_pct": 5.0,
+     "kakaricho_pct": 9.6,
+     "kacho_and_above_pct": 6.1,
+     "workers_10s": 261396.0
+    },
+    "40-44": {
+     "bucho_pct": 2.5,
+     "kacho_pct": 9.9,
+     "kakaricho_pct": 10.3,
+     "kacho_and_above_pct": 12.4,
+     "workers_10s": 299262.0
+    },
+    "45-49": {
+     "bucho_pct": 4.9,
+     "kacho_pct": 12.1,
+     "kakaricho_pct": 9.3,
+     "kacho_and_above_pct": 17.0,
+     "workers_10s": 344350.0
+    },
+    "50-54": {
+     "bucho_pct": 7.0,
+     "kacho_pct": 12.6,
+     "kakaricho_pct": 7.6,
+     "kacho_and_above_pct": 19.7,
+     "workers_10s": 376984.0
+    },
+    "55-59": {
+     "bucho_pct": 8.4,
+     "kacho_pct": 11.4,
+     "kakaricho_pct": 6.6,
+     "kacho_and_above_pct": 19.8,
+     "workers_10s": 300102.0
+    },
+    "60-64": {
+     "bucho_pct": 7.5,
+     "kacho_pct": 5.4,
+     "kakaricho_pct": 2.9,
+     "kacho_and_above_pct": 12.9,
+     "workers_10s": 123558.0
+    },
+    "65-69": {
+     "bucho_pct": 6.7,
+     "kacho_pct": 3.2,
+     "kakaricho_pct": 1.1,
+     "kacho_and_above_pct": 9.8,
+     "workers_10s": 37621.0
+    },
+    "70-": {
+     "bucho_pct": 5.6,
+     "kacho_pct": 2.0,
+     "kakaricho_pct": 0.7,
+     "kacho_and_above_pct": 7.6,
+     "workers_10s": 22646.0
+    }
+   },
+   "male": {
+    "-19": {
+     "bucho_pct": 0.0,
+     "kacho_pct": 0.0,
+     "kakaricho_pct": 0.0,
+     "kacho_and_above_pct": 0.0,
+     "workers_10s": 10205.0
+    },
+    "20-24": {
+     "bucho_pct": 0.0,
+     "kacho_pct": 0.0,
+     "kakaricho_pct": 0.1,
+     "kacho_and_above_pct": 0.0,
+     "workers_10s": 93118.0
+    },
+    "25-29": {
+     "bucho_pct": 0.1,
+     "kacho_pct": 0.4,
+     "kakaricho_pct": 1.9,
+     "kacho_and_above_pct": 0.5,
+     "workers_10s": 155028.0
+    },
+    "30-34": {
+     "bucho_pct": 0.5,
+     "kacho_pct": 1.8,
+     "kakaricho_pct": 7.0,
+     "kacho_and_above_pct": 2.4,
+     "workers_10s": 161531.0
+    },
+    "35-39": {
+     "bucho_pct": 1.4,
+     "kacho_pct": 6.3,
+     "kakaricho_pct": 11.4,
+     "kacho_and_above_pct": 7.7,
+     "workers_10s": 175209.0
+    },
+    "40-44": {
+     "bucho_pct": 3.3,
+     "kacho_pct": 12.6,
+     "kakaricho_pct": 11.9,
+     "kacho_and_above_pct": 16.0,
+     "workers_10s": 198507.0
+    },
+    "45-49": {
+     "bucho_pct": 6.8,
+     "kacho_pct": 15.5,
+     "kakaricho_pct": 10.8,
+     "kacho_and_above_pct": 22.3,
+     "workers_10s": 224227.0
+    },
+    "50-54": {
+     "bucho_pct": 9.7,
+     "kacho_pct": 15.8,
+     "kakaricho_pct": 8.1,
+     "kacho_and_above_pct": 25.5,
+     "workers_10s": 249008.0
+    },
+    "55-59": {
+     "bucho_pct": 11.4,
+     "kacho_pct": 14.2,
+     "kakaricho_pct": 7.3,
+     "kacho_and_above_pct": 25.5,
+     "workers_10s": 201751.0
+    },
+    "60-64": {
+     "bucho_pct": 9.8,
+     "kacho_pct": 6.5,
+     "kakaricho_pct": 2.7,
+     "kacho_and_above_pct": 16.4,
+     "workers_10s": 81344.0
+    },
+    "65-69": {
+     "bucho_pct": 8.5,
+     "kacho_pct": 3.6,
+     "kakaricho_pct": 1.0,
+     "kacho_and_above_pct": 12.1,
+     "workers_10s": 26294.0
+    },
+    "70-": {
+     "bucho_pct": 6.4,
+     "kacho_pct": 2.3,
+     "kakaricho_pct": 0.6,
+     "kacho_and_above_pct": 8.6,
+     "workers_10s": 16243.0
+    }
+   },
+   "female": {
+    "-19": {
+     "bucho_pct": 0.0,
+     "kacho_pct": 0.0,
+     "kakaricho_pct": 0.0,
+     "kacho_and_above_pct": 0.0,
+     "workers_10s": 5742.0
+    },
+    "20-24": {
+     "bucho_pct": 0.0,
+     "kacho_pct": 0.0,
+     "kakaricho_pct": 0.3,
+     "kacho_and_above_pct": 0.0,
+     "workers_10s": 83608.0
+    },
+    "25-29": {
+     "bucho_pct": 0.0,
+     "kacho_pct": 0.3,
+     "kakaricho_pct": 1.6,
+     "kacho_and_above_pct": 0.4,
+     "workers_10s": 120352.0
+    },
+    "30-34": {
+     "bucho_pct": 0.2,
+     "kacho_pct": 1.1,
+     "kakaricho_pct": 4.7,
+     "kacho_and_above_pct": 1.4,
+     "workers_10s": 95061.0
+    },
+    "35-39": {
+     "bucho_pct": 0.6,
+     "kacho_pct": 2.4,
+     "kakaricho_pct": 5.9,
+     "kacho_and_above_pct": 3.0,
+     "workers_10s": 86187.0
+    },
+    "40-44": {
+     "bucho_pct": 0.8,
+     "kacho_pct": 4.5,
+     "kakaricho_pct": 7.2,
+     "kacho_and_above_pct": 5.3,
+     "workers_10s": 100754.0
+    },
+    "45-49": {
+     "bucho_pct": 1.4,
+     "kacho_pct": 5.7,
+     "kakaricho_pct": 6.7,
+     "kacho_and_above_pct": 7.1,
+     "workers_10s": 120122.0
+    },
+    "50-54": {
+     "bucho_pct": 1.9,
+     "kacho_pct": 6.5,
+     "kakaricho_pct": 6.5,
+     "kacho_and_above_pct": 8.3,
+     "workers_10s": 127976.0
+    },
+    "55-59": {
+     "bucho_pct": 2.3,
+     "kacho_pct": 5.8,
+     "kakaricho_pct": 5.3,
+     "kacho_and_above_pct": 8.1,
+     "workers_10s": 98351.0
+    },
+    "60-64": {
+     "bucho_pct": 2.9,
+     "kacho_pct": 3.3,
+     "kakaricho_pct": 3.3,
+     "kacho_and_above_pct": 6.1,
+     "workers_10s": 42214.0
+    },
+    "65-69": {
+     "bucho_pct": 2.5,
+     "kacho_pct": 2.1,
+     "kakaricho_pct": 1.1,
+     "kacho_and_above_pct": 4.6,
+     "workers_10s": 11327.0
+    },
+    "70-": {
+     "bucho_pct": 3.7,
+     "kacho_pct": 1.3,
+     "kakaricho_pct": 1.1,
+     "kacho_and_above_pct": 5.0,
+     "workers_10s": 6402.0
+    }
+   }
+  },
+  "manager_ratio_by_industry_2025": {
+   "source": "令和7年賃金構造基本統計調査 役職第1表（産業大分類別, 企業規模10人以上, 無期雇用の一般労働者）より算出",
+   "url": "https://www.e-stat.go.jp/stat-search/files?page=1&layout=dataset&toukei=00450091&year=20250",
+   "all_industries": {
+    "workers_10s": 2490562,
+    "bucho_pct": 3.7,
+    "kacho_pct": 7.2,
+    "kacho_and_above_pct": 11.0,
+    "employees_per_kacho_and_above": 9.1,
+    "non_position_per_kacho_and_above": 6.8,
+    "female_share_kacho_and_above_pct": 14.8,
+    "avg_age_bucho": 53.1,
+    "avg_age_kacho": 49.5
+   },
+   "by_industry": {
+    "Ｃ鉱業，採石業，砂利採取業": {
+     "workers_10s": 953.0,
+     "bucho_pct": 3.0,
+     "kacho_pct": 6.6,
+     "kacho_and_above_pct": 9.7,
+     "employees_per_kacho_and_above": 10.4,
+     "non_position_per_kacho_and_above": 7.9,
+     "female_share_kacho_and_above_pct": 3.3,
+     "avg_age_bucho": 56.2,
+     "avg_age_kacho": 49.5
+    },
+    "Ｄ建設業": {
+     "workers_10s": 159016.0,
+     "bucho_pct": 6.4,
+     "kacho_pct": 8.9,
+     "kacho_and_above_pct": 15.3,
+     "employees_per_kacho_and_above": 6.5,
+     "non_position_per_kacho_and_above": 4.2,
+     "female_share_kacho_and_above_pct": 6.4,
+     "avg_age_bucho": 54.7,
+     "avg_age_kacho": 50.6
+    },
+    "Ｅ製造業": {
+     "workers_10s": 533540.0,
+     "bucho_pct": 3.6,
+     "kacho_pct": 7.4,
+     "kacho_and_above_pct": 10.9,
+     "employees_per_kacho_and_above": 9.2,
+     "non_position_per_kacho_and_above": 6.6,
+     "female_share_kacho_and_above_pct": 7.2,
+     "avg_age_bucho": 53.6,
+     "avg_age_kacho": 49.8
+    },
+    "Ｆ電気・ガス・熱供給・水道業": {
+     "workers_10s": 12772.0,
+     "bucho_pct": 1.8,
+     "kacho_pct": 7.9,
+     "kacho_and_above_pct": 9.6,
+     "employees_per_kacho_and_above": 10.4,
+     "non_position_per_kacho_and_above": 7.7,
+     "female_share_kacho_and_above_pct": 6.4,
+     "avg_age_bucho": 54.3,
+     "avg_age_kacho": 50.6
+    },
+    "Ｇ情報通信業": {
+     "workers_10s": 154403.0,
+     "bucho_pct": 4.9,
+     "kacho_pct": 9.1,
+     "kacho_and_above_pct": 14.0,
+     "employees_per_kacho_and_above": 7.1,
+     "non_position_per_kacho_and_above": 4.8,
+     "female_share_kacho_and_above_pct": 15.8,
+     "avg_age_bucho": 51.1,
+     "avg_age_kacho": 48.4
+    },
+    "Ｈ運輸業，郵便業": {
+     "workers_10s": 196011.0,
+     "bucho_pct": 1.8,
+     "kacho_pct": 4.1,
+     "kacho_and_above_pct": 5.9,
+     "employees_per_kacho_and_above": 16.9,
+     "non_position_per_kacho_and_above": 14.4,
+     "female_share_kacho_and_above_pct": 7.7,
+     "avg_age_bucho": 54.1,
+     "avg_age_kacho": 50.0
+    },
+    "Ｉ卸売業，小売業": {
+     "workers_10s": 381918.0,
+     "bucho_pct": 4.9,
+     "kacho_pct": 10.1,
+     "kacho_and_above_pct": 15.0,
+     "employees_per_kacho_and_above": 6.7,
+     "non_position_per_kacho_and_above": 4.6,
+     "female_share_kacho_and_above_pct": 11.8,
+     "avg_age_bucho": 53.2,
+     "avg_age_kacho": 49.3
+    },
+    "Ｊ金融業，保険業": {
+     "workers_10s": 98999.0,
+     "bucho_pct": 3.9,
+     "kacho_pct": 10.0,
+     "kacho_and_above_pct": 13.8,
+     "employees_per_kacho_and_above": 7.2,
+     "non_position_per_kacho_and_above": 4.9,
+     "female_share_kacho_and_above_pct": 16.2,
+     "avg_age_bucho": 52.3,
+     "avg_age_kacho": 48.2
+    },
+    "Ｋ不動産業，物品賃貸業": {
+     "workers_10s": 46636.0,
+     "bucho_pct": 5.2,
+     "kacho_pct": 10.1,
+     "kacho_and_above_pct": 15.3,
+     "employees_per_kacho_and_above": 6.6,
+     "non_position_per_kacho_and_above": 4.5,
+     "female_share_kacho_and_above_pct": 14.1,
+     "avg_age_bucho": 51.5,
+     "avg_age_kacho": 47.9
+    },
+    "Ｌ学術研究，専門・技術サービス業": {
+     "workers_10s": 109896.0,
+     "bucho_pct": 5.8,
+     "kacho_pct": 10.4,
+     "kacho_and_above_pct": 16.2,
+     "employees_per_kacho_and_above": 6.2,
+     "non_position_per_kacho_and_above": 4.1,
+     "female_share_kacho_and_above_pct": 11.1,
+     "avg_age_bucho": 51.8,
+     "avg_age_kacho": 48.6
+    },
+    "Ｍ宿泊業，飲食サービス業": {
+     "workers_10s": 58007.0,
+     "bucho_pct": 3.2,
+     "kacho_pct": 5.6,
+     "kacho_and_above_pct": 8.8,
+     "employees_per_kacho_and_above": 11.3,
+     "non_position_per_kacho_and_above": 8.1,
+     "female_share_kacho_and_above_pct": 15.2,
+     "avg_age_bucho": 51.5,
+     "avg_age_kacho": 48.1
+    },
+    "Ｎ生活関連サービス業，娯楽業": {
+     "workers_10s": 45344.0,
+     "bucho_pct": 3.4,
+     "kacho_pct": 6.6,
+     "kacho_and_above_pct": 10.0,
+     "employees_per_kacho_and_above": 10.0,
+     "non_position_per_kacho_and_above": 7.6,
+     "female_share_kacho_and_above_pct": 17.9,
+     "avg_age_bucho": 51.3,
+     "avg_age_kacho": 48.9
+    },
+    "Ｏ教育，学習支援業": {
+     "workers_10s": 66846.0,
+     "bucho_pct": 3.1,
+     "kacho_pct": 5.4,
+     "kacho_and_above_pct": 8.5,
+     "employees_per_kacho_and_above": 11.7,
+     "non_position_per_kacho_and_above": 9.3,
+     "female_share_kacho_and_above_pct": 30.6,
+     "avg_age_bucho": 54.0,
+     "avg_age_kacho": 50.2
+    },
+    "Ｐ医療，福祉": {
+     "workers_10s": 406602.0,
+     "bucho_pct": 2.4,
+     "kacho_pct": 4.1,
+     "kacho_and_above_pct": 6.4,
+     "employees_per_kacho_and_above": 15.6,
+     "non_position_per_kacho_and_above": 13.0,
+     "female_share_kacho_and_above_pct": 46.1,
+     "avg_age_bucho": 53.9,
+     "avg_age_kacho": 50.5
+    },
+    "Ｑ複合サービス事業": {
+     "workers_10s": 20695.0,
+     "bucho_pct": 4.5,
+     "kacho_pct": 10.1,
+     "kacho_and_above_pct": 14.6,
+     "employees_per_kacho_and_above": 6.9,
+     "non_position_per_kacho_and_above": 4.5,
+     "female_share_kacho_and_above_pct": 11.6,
+     "avg_age_bucho": 54.0,
+     "avg_age_kacho": 50.1
+    },
+    "Ｒサービス業(他に分類されないもの)": {
+     "workers_10s": 198925.0,
+     "bucho_pct": 2.7,
+     "kacho_pct": 5.1,
+     "kacho_and_above_pct": 7.8,
+     "employees_per_kacho_and_above": 12.8,
+     "non_position_per_kacho_and_above": 10.6,
+     "female_share_kacho_and_above_pct": 16.1,
+     "avg_age_bucho": 52.5,
+     "avg_age_kacho": 49.6
+    }
+   }
+  },
+  "manager_ratio_by_firm_size_2025": {
+   "source": "同上（産業計）",
+   "rows": {
+    "1000+": {
+     "kacho_and_above_pct": 10.81,
+     "employees_per_mgr": 9.25,
+     "female_bucho_pct": 7.8,
+     "female_kacho_pct": 14.4
+    },
+    "100-999": {
+     "kacho_and_above_pct": 11.15,
+     "employees_per_mgr": 8.97,
+     "female_bucho_pct": 10.4,
+     "female_kacho_pct": 17.8
+    },
+    "10-99": {
+     "kacho_and_above_pct": 10.89,
+     "employees_per_mgr": 9.18,
+     "female_bucho_pct": 12.0,
+     "female_kacho_pct": 19.9
+    }
+   }
+  },
+  "subordinates_per_manager_japan_2020": {
+   "source": "JILPT 調査シリーズNo.212 管理職票 問8（n=3,864, 非正規の部下含む）",
+   "url": "https://www.jil.go.jp/institute/research/2021/documents/212.pdf",
+   "page": "PDF p.318",
+   "distribution_pct": {
+    "<5": 24.7,
+    "5-9": 20.2,
+    "10-14": 11.6,
+    "15-19": 6.7,
+    "20-24": 6.2,
+    "25-29": 2.9,
+    "30-34": 3.1,
+    "35-39": 2.0,
+    "40-44": 2.3,
+    "45-49": 1.7,
+    "50+": 18.2,
+    "NA": 0.5
+   },
+   "mean": 27.6,
+   "mean_male_mgr": 27.8,
+   "mean_female_mgr": 24.8,
+   "mean_by_age_of_manager": {
+    "35-39": 27.6,
+    "40-44": 25.2,
+    "45-49": 24.9,
+    "50-54": 28.3,
+    "55-59": 26.6,
+    "60-64": 35.6
+   }
+  },
+  "women_managers_international_ilostat": {
+   "source": "JILPT データブック国際労働比較2026 第3-6表（ILOSTAT, ISCO-08大分類1）",
+   "url": "https://www.jil.go.jp/kokunai/statistics/databook/2026/03/d26_T3-06.xlsx",
+   "years": [
+    2010,
+    2015,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "data_pct": {
+    "日本": [
+     10.4,
+     12.0,
+     14.7,
+     13.1,
+     13.1,
+     13.3,
+     14.6,
+     16.3
+    ],
+    "アメリカ": [
+     39.2,
+     39.6,
+     40.7,
+     41.1,
+     41.4,
+     41.0,
+     42.6,
+     42.9
+    ],
+    "イギリス": [
+     43.4,
+     35.4,
+     37.2,
+     37.9,
+     38.8,
+     38.8,
+     40.2,
+     40.9
+    ],
+    "ドイツ": [
+     29.0,
+     28.9,
+     29.5,
+     28.6,
+     29.2,
+     28.9,
+     28.6,
+     29.1
+    ],
+    "フランス": [
+     38.5,
+     31.7,
+     34.7,
+     35.5,
+     37.8,
+     39.9,
+     38.9,
+     39.5
+    ],
+    "スウェーデン": [
+     31.4,
+     39.5,
+     40.3,
+     42.3,
+     43.0,
+     42.0,
+     43.7,
+     44.4
+    ],
+    "韓国": [
+     9.4,
+     10.5,
+     15.4,
+     15.6,
+     16.3,
+     14.6,
+     16.3,
+     17.5
+    ],
+    "シンガポール": [
+     34.3,
+     33.9,
+     36.7,
+     37.2,
+     38.1,
+     40.3,
+     39.6,
+     40.1
+    ]
+   }
+  },
+  "span_reference_points": {
+   "note": "No credible universal optimum span; reference points only",
+   "rows": [
+    {
+     "what": "日本の管理職の部下数 中央値帯（非正規含む, 全管理職階層）",
+     "value": "10-14人",
+     "src": "O01"
+    },
+    {
+     "what": "日本: 無期雇用者 / 課長級以上 (2025)",
+     "value": 9.1,
+     "src": "O02"
+    },
+    {
+     "what": "日本: 非役職者 / 課長級以上 (2025)",
+     "value": 6.8,
+     "src": "O02"
+    },
+    {
+     "what": "米IT系サービス企業 1上司あたり平均チーム人数",
+     "value": 9.04,
+     "src": "O21"
+    },
+    {
+     "what": "米営業職 典型的な管理職の部下数",
+     "value": 5,
+     "src": "H47"
+    },
+    {
+     "what": "米大企業 CEO直属人数 1986→1998（平均）",
+     "value": "4.4→8.2",
+     "src": "O09"
+    },
+    {
+     "what": "米大企業 経営チーム人数 1980年代半ば→2000年代半ば",
+     "value": "5→10",
+     "src": "O10"
+    }
+   ]
+  }
+ },
+ "fair_hiring_items": [
+  {
+   "no": 1,
+   "category": "a. 本人に責任のない事項の把握",
+   "item": "本籍・出生地に関すること",
+   "source": "厚生労働省「公正な採用選考の基本」（3）採用選考時に配慮すべき事項",
+   "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/newpage_56780.html",
+   "official_note": "「戸籍謄(抄)本」や本籍が記載された「住民票(写し)」を提出させることはこれに該当します"
+  },
+  {
+   "no": 2,
+   "category": "a. 本人に責任のない事項の把握",
+   "item": "家族に関すること（職業、続柄、健康、病歴、地位、学歴、収入、資産など）",
+   "source": "厚生労働省「公正な採用選考の基本」（3）採用選考時に配慮すべき事項",
+   "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/newpage_56780.html"
+  },
+  {
+   "no": 3,
+   "category": "a. 本人に責任のない事項の把握",
+   "item": "住宅状況に関すること（間取り、部屋数、住宅の種類、近隣の施設など）",
+   "source": "厚生労働省「公正な採用選考の基本」（3）採用選考時に配慮すべき事項",
+   "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/newpage_56780.html"
+  },
+  {
+   "no": 4,
+   "category": "a. 本人に責任のない事項の把握",
+   "item": "生活環境・家庭環境などに関すること",
+   "source": "厚生労働省「公正な採用選考の基本」（3）採用選考時に配慮すべき事項",
+   "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/newpage_56780.html"
+  },
+  {
+   "no": 5,
+   "category": "b. 本来自由であるべき事項（思想・信条にかかわること）の把握",
+   "item": "宗教に関すること",
+   "source": "厚生労働省「公正な採用選考の基本」（3）採用選考時に配慮すべき事項",
+   "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/newpage_56780.html"
+  },
+  {
+   "no": 6,
+   "category": "b. 本来自由であるべき事項（思想・信条にかかわること）の把握",
+   "item": "支持政党に関すること",
+   "source": "厚生労働省「公正な採用選考の基本」（3）採用選考時に配慮すべき事項",
+   "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/newpage_56780.html"
+  },
+  {
+   "no": 7,
+   "category": "b. 本来自由であるべき事項（思想・信条にかかわること）の把握",
+   "item": "人生観、生活信条などに関すること",
+   "source": "厚生労働省「公正な採用選考の基本」（3）採用選考時に配慮すべき事項",
+   "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/newpage_56780.html"
+  },
+  {
+   "no": 8,
+   "category": "b. 本来自由であるべき事項（思想・信条にかかわること）の把握",
+   "item": "尊敬する人物に関すること",
+   "source": "厚生労働省「公正な採用選考の基本」（3）採用選考時に配慮すべき事項",
+   "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/newpage_56780.html"
+  },
+  {
+   "no": 9,
+   "category": "b. 本来自由であるべき事項（思想・信条にかかわること）の把握",
+   "item": "思想に関すること",
+   "source": "厚生労働省「公正な採用選考の基本」（3）採用選考時に配慮すべき事項",
+   "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/newpage_56780.html"
+  },
+  {
+   "no": 10,
+   "category": "b. 本来自由であるべき事項（思想・信条にかかわること）の把握",
+   "item": "労働組合（加入状況や活動歴など）、学生運動などの社会運動に関すること",
+   "source": "厚生労働省「公正な採用選考の基本」（3）採用選考時に配慮すべき事項",
+   "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/newpage_56780.html"
+  },
+  {
+   "no": 11,
+   "category": "b. 本来自由であるべき事項（思想・信条にかかわること）の把握",
+   "item": "購読新聞・雑誌・愛読書などに関すること",
+   "source": "厚生労働省「公正な採用選考の基本」（3）採用選考時に配慮すべき事項",
+   "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/newpage_56780.html"
+  },
+  {
+   "no": 12,
+   "category": "c. 採用選考の方法",
+   "item": "身元調査などの実施",
+   "source": "厚生労働省「公正な採用選考の基本」（3）採用選考時に配慮すべき事項",
+   "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/newpage_56780.html",
+   "official_note": "「現住所の略図等を提出させること」は生活環境などを把握したり身元調査につながる可能性があります"
+  },
+  {
+   "no": 13,
+   "category": "c. 採用選考の方法",
+   "item": "本人の適性・能力に関係ない事項を含んだ応募書類の使用",
+   "source": "厚生労働省「公正な採用選考の基本」（3）採用選考時に配慮すべき事項",
+   "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/newpage_56780.html"
+  },
+  {
+   "no": 14,
+   "category": "c. 採用選考の方法",
+   "item": "合理的・客観的に必要性が認められない採用選考時の健康診断の実施",
+   "source": "厚生労働省「公正な採用選考の基本」（3）採用選考時に配慮すべき事項",
+   "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/newpage_56780.html"
+  }
+ ],
+ "fair_hiring_context": {
+  "preamble": "次のaやbのような適性と能力に関係がない事項を応募用紙等に記載させたり、面接で尋ねる、作文の題材とするなどによって把握することや、cのような採用選考の方法を実施することは、就職差別につながるおそれがあります。",
+  "related_official_points": [
+   "（2）エ 面接を行う場合も、職務遂行のために必要となる適性・能力を評価する観点から、あらかじめ質問項目や評価基準を決めておき、適性と能力に関係のない事項を尋ねないよう留意",
+   "（2）オ 出自、障害、難病の有無及び性的マイノリティなど特定の人を排除しないことが必要",
+   "（2）イ 職業安定法第5条の5及び平成11年労働省告示第141号により、社会的差別の原因となるおそれのある個人情報などの収集は原則として認められない（「労働者の募集を行う者」も含む）",
+   "厚生労働省履歴書様式例（令和3年）: 性別欄は任意記載、「通勤時間」「扶養家族数（配偶者を除く）」「配偶者」「配偶者の扶養義務」欄は設けない（https://www.mhlw.go.jp/content/11600000/04.pdf）"
+  ],
+  "source": "厚生労働省「公正な採用選考の基本」（3）採用選考時に配慮すべき事項",
+  "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/newpage_56780.html",
+  "retrieved": "2026-11-29"
+ },
+ "hosts_needed": [
+  {
+   "host": "kouseisaiyou.mhlw.go.jp",
+   "url": "https://kouseisaiyou.mhlw.go.jp/index.html",
+   "what": "公正採用選考特設サイト（最新パンフレット「公正な採用選考をめざして」、質問例・事例集）"
+  },
+  {
+   "host": "laws.e-gov.go.jp",
+   "url": "https://laws.e-gov.go.jp/",
+   "what": "職業安定法第5条の5条文、平成11年労働省告示第141号（指針）第5「求職者等の個人情報の取扱い」の正確な文言"
+  },
+  {
+   "host": "www.ppc.go.jp",
+   "url": "https://www.ppc.go.jp/",
+   "what": "個人情報保護法ガイドライン（通則編）、採用AI・内定辞退率提供事案（2019年勧告等）、雇用管理分野の留意事項"
+  },
+  {
+   "host": "psycnet.apa.org / doi.org",
+   "url": "https://doi.org/10.1037/apl0000994",
+   "what": "Sackett et al. 2022 JAP 一次資料（非構造化面接 .19 など全表）; Schmidt & Hunter 1998 Psychol Bull (https://doi.org/10.1037/0033-2909.124.2.262)"
+  },
+  {
+   "host": "ink.library.smu.edu.sg",
+   "url": "https://ink.library.smu.edu.sg/",
+   "what": "Lievens（SMU）による Sackett et al. 2022/2023 の著者版PDFの可能性"
+  },
+  {
+   "host": "www.cambridge.org",
+   "url": "https://www.cambridge.org/core/journals/industrial-and-organizational-psychology",
+   "what": "Sackett, Zhang, Berry & Lievens 2023 IOP focal article (selection system design; 推定値の再掲)"
+  },
+  {
+   "host": "onlinelibrary.wiley.com",
+   "url": "https://onlinelibrary.wiley.com/journal/17446570",
+   "what": "Campion et al. 1997 (15要素の原表), Levashina et al. 2014, Kristof-Brown et al. 2005 (P-O/P-J fit相関の原表), Huffcutt et al. 2013 (IJSA, 構造別信頼性), Taylor & Small 2002 (BARS)"
+  },
+  {
+   "host": "www.sciencedirect.com",
+   "url": "https://doi.org/10.1016/j.obhdp.2011.08.004",
+   "what": "Mueller 2012 OBHDP（チーム規模と個人業績）"
+  },
+  {
+   "host": "journals.sagepub.com",
+   "url": "https://doi.org/10.1177/0001839211433562",
+   "what": "Bidwell 2011 ASQ（外部採用 vs 内部異動: 18–20%賃金プレミアム, 初期評価）"
+  },
+  {
+   "host": "www.gallup.com",
+   "url": "https://www.gallup.com/services/182138/state-american-manager.aspx",
+   "what": "Gallup State of the American Manager（上司がエンゲージメント分散の70%）"
+  },
+  {
+   "host": "www.chusho.meti.go.jp",
+   "url": "https://www.chusho.meti.go.jp/pamflet/hakusyo/",
+   "what": "中小企業白書（成長段階別の人材課題・経営者の役割）"
+  },
+  {
+   "host": "www.sanno.ac.jp",
+   "url": "https://www.sanno.ac.jp/",
+   "what": "産業能率大学「上場企業の課長に関する実態調査」（課長の部下数・プレイング比率）"
+  },
+  {
+   "host": "www.works-i.com",
+   "url": "https://www.works-i.com/",
+   "what": "リクルートワークス研究所（マネジャーの部下数・管理職調査、全国就業実態パネル）"
+  },
+  {
+   "host": "www.sanro.co.jp",
+   "url": "https://www.sanro.co.jp/",
+   "what": "産労総合研究所（管理職比率・役職者比率の企業調査）"
+  },
+  {
+   "host": "idp.springer.com",
+   "url": "https://idp.springer.com/",
+   "what": "link.springer.com の全ページがここへ303リダイレクト（Cookie認証）。OA論文（例: Heimann et al. 2020 J Bus Psychol 構造化面接）取得に必要"
+  },
+  {
+   "host": "eur-lex.europa.eu",
+   "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+   "what": "EU AI Act Annex III(4)（雇用・採用AIは高リスク）原文"
+  },
+  {
+   "host": "rules.cityofnewyork.us",
+   "url": "https://rules.cityofnewyork.us/",
+   "what": "NYC Local Law 144（自動採用判定ツールのバイアス監査規則）"
+  },
+  {
+   "host": "www.eeoc.gov",
+   "url": "https://www.eeoc.gov/",
+   "what": "Uniform Guidelines（4/5ルール）・AI関連技術支援文書"
+  },
+  {
+   "host": "api.osf.io",
+   "url": "https://api.osf.io/v2/",
+   "what": "OSF/PsyArXiv の検索・ファイル取得（osf.io本体はJSアプリでAPI経由）"
+  }
+ ],
+ "not_found": [
+  "Sackett et al. 2022 の一次資料（accessible copy）と、非構造化面接 ρ≈.19 を記載した文書（構造化.42・GMA.31等は PMC12236371 で二次確認）",
+  "Schmidt & Hunter 1998 の数値（.51/.38/.51/.54）を記載したアクセス可能文書",
+  "Kristof-Brown et al. 2005 の相関値を記載したアクセス可能文書（質的要約のみ 山﨑2021）",
+  "Campion et al. 1997 の15要素の原リスト（件数と2分類のみ確認）、Levashina et al. 2014 の数値",
+  "Huffcutt, Culbertson & Weyhrauch 2013 の構造別評価者間信頼性",
+  "BARS（行動アンカー尺度）の効果量（Taylor & Small 2002 の存在と方向のみ確認）",
+  "厚生労働省による「採用選考でのAI利用」に特化したガイダンス（METI/総務省AI事業者ガイドラインの採用AI事例は確認）",
+  "スパン・オブ・コントロールが管理職の負荷・エンゲージメント・業績に与える効果の実証研究（看護管理研究等はPMCのCAPTCHAで取得不可）",
+  "Mueller 2012・Hackman のチーム規模に関する数値",
+  "Bidwell 2011 の数値を記載したアクセス可能文書",
+  "日本のジョブローテーションがエンゲージメント・離職に与える因果効果の定量研究（RIETI 19-J-020 は転勤・異動と昇進・賃金・満足度、25-E-098 は職能変更の頻度のみ）",
+  "中小企業白書の成長段階別人材課題（ホスト不許可）",
+  "「管理職1人あたり部下数」の業界標準値（産業能率大学・産労総研はホスト不許可）。代替として JILPT 2020 分布と賃構からの算出値を提示"
+ ],
+ "failures": [
+  {
+   "host": "pmc.ncbi.nlm.nih.gov",
+   "what": "Article pages returned reCAPTCHA browser check (「ブラウザをチェックしています」) after first requests; gave up per policy",
+   "urls": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12061966/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9891208/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8589767/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC10069334/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13563454/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7987446/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7143768/"
+   ]
+  },
+  {
+   "host": "papers.ssrn.com",
+   "what": "HTTP 403 on search and on abstract page (Jabarian & Henkel 2025 \"Voice AI in Firms\", abstract_id=5395709); gave up",
+   "urls": [
+    "https://papers.ssrn.com/sol3/results.cfm?txtKey_Words=validity+personnel+selection+meta-analysis+range+restriction",
+    "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5395709"
+   ]
+  },
+  {
+   "host": "link.springer.com",
+   "what": "All pages 303-redirect to idp.springer.com (not an allowed host); not followed",
+   "urls": [
+    "https://link.springer.com/article/10.1007/s10869-020-09716-1"
+   ]
+  },
+  {
+   "host": "www.jstage.jst.go.jp",
+   "what": "Image-only/OCR PDFs: 竹田2004 心理学研究75(4), 都澤ほか2005 経営行動科学18(1), 中嶋2004 (abstract used), 今城2005 (OCR garbled; partial use)",
+   "urls": [
+    "https://www.jstage.jst.go.jp/article/jjpsy1926/75/4/75_4_339/_pdf/-char/ja",
+    "https://www.jstage.jst.go.jp/article/jaas1986/18/1/18_1_21/_pdf/-char/ja"
+   ]
+  },
+  {
+   "host": "www.jil.go.jp",
+   "what": "JILPT No.212 PDF: CJK font mapping warnings (Adobe-Japan1 language pack missing) – body text partly unreadable; appendix table p.318 readable",
+   "urls": [
+    "https://www.jil.go.jp/institute/research/2021/documents/212.pdf"
+   ]
+  },
+  {
+   "host": "arxiv.org",
+   "what": "arXiv:2608.01629 (L2 Japanese language attitudes in LLM judges) is WITHDRAWN by authors – excluded",
+   "urls": [
+    "https://arxiv.org/abs/2608.01629"
+   ]
+  },
+  {
+   "host": "epub.ub.uni-muenchen.de",
+   "what": "Only metadata (no full text) for Bühner, Ziegler & Kersting 2018 Eignungsbeurteilung chapter",
+   "urls": [
+    "https://epub.ub.uni-muenchen.de/71269/"
+   ]
+  }
+ ]
+}

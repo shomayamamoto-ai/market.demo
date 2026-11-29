@@ -590,3 +590,44 @@ test("住所 → 緯度経度:番地つき・都道府県なし・全角数字�
   const b = await geocode("渋谷区神宮前４丁目"); assert.equal(b.level, "town"); assert.ok(Math.abs(b.lat - 35.668) < 0.01);
   const c = await geocode("瑞穂町箱根ケ崎"); assert.equal(c.pref, "東京都");
 });
+
+import { siteIndex, forecast, TYPES, baseSales } from "../public/js/storefc.js";
+import { insideShare, sumWithin } from "../public/js/storearea.js";
+import SMI from "../public/js/smesh/index.js";
+test("店舗の売上予測:全国平均の場所なら全国の1店あたり売上、人が多いほど高く、同業が多いほど低い", () => {
+  const N = Object.fromEntries(SMI.fields.map((f, i) => [{ retailEst: "rEst", retailEmp: "rEmp", foodEst: "fEst", foodEmp: "fEmp" }[f] ?? f, SMI.total[i]]));
+  for (const k of ["cafe", "cvs", "beauty", "juku"]) { const s = siteIndex(k, N, N); assert.ok(Math.abs(s.index - 1) < 0.01, k); }
+  // 全国の1万分の1の大きさの商圏(人口・店の数とも同じ比率)なら、ほぼ全国平均
+  const small = Object.fromEntries(Object.entries(N).map(([k, v]) => [k, v / 1e4]));
+  const f0 = forecast("cafe", small, N); assert.ok(f0.index > 0.8 && f0.index < 1.01);
+  const more = forecast("cafe", { ...small, pop: small.pop * 2 }, N), comp = forecast("cafe", { ...small, fEst: small.fEst * 2 }, N);
+  assert.ok(more.annualMid > f0.annualMid && comp.annualMid < f0.annualMid);
+  // 月ごとの合計は年間と同じ。幅は 中間の0.6〜1.5倍
+  assert.ok(Math.abs(f0.monthly.reduce((a, b) => a + b, 0) - f0.annualMid) < 1);
+  assert.ok(Math.abs(f0.annualLow / f0.annualMid - 0.6) < 1e-9 && Math.abs(f0.annualHigh / f0.annualMid - 1.5) < 1e-9);
+  // 上限・下限:場所の調整は全国平均の 0.35〜3倍(の0.6乗)まで
+  const huge = forecast("cvs", { ...small, pop: small.pop * 1000, rEst: 0 }, N); assert.ok(Math.abs(huge.adj - 3 ** 0.6) < 1e-9);
+  // 店の形:個人の店 < 平均 < 会社の店(データがある業種)。データがない形は平均にもどる
+  const T = TYPES.cafe; assert.ok(baseSales(T, "personal") < baseSales(T, "avg") && baseSales(T, "avg") < baseSales(T, "chain"));
+  assert.equal(baseSales(TYPES.cvs, "personal"), TYPES.cvs.perStore);
+  assert.ok(forecast("cafe", small, N, "personal").annualMid < f0.annualMid);
+  // 業種のデータ:全部に売上・店の数・12か月の波がある
+  for (const [k, t] of Object.entries(TYPES)) { assert.ok(t.perStore > 1e6 && t.est > 1000 && t.season.length === 12 && t.basis, k); }
+});
+test("商圏:円に入る面積の割合で数える(半径0.5kmでメッシュをまるごと数えない)", () => {
+  const c = { lat: 35.0 + 1 / 240, lon: 135.0 + 1 / 160, d: 0 }, lat = c.lat, lon = c.lon; // メッシュの中心に店
+  assert.equal(insideShare({ ...c, d: 5 }, lat, lon, 1), 0); assert.equal(insideShare({ ...c, d: 0 }, lat, lon, 3), 1);
+  const s = insideShare(c, lat, lon, 0.5); assert.ok(s > 0.55 && s < 0.85, s); // 円の面積0.785km²÷メッシュ約1.06km²
+  const o = sumWithin([{ ...c, pop: 1000, hh: 0, kids: 0, old: 0, emp: 0, rEst: 0, rEmp: 0, fEst: 0, fEmp: 0 }], 0.5, lat, lon); assert.ok(o.pop > 550 && o.pop < 850);
+});
+import { maskNames, mergeRuns } from "../public/js/interview.js";
+test("面談の評価:名前を伏せる・2回の評価をまとめる・聞くべきでない事項(厚労省の14項目)を見つける", () => {
+  assert.equal(maskNames("山田太郎です。山田は営業を担当", "山田太郎、山田"), "[氏名]です。[氏名]は営業を担当");
+  assert.equal(maskNames("Aさん", "A"), "Aさん"); // 1文字の名前は置き換えない(ほかの語を壊さないため)
+  const a = { items: { x: { score: 4, quotes: ["q1"], dropped: 0 }, y: { score: 2, quotes: ["q2"], dropped: 0 }, z: { score: 3, quotes: ["q3"], dropped: 0 } } };
+  const b = { items: { x: { score: 5, quotes: ["q1"], dropped: 1 }, y: { score: 4, quotes: ["q4"], dropped: 0 }, z: { score: null, quotes: [], dropped: 0 } } };
+  const m = mergeRuns(a, b);
+  assert.equal(m.items.x.score, 4.5); assert.equal(m.items.x.unstable, false); assert.equal(m.items.y.unstable, true); assert.equal(m.items.z.score, 3); assert.equal(m.items.z.unstable, true);
+  assert.equal(m.unstable, 2); assert.deepEqual(m.items.y.quotes, ["q2", "q4"]);
+  const f = avoidFlags("現住所の略図を出してください。健康診断の結果は?"); assert.equal(f.length, 2);
+});
