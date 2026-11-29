@@ -1,0 +1,16 @@
+# Graphify(作っているものの全体地図)から外すもの:統計から作った大きなデータファイルと元データ
+data/
+public/js/town/
+public/js/addr/
+public/js/zip/
+public/js/smesh/
+public/js/*-data.js
+public/js/mesh-data.js
+public/js/pop-grid.js
+public/js/citypop.js
+public/js/store-bench.js
+public/js/leisure-points.js
+public/js/policy-data.js
+node_modules/
+build/
+graphify-out/

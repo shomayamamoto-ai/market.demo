@@ -2,3 +2,7 @@ node_modules/
 .env
 *.log
 build/
+
+# Graphify の作業用ファイル(地図そのものの graph.json と GRAPH_REPORT.md は残す)
+graphify-out/cache/
+graphify-out/graph.html
