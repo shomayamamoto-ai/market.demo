@@ -35,15 +35,18 @@ export function simulatePL(p, w = {}) {
 
 const yen = (v) => `${Math.round(v).toLocaleString("ja-JP")}円`;
 const man = (v) => `${(v / 1e4).toLocaleString("ja-JP", { maximumFractionDigits: 0 })}万円`;
-const F = [["sales", "月の売上(基準)", 3000000, "円。店舗の売上予測の結果があれば自動で入ります"], ["growth", "売上の伸び(年%)", 0, "%"], ["cogs", "売上原価率(%)", 35, "材料・仕入れの割合"], ["staff", "人数", 4, "人(パート・アルバイトは常勤に換算)"], ["wage", "1人あたりの月給", 250000, "円"],
-  ["rent", "家賃(月)", 300000, "円"], ["other", "その他の固定費(月)", 300000, "円(水道光熱・広告・システムなど)"], ["invest", "初期投資", 10000000, "円"], ["loan", "借入額", 8000000, "円"], ["rate", "金利(年%)", 2, "%"], ["years", "返済年数", 7, "年"], ["cash", "手元資金", 3000000, "円"]];
-const W = [["price", "価格の変更(%)", 0], ["customers", "客数の変化(%)", 0], ["staff", "人数の増減(人)", 0], ["wageUp", "賃上げ(%)", 0], ["rentChange", "家賃の変化(%)", 0], ["cogsPt", "原価率の変化(ポイント)", 0]];
+// 入力欄:[キー, 項目名, 初期値, 単位]。単位は入力欄の右に出す(項目ごとの補足は表の下にまとめ、入力欄の高さと位置をそろえる)
+const F = [["sales", "月の売上(基準)", 3000000, "円"], ["growth", "売上の伸び(年)", 0, "%"], ["cogs", "売上原価率", 35, "%"], ["staff", "人数(常勤換算)", 4, "人"], ["wage", "1人あたりの月給", 250000, "円"],
+  ["rent", "家賃(月)", 300000, "円"], ["other", "その他の固定費(月)", 300000, "円"], ["invest", "初期投資", 10000000, "円"], ["loan", "借入額", 8000000, "円"], ["rate", "金利(年)", 2, "%"], ["years", "返済年数", 7, "年"], ["cash", "手元資金", 3000000, "円"]];
+const W = [["price", "価格の変更", 0, "%"], ["customers", "客数の変化", 0, "%"], ["staff", "人数の増減", 0, "人"], ["wageUp", "賃上げ", 0, "%"], ["rentChange", "家賃の変化", 0, "%"], ["cogsPt", "原価率の変化", 0, "ポイント"]];
+const field = (id, label, v, unit) => `<label><span class="lbl">${esc(label)}${unit === "円" ? `<b data-fmt="${id}"></b>` : ""}</span><span class="unit-in"><input id="${id}" type="number" inputmode="decimal" value="${v}" step="any"><i>${esc(unit)}</i></span></label>`;
+const manShort = (v) => (Math.abs(v) >= 1e8 ? `${(v / 1e8).toLocaleString("ja-JP", { maximumFractionDigits: 2 })}億円` : Math.abs(v) >= 1e4 ? `${(v / 1e4).toLocaleString("ja-JP", { maximumFractionDigits: 1 })}万円` : `${Math.round(v).toLocaleString("ja-JP")}円`);
 export function mountWhatIf({ before }) {
   const el = document.createElement("section"); el.id = "tab-whatif"; el.className = "tab";
   el.innerHTML = `<div class="page-head"><h1>もしもの収支</h1><p>月ごとの売上・費用・借入から、36か月の損益と資金繰りを計算します。「価格を上げたら」「客が減ったら」「人を増やしたら」などを、基準と並べて比べます。</p></div>
-    <div class="card"><h2>基準の数字</h2><div class="form-grid">${F.map(([k, l, v, n]) => `<label>${esc(l)} <input id="wf-${k}" type="number" value="${v}" step="any"><small class="note">${esc(n)}</small></label>`).join("")}</div>
-      <p class="note" id="wf-from"></p></div>
-    <div class="card"><h2>もし〇〇だったら</h2><div class="form-grid">${W.map(([k, l, v]) => `<label>${esc(l)} <input id="wif-${k}" type="number" value="${v}" step="any"></label>`).join("")}
+    <div class="card"><h2>基準の数字</h2><div class="form-grid num-grid">${F.map(([k, l, v, u]) => field(`wf-${k}`, l, v, u)).join("")}</div>
+      <p class="note">売上原価率は材料・仕入れの割合、人数はパート・アルバイトを常勤に換算した人数、その他の固定費は水道光熱・広告・システムなどです。</p><p class="note" id="wf-from"></p></div>
+    <div class="card"><h2>もし〇〇だったら</h2><div class="form-grid num-grid">${W.map(([k, l, v, u]) => field(`wif-${k}`, l, v, u)).join("")}
       <label>価格への客の反応 <select id="wif-e"><option value="${WHATIF_ASSUMPTIONS.elasticity.value}">研究の平均(1%値上げで${WHATIF_ASSUMPTIONS.elasticity.value}%減)</option><option value="1">弱め(1%で1%減)</option><option value="0.5">とても弱い(固定客が多い)</option><option value="0">反応しない</option></select></label></div>
       <div id="wf-out"></div></div>`;
   before.parentNode.insertBefore(el, before);
@@ -69,8 +72,11 @@ export function mountWhatIf({ before }) {
       <h3>手元資金</h3>${multiLine([{ name: "基準", color: "#888", points: base.rows.map((r) => ({ x: r.t, y: r.cash / 1e4 })) }, { name: "もしも", color: "#2f6fd0", points: alt.rows.map((r) => ({ x: r.t, y: r.cash / 1e4 })) }], { xLabel: "月", fmt: (v) => `${v.toFixed(0)}万` })}
       <p class="a-note">価格を変えたときの客数は、価格の弾力性で計算しています(${Number(readW().elasticity).toFixed(2)}、客数は ${((alt.volume - 1) * 100).toFixed(1)}%、売上は ${((alt.revenueF - 1) * 100).toFixed(1)}%)。人件費には会社負担の社会保険料など約15%を足しています。税金と減価償却は入れていません。借入の返済は元利均等(毎月 ${yen(alt.loanPay)})です。</p></div>`;
   };
-  el.addEventListener("input", (e) => { if (e.target.id === "wf-sales") saveCase({ pl: { ...read(), salesFromUser: true } }, { quiet: true }); draw(); });
-  el.addEventListener("lab:open", () => { fill(); draw(); });
-  document.addEventListener("case:change", () => { if (el.classList.contains("active") || el.offsetParent) { fill(); draw(); } });
+  // 金額の入力欄の横に「300万円」のように読みやすい形で出す
+  const fmtAll = () => { for (const b of el.querySelectorAll("[data-fmt]")) { const v = Number($(b.dataset.fmt)?.value); b.textContent = Number.isFinite(v) && v ? manShort(v) : ""; } };
+  el.addEventListener("input", (e) => { if (e.target.id === "wf-sales") saveCase({ pl: { ...read(), salesFromUser: true } }, { quiet: true }); fmtAll(); draw(); });
+  el.addEventListener("lab:open", () => { fill(); fmtAll(); draw(); });
+  document.addEventListener("case:change", () => { if (el.classList.contains("active") || el.offsetParent) { fill(); fmtAll(); draw(); } });
+  fmtAll();
   return { tabs: [["whatif", "もしもの収支"]] };
 }

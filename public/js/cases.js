@@ -18,7 +18,7 @@ export function mountCases({ before }) {
   el.innerHTML = `<div class="page-head"><h1>案件の管理</h1><p>クライアントごとに、入力と結果をまとめて保存します。保存先は、この端末のこのブラウザだけです(ほかの人や別の端末とは共有されません)。</p></div>
     <div class="card"><div class="form-grid"><label>いまの案件 <select id="cs-list"></select></label><label>案件名 <input id="cs-name" type="text"></label><label>クライアント名 <input id="cs-client" type="text"></label><label>業種 <input id="cs-ind" type="text"></label>
       <label class="wide">メモ <textarea id="cs-memo" rows="2"></textarea></label></div>
-      <div class="form-row"><button id="cs-new" class="secondary">新しい案件</button><button id="cs-del" class="secondary">この案件を消す</button><button id="cs-exp" class="secondary">ファイルに書き出す</button><label class="secondary file">読み込む <input id="cs-imp" type="file" accept="application/json" hidden></label><span id="cs-msg" class="note"></span></div></div>
+      <div class="form-row"><button id="cs-new" class="secondary">新しい案件</button><button id="cs-del" class="secondary">この案件を消す</button><button id="cs-exp" class="secondary">ファイルに書き出す</button><button type="button" id="cs-impbtn" class="secondary">読み込む</button><input id="cs-imp" type="file" accept="application/json" hidden><span id="cs-msg" class="note"></span></div></div>
     <div class="card"><h2>この案件のまとめ</h2><div id="cs-sum"></div><div class="form-row"><button id="cs-copy" class="secondary">まとめをコピー</button></div></div>`;
   before.parentNode.insertBefore(el, before);
   const $ = (id) => el.querySelector(`#${id}`);
@@ -32,7 +32,8 @@ export function mountCases({ before }) {
   $("cs-new").onclick = () => newCase(`案件 ${listCases().length + 1}`);
   $("cs-del").onclick = () => { if (confirm("この案件を消します。元に戻せません。よろしいですか?")) deleteCase(getCase().id); };
   $("cs-exp").onclick = () => { const blob = new Blob([exportCases()], { type: "application/json" }), a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "consult-cases.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); $("cs-msg").textContent = "書き出しました(この機能が使えない画面では、ダウンロードが止められることがあります)。"; };
-  $("cs-imp").onchange = async (e) => { const f = e.target.files?.[0]; if (!f) return; try { const n = importCases(await f.text()); $("cs-msg").textContent = `読み込みました(案件 ${n}件)。`; } catch (err) { $("cs-msg").textContent = `読み込めませんでした:${err.message}`; } };
+  $("cs-impbtn").onclick = () => $("cs-imp").click();
+  $("cs-imp").onchange = async (e) => { const f = e.target.files?.[0]; if (!f) return; try { const n = importCases(await f.text()); $("cs-msg").textContent = `読み込みました(案件 ${n}件)。`; } catch (err) { $("cs-msg").textContent = `読み込めませんでした:${err.message}`; } finally { e.target.value = ""; } };
   $("cs-copy").onclick = async () => { const c = getCase(), text = [`案件:${c.name}`, `クライアント:${c.client?.name ?? ""}(${c.client?.industry ?? ""})`, ...caseSummary(c).map(([a, b]) => `・${a}:${b.replace(/<[^>]+>/g, "")}`), "※ 統計と研究にもとづく試算です。"].join("\n"); try { await navigator.clipboard.writeText(text); $("cs-msg").textContent = "コピーしました。"; } catch { $("cs-msg").textContent = "コピーできませんでした。"; } };
   document.addEventListener("case:change", draw);
   el.addEventListener("lab:open", draw);
