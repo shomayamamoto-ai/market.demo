@@ -356,7 +356,7 @@ test("マーケティングの文献値:値上げと広告への反応が、メ�
   assert.equal(buyProb(p0, base), buyProb(p0, { ...base, refPrice: 3000 })); // 相場と同じ価格なら、相場を入れても結果は変わらない
 });
 
-import { takeHome, burdenTable, consumptionTaxTable, voteTable } from "../public/js/politics.js";
+import { takeHome, burdenTable, consumptionTaxTable, voteTable, TAX_RULES } from "../public/js/politics.js";
 import POLICY from "../public/js/policy-data.js";
 test("政治と経済:手取り、消費税、投票の計算", () => {
   const t = takeHome({ income: 500, age: 40, status: "regular", marital: "未婚", working: true });
@@ -367,6 +367,17 @@ test("政治と経済:手取り、消費税、投票の計算", () => {
   near(same.total1 / same.total0, 1, 1e-9, "いまの税率なら変化なし"); assert.ok(zero.total1 < zero.total0 && zero.real > 0);
   const e = POLICY.turnout["衆院選"].at(-1), v = voteTable(P, e.pct);
   near(v.turnout * 100, e.pct["全体"], 2, "全体の投票率"); assert.ok(v.old.votes > v.old.voters && v.young.votes < v.young.voters);
+});
+
+test("所得税:年ごとの控除のルールで計算できる(国税庁 タックスアンサー No.1199・No.1410)", () => {
+  // 年収300万円の会社員(30歳・控除は基礎控除と社会保険料だけ):給与所得202万円、社会保険料44.145万円。
+  // 基礎控除は令和4年分48万円・令和7年分88万円・令和8年分104万円 → 課税所得 109.855万・69.855万・53.855万円 × 5% × 1.021
+  const p = { income: 300, age: 30, status: "regular", marital: "未婚", working: true, plain: true };
+  assert.equal(Math.round(takeHome(p, TAX_RULES[2022]).tax), 56081);
+  assert.equal(Math.round(takeHome(p, TAX_RULES[2025]).tax), 35661);
+  assert.equal(Math.round(takeHome(p).tax), 27493); // 省略すると令和8年分
+  // 令和6年分までは、収入162.5万円超180万円以下の給与所得控除が「収入×40%−10万円」(170万円 → 58万円)
+  assert.equal(Math.round(takeHome({ ...p, income: 170 }, TAX_RULES[2022]).tax), 19902);
 });
 
 import { dhondt, prSeats, simulate, fitK, electionChecks } from "../public/js/elections.js";

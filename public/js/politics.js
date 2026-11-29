@@ -17,15 +17,24 @@ export const POLITICS_ASSUMPTIONS = {
 };
 
 const P0 = PD;
-// 1人の手取りを計算する(円/年)。income は万円
-export function takeHome(p) {
+// 所得税の控除のルール(年分ごと)。画面の計算は最新の令和8年分を使う。国税庁の統計(令和7年分)と照らすときは、
+// 年をそろえて令和7年分のルールで計算する(年がずれると、低い年収ほど税がずれて見えるため)。
+// 出典:国税庁 タックスアンサー No.1199「基礎控除」・No.1410「給与所得控除」(令和8年4月1日現在法令等)、
+// 国税庁「令和7年度税制改正による所得税の基礎控除の見直し等について」。合計所得2,350万円超の段階的な縮小は入れていない
+export const TAX_RULES = {
+  2022: { label: "令和4年分", basicDeduction: [[24000000, 480000]], employmentMin: 550000, band40: true },
+  2025: { label: "令和7年分", basicDeduction: [[1320000, 950000], [3360000, 880000], [4890000, 680000], [6550000, 630000], [23500000, 580000]], employmentMin: 650000 },
+  2026: { label: "令和8年分", basicDeduction: P0.basicDeduction, employmentMin: P0.employmentDeduction.min },
+};
+// 1人の手取りを計算する(円/年)。income は万円。rules は所得税の控除のルール(省略すると令和8年分)
+export function takeHome(p, rules = TAX_RULES[2026]) {
   const S = p.income * 10000, age = p.age, employed = ["regular", "exec", "nonRegular"].includes(p.status);
   if (S <= 0) return { income: 0, tax: 0, resident: 0, social: 0, net: 0 };
   // 家族の扶養に入れる人(年収130万円未満で、既婚または親と暮らす人)は、保険料がかからない。それ以外の年収106万円以上の非正規雇用は、勤め先の保険に入るとみなす
   const canDepend = S < 1300000 && (p.marital === "既婚" || p.asChild || age < 23);
   // 年収を賃金と年金に分ける。会社の保険料は賃金にだけかかり、年金には公的年金等控除が使える
   const Pn = p.pension != null ? Math.min(S, p.pension * 10000) : p.working ? 0 : S, W = S - Pn;
-  const earned = (employed ? Math.max(0, W - empDeduction(W)) : p.working ? W : 0) + Math.max(0, Pn - (age >= 65 ? 1100000 : 600000));
+  const earned = (employed ? Math.max(0, W - empDeduction(W, rules)) : p.working ? W : 0) + Math.max(0, Pn - (age >= 65 ? 1100000 : 600000));
   const so = P0.social, covered = (p.status === "regular" || p.status === "exec" || (p.status === "nonRegular" && W >= 1060000 && !canDepend)) && age < 75;
   let social = 0;
   if (covered) { // 月給と賞与に分け、保険料がかかる上限を当てはめる
@@ -42,7 +51,7 @@ export function takeHome(p) {
   }
   if (age >= 65) social += POLITICS_ASSUMPTIONS.care65.value; // 65歳以上は、勤め先の保険や国保とは別に介護保険料を払う
   // 所得(給与は給与所得控除、年金は公的年金等控除、自営は年収をそのまま所得とみなす)
-  const basic = P0.basicDeduction.find(([up]) => earned <= up)?.[1] ?? 0;
+  const basic = rules.basicDeduction.find(([up]) => earned <= up)?.[1] ?? 0;
   // 家族や保険の控除:同じ年収の人の平均額(国税庁の統計)。p.plain が真なら入れない
   const avg = employed && !p.plain ? ntaAt(S / 10000) : null, other = avg ? avg.other * 10000 : 0;
   const taxable = Math.max(0, earned - social - basic - other);
@@ -57,9 +66,10 @@ export function ntaAt(incomeMan) {
   const i = R.findIndex((r) => r.income >= incomeMan), a = R[i - 1], b = R[i], t = (incomeMan - a.income) / (b.income - a.income);
   return { other: a.other + t * (b.other - a.other), credit: a.credit + t * (b.credit - a.credit), tax: a.tax + t * (b.tax - a.tax), social: a.social + t * (b.social - a.social) };
 }
-function empDeduction(S) {
-  const d = S <= 3600000 ? S * 0.3 + 80000 : S <= 6600000 ? S * 0.2 + 440000 : S <= 8500000 ? S * 0.1 + 1100000 : P0.employmentDeduction.cap;
-  return Math.min(S, Math.max(P0.employmentDeduction.min, d));
+// 給与所得控除。令和6年分までは、収入162.5万円超180万円以下だけ「収入×40%−10万円」(rules.band40)
+function empDeduction(S, rules = TAX_RULES[2026]) {
+  const d = rules.band40 && S > 1625000 && S <= 1800000 ? S * 0.4 - 100000 : S <= 3600000 ? S * 0.3 + 80000 : S <= 6600000 ? S * 0.2 + 440000 : S <= 8500000 ? S * 0.1 + 1100000 : P0.employmentDeduction.cap;
+  return Math.min(S, Math.max(rules.employmentMin, d));
 }
 
 // 年収の階級ごとの負担率(働いている人)
@@ -72,20 +82,22 @@ export function burdenTable(personas) {
     return { label: hi > 1e8 ? `${lo}万円以上` : `${lo}〜${hi}万円`, lo, hi, people: w, income: w ? inc / w / 10000 : 0, incomeTax: inc ? it / inc : 0, tax: inc ? tax / inc : 0, social: inc ? soc / inc : 0, total: inc ? (tax + soc) / inc : 0 };
   }).filter((r) => r.people > 0);
 }
-// 雇われて働く人の、年収階級ごとの所得税と社会保険料の割合(国税庁の統計と同じ区切りで比べる)
-export function employeeRates(personas) {
+// 雇われて働く人の、年収階級ごとの所得税と社会保険料の割合(国税庁の統計と同じ区切りで比べる)。
+// 統計は令和7年分なので、税は同じ令和7年分のルールで計算する(rules で変えられる)
+export function employeeRates(personas, rules = TAX_RULES[2025]) {
   return P0.nta.filter((r) => r.income >= 250 && r.income <= 1000).map((r) => {
     const g = personas.filter((p) => ["regular", "nonRegular", "exec"].includes(p.status) && p.income >= r.income * 0.9 && p.income < r.income * 1.1); let inc = 0, tax = 0, soc = 0;
-    for (const p of g) { const t = takeHome(p); inc += p.weight * t.income; tax += p.weight * t.tax; soc += p.weight * t.social; }
+    for (const p of g) { const t = takeHome(p, rules); inc += p.weight * t.income; tax += p.weight * t.tax; soc += p.weight * t.social; }
     return { label: r.label, income: r.income, n: g.length, tax: inc ? tax / inc : 0, social: inc ? soc / inc : 0, realTax: r.tax, realSocial: r.social };
   });
 }
 // 年齢別の税+社会保険料の負担率を、厚生労働省「令和5年 所得再分配調査」第9表(世帯員の年齢階級別、2022年の所得)と比べる。
 // 調査の値は、表の金額(等価総所得・税・社会保険料)から割り算した値(調査担当の計算)。等価所得(世帯の所得を世帯人員で調整)なので、1人ずつのこの計算とは単位が違う。調査の税には固定資産税・自動車税も含む
 export const BURDEN_BY_AGE = [[20, 24, 22.2], [30, 34, 21.0], [40, 44, 22.6], [50, 54, 23.7], [60, 64, 22.2], [65, 69, 16.4], [70, 74, 15.1], [75, 120, 14.8]];
-export function burdenByAge(personas) {
+// 調査は2022年の所得なので、所得税は同じ令和4年分のルールで計算する(保険料率は今の値のまま)
+export function burdenByAge(personas, rules = TAX_RULES[2022]) {
   return BURDEN_BY_AGE.map(([lo, hi, real]) => { let inc = 0, pay = 0;
-    for (const p of personas) { if (p.age < lo || p.age > hi) continue; const t = takeHome(p); inc += p.weight * t.income; pay += p.weight * (t.tax + t.resident + t.social); }
+    for (const p of personas) { if (p.age < lo || p.age > hi) continue; const t = takeHome(p, rules); inc += p.weight * t.income; pay += p.weight * (t.tax + t.resident + t.social); }
     return { label: hi > 100 ? `${lo}歳以上` : `${lo}〜${hi}歳`, model: inc ? pay / inc : 0, real: real / 100 }; });
 }
 // 家計調査(二人以上の勤労者世帯)の、同じ年収水準の負担率

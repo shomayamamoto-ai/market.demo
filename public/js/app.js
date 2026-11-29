@@ -1264,9 +1264,9 @@ function buildGuide() {
         // 政治と経済:手取りの計算と投票率を、家計調査と公表値に照らす
         for (const r of employeeRates(state.base)) { const src = "国税庁 民間給与実態統計調査 令和7年分 第17表(同じ年収の給与所得者の実績)";
           rows.push({ basis: "公的統計", model: "手取りと負担", label: `年収${r.label}:社会保険料の割合`, a: `${(r.social * 100).toFixed(1)}%`, b: `${(r.realSocial * 100).toFixed(1)}%`, diff: r.social / r.realSocial - 1, source: src });
-          rows.push({ basis: "公的統計", model: "手取りと負担", label: `年収${r.label}:所得税の割合`, a: `${(r.tax * 100).toFixed(2)}%`, b: `${(r.realTax * 100).toFixed(2)}%`, diff: r.tax / r.realTax - 1, points: (r.tax - r.realTax) * 100, tol: 0.6, source: `${src}。この計算は令和8年分の税率表(基礎控除の引き上げ後)なので、実績より低く出る` }); }
+          rows.push({ basis: "公的統計", model: "手取りと負担", label: `年収${r.label}:所得税の割合`, a: `${(r.tax * 100).toFixed(2)}%`, b: `${(r.realTax * 100).toFixed(2)}%`, diff: r.tax / r.realTax - 1, points: (r.tax - r.realTax) * 100, tol: 0.6, source: `${src}。照合は統計と同じ令和7年分の基礎控除・給与所得控除で計算(手取りの画面は令和8年分)。モデルはどの階級でも少し低めに出る。理由の一部は、統計の基礎控除の1人あたり平均が法律の額より低いこと(例:年収200万円超300万円以下で81.4万円。この階級では約7%の人に基礎控除が計上されていない)。残りの理由は未確認` }); }
         for (const r of burdenByAge(state.base)) rows.push({ basis: "調査", model: "手取りと負担", label: `${r.label}:税と社会保険料の割合`, a: `${(r.model * 100).toFixed(1)}%`, b: `${(r.real * 100).toFixed(1)}%`, diff: r.model / r.real - 1, points: (r.model - r.real) * 100, tol: 2,
-          source: "厚生労働省「令和5年 所得再分配調査報告書」第9表(世帯員の年齢階級別、2022年の所得)。表の金額から割り算した値。調査は世帯単位の等価所得で、税に固定資産税などを含むため、1人ずつのこの計算とは定義が少し違う。差2ポイント以内を合格とした" });
+          source: "厚生労働省「令和5年 所得再分配調査報告書」第9表(世帯員の年齢階級別、2022年の所得)。表の金額から割り算した値。所得税は調査と同じ2022年(令和4年分)の控除で計算(保険料率は今の値)。調査は世帯単位の等価所得で、税に固定資産税などを含むため、1人ずつのこの計算とは定義が少し違う。差2ポイント以内を合格とした" });
         rows.push(...electionChecks());
         { const w = wallCompare(state.base).slice(0, 2); // 年収の壁の前後に集まる人の割合(調整の割合18.0%だけを使って決めたので、分布は当てはめに使っていない)
           const a = w.reduce((s, r) => s + r.model, 0), b = w.reduce((s, r) => s + r.real, 0);
