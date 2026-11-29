@@ -10,6 +10,10 @@ import { askMessage, askIsGone } from "./ask.js";
 import { esc, vbar } from "./charts.js";
 import { getCase, saveCase } from "./consult-case.js";
 import { attachAddressSuggest } from "./addrsuggest.js";
+import { prefs } from "./storeprefs.js";
+import { mountCalibration, applyCalibration } from "./storecalib.js";
+import { buildReportHTML, openReport } from "./storereport.js";
+import { simulatePL } from "./whatif.js";
 
 export const STORE_ASSUMPTIONS = {
   damp: { value: 0.6, note: "場所の有利・不利を、売上にどれだけ反映するか(初期値は0.6乗)。県単位の検証では、有利さと1店あたり売上はほぼ比例(傾き約1)だったが、店ごとの予測では商圏の測り方の誤差や店の力の差が大きいため、控えめにした仮定。画面で「比例」にも切り替えられる" },
@@ -68,6 +72,7 @@ export function mountStoreForecast({ before, getSample, onAIError }) {
     <div class="card sf-input">
       <div class="sf-step"><span>1</span>お店の場所</div>
       <label class="sf-addr">住所または郵便番号 <input id="sf-addr" type="text" enterkeyhint="go" placeholder="例:東京都渋谷区神宮前1-2-3、150-0001"></label>
+      <div class="sf-ex sf-recent" id="sf-recent" hidden></div>
       <div class="sf-ex"><span>例:</span>${EXAMPLES.map(([a], i) => `<button type="button" class="chip" data-i="${i}">${esc(a.replace(/^(東京都|大阪府|福岡県|埼玉県)/, "").replace(/1-2-3$/, "1丁目"))}</button>`).join("")}</div>
       <p class="note">打ち始めると候補が出ます(右端の ▾ で開け閉め、↑↓で選んでEnter)。郵便番号だけでも探せます。町丁目まで調べ、番地より細かい位置は使いません。結果の地図で、店の位置をタップして直せます。</p>
       <div class="sf-step"><span>2</span>業種と店の形</div>
@@ -75,6 +80,7 @@ export function mountStoreForecast({ before, getSample, onAIError }) {
         <label>業種 <select id="sf-type">${[["food", "飲食店"], ["retail", "小売店"], ["service", "サービス"]].map(([g, h]) => `<optgroup label="${h}">${Object.entries(TYPES).filter(([, t]) => t.group === g).map(([k, t]) => `<option value="${k}">${esc(t.name)}</option>`).join("")}</optgroup>`).join("")}</select></label>
         <label>店の形 <select id="sf-form">${Object.entries(FORMS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></label>
         <label>商圏の半径(km) <input id="sf-r" type="number" inputmode="decimal" min="0.3" max="5" step="0.1"></label></div>
+      <div class="sf-presets"><select id="sf-preset" aria-label="よく使う設定"><option value="">よく使う設定を呼び出す</option></select><button type="button" id="sf-psave" class="secondary sf-small">今の設定を保存</button><button type="button" id="sf-pdel" class="secondary sf-small" hidden>この設定を消す</button></div>
       <details class="sf-more"><summary>くわしい設定</summary><div class="form-grid"><label>場所の差の反映 <select id="sf-damp"><option value="0.6">控えめ(0.6乗・初期値)</option><option value="1">県の検証どおり(比例)</option></select></label></div></details>
       <p class="note" id="sf-basis"></p>
       <div class="form-row"><button id="sf-run" class="primary">売上を予測する</button><span id="sf-msg" class="note" role="status"></span></div>
@@ -82,7 +88,9 @@ export function mountStoreForecast({ before, getSample, onAIError }) {
     <div class="card" id="sf-res" hidden>
       <div class="sf-step"><span>3</span>結果</div>
       <h2 id="sf-title"></h2><p id="sf-summary" class="sf-summary"></p>
-      <div id="sf-kpi"></div><div id="sf-city"></div><div id="sf-warn"></div>
+      <div class="form-row sf-top-actions"><button type="button" id="sf-report" class="primary">報告書を作る</button><button type="button" id="sf-copy" class="secondary">結果をコピー</button><span id="sf-copy-msg" class="note" role="status"></span></div>
+      <div id="sf-kpi"></div>
+      <div class="sf-check"><label><span class="lbl">この店の実際の年間売上がわかるとき(答え合わせ)</span><span class="unit-in"><input id="sf-actual" type="number" inputmode="decimal" min="0" step="any" placeholder="例:2400"><i>万円</i></span></label><button type="button" id="sf-check" class="secondary">答え合わせ</button><p id="sf-check-out" class="note" role="status"></p></div><div id="sf-city"></div><div id="sf-warn"></div>
       <div class="sf-viewbar"><div class="sf-seg" role="tablist" aria-label="地図の見方"><button type="button" role="tab" aria-selected="true" data-v="3d">立体の地図</button><button type="button" role="tab" aria-selected="false" data-v="map">平面の地図</button></div>
         <button type="button" id="sf-move" class="secondary sf-small">店の位置を地図で直す</button><span class="note" id="sf-mapnote"></span></div>
       <div id="sf-3d" class="trade3d"></div><div id="sf-map" hidden></div>
@@ -93,14 +101,16 @@ export function mountStoreForecast({ before, getSample, onAIError }) {
       <div class="sf-lists"><div><h3>商圏にかかる町</h3><div id="sf-towns" class="table-scroll"></div></div><div><h3>近くの駅</h3><div id="sf-detail" class="table-scroll"></div></div></div>
       <h3>月ごとの売上(中間) <small id="sf-unit"></small></h3><div id="sf-month" class="sf-chart"></div>
       <div class="form-row"><button id="sf-pl">この売上で収支を試す</button><button id="sf-ai" class="secondary">AIに解説と改善案を頼む</button><span id="sf-ai-msg" class="note" role="status"></span></div><div id="sf-ai-out"></div></div>
+    <div class="card sf-calib" id="sf-calib"></div>
     <div class="card"><h2>計算の方法と注意</h2><ul class="facts">
         <li>売上の基準は、業種ごとの全国の1店あたり売上です(経済センサスなど)。</li>
         <li>場所の有利・不利は、住民と働く人の数から見た「普通の店の数」と、実際の同業の店の数の比で決めます。47都道府県の実際の1店あたり売上と比べると、相関は${SB.validation.map((v) => `${v.label}${v.corr}`).join("、")}でした。</li>
         <li>店の広さ・価格・ブランドの力・駐車場・人の流れ(動線)は入っていません。現地の調査と合わせて使ってください。</li></ul>
-      <details class="sf-method"><summary>くわしく見る(出典・仮定・検証)</summary><ul class="facts" id="sf-method"></ul></details></div>`;
+      <details class="sf-method"><summary>くわしく見る(出典・仮定・検証)</summary><ul class="facts" id="sf-method"></ul></details></div>
+    <div class="sf-fabwrap"><button type="button" id="sf-fab" class="primary sf-fab" hidden>売上を予測する</button></div>`;
   before.parentNode.insertBefore(el, before);
   const $ = (id) => el.querySelector(`#${id}`);
-  let last = null, busy = false, view = "3d", stale3d = true, stale2d = true, map2d = null, map3d = null, comps = [];
+  let last = null, busy = false, view = "3d", stale3d = true, stale2d = true, map2d = null, map3d = null, comps = [], lastPin = null, rerunT = 0;
   // 業種を選ぶと:半径の初期値、選べる店の形、基準の売上の説明を変える
   const setType = () => {
     const t = TYPES[$("sf-type").value]; if (!$("sf-r").dataset.user) $("sf-r").value = t.radius ?? 1;
@@ -109,7 +119,18 @@ export function mountStoreForecast({ before, getSample, onAIError }) {
     const f = $("sf-form").value, form = f === "personal" ? "個人経営の店の1店あたり(飲食とサービスは2015年の個人経営の値を同じ方法で直したもの。小売は2020年の中分類の個人経営の平均)" : f === "chain" ? (t.group === "retail" ? "会社の店の1店あたり(上と同じ)" : "会社(法人)の店の1店あたり(2015年の全体と個人経営の値から計算)") : t.group === "retail" ? "小売の値は会社(法人)の店の平均です(個人経営の店は、細かい業種ごとの売上が統計にないため)" : "個人経営の店と会社の店をあわせた平均";
     $("sf-basis").textContent = `基準にする全国の1店あたりの年間売上:${man(baseSales(t, f))}。${t.basis}。店の形:${form}。${t.group === "service" ? "この業種は、まわりの同業の店の数のデータがないため、同業の店は見込み客の数に比例してあると仮定しています(場所の有利・不利はほとんど出ません)。" : ""}`;
   };
-  $("sf-type").onchange = setType; $("sf-form").onchange = setType; $("sf-r").oninput = () => ($("sf-r").dataset.user = "1");
+  // 結果が出ているときは、業種・店の形・半径・場所の差の反映を変えると、そのまま計算し直す(押し直さなくてよい)
+  const rememberSettings = () => prefs.setLast({ type: $("sf-type").value, form: $("sf-form").value, radius: Number($("sf-r").value) || null, radiusUser: !!$("sf-r").dataset.user, damp: $("sf-damp").value });
+  const rerun = () => { clearTimeout(rerunT); rememberSettings(); if (!last) return; rerunT = setTimeout(() => run(lastPin ?? undefined, { quiet: true }).catch((e) => ($("sf-msg").textContent = `計算できませんでした:${e.message}`)), 350); };
+  $("sf-type").onchange = () => { delete $("sf-r").dataset.user; setType(); rerun(); }; $("sf-form").onchange = () => { setType(); rerun(); }; $("sf-damp").onchange = () => { calib.refresh(); rerun(); };
+  $("sf-r").oninput = () => { $("sf-r").dataset.user = "1"; rerun(); };
+  { const L0 = prefs.last(); if (L0 && TYPES[L0.type]) { $("sf-type").value = L0.type; if (FORMS[L0.form]) $("sf-form").value = L0.form; if (L0.damp) $("sf-damp").value = String(L0.damp); if (L0.radiusUser && L0.radius) { $("sf-r").value = L0.radius; $("sf-r").dataset.user = "1"; } } }
+  // よく使う設定(業種・店の形・半径・場所の差の反映)を名前をつけずに保存し、選ぶだけで戻せる
+  const drawPresets = (sel = "") => { const list = prefs.presets(); $("sf-preset").innerHTML = `<option value="">よく使う設定を呼び出す${list.length ? `(${list.length}件)` : ""}</option>${list.map((p) => `<option value="${esc(p.name)}">${esc(p.name)}</option>`).join("")}`; $("sf-preset").value = sel; $("sf-pdel").hidden = !sel; };
+  $("sf-psave").onclick = () => { const t = TYPES[$("sf-type").value], name = `${t.name}・${FORMS[$("sf-form").value]}・半径${$("sf-r").value}km${$("sf-damp").value === "1" ? "・比例" : ""}`; prefs.savePreset({ name, type: $("sf-type").value, form: $("sf-form").value, radius: Number($("sf-r").value), damp: $("sf-damp").value }); drawPresets(name); $("sf-msg").textContent = `「${name}」を保存しました。`; };
+  $("sf-preset").onchange = () => { const p = prefs.presets().find((o) => o.name === $("sf-preset").value); $("sf-pdel").hidden = !p; if (!p || !TYPES[p.type]) return; $("sf-type").value = p.type; setType(); if (FORMS[p.form]) $("sf-form").value = p.form; $("sf-r").value = p.radius; $("sf-r").dataset.user = "1"; $("sf-damp").value = String(p.damp ?? "0.6"); setType(); rerun(); };
+  $("sf-pdel").onclick = () => { prefs.deletePreset($("sf-preset").value); drawPresets(); };
+  drawPresets();
   $("sf-method").innerHTML = [`業種ごとの全国の1店あたりの年間売上:${esc(SB.source)}`, `その場所の有利・不利:全国の1kmメッシュ(${SB.fit.food.cells.toLocaleString("ja-JP")}個)で、店の数を住民と働く人の数で説明する物差しを作り(あてはまりR²:飲食${SB.fit.food.r2}、小売${SB.fit.retail.r2})、商圏の「需要から見た普通の店の数 ÷(実際の店の数+自分の店)」を求める。店の数は、メッシュの事業所数に、その業種が全国で占める割合を掛けた推計。駅の乗降客数を物差しに加えても、あてはまりはほぼ変わらなかった(働く人の数と重なるため)`,
     `検証:${SB.validation.map((v) => `${v.label}は、${v.n}都道府県で、この有利さと実際の1店あたり売上の相関が${v.corr}(住民の数だけで見た場合は${v.corrResidentsOnly})、傾き${v.slope}`).join("。")}(出典:${esc(SB.validation[0].source)})。ただし県単位の検証で、1店ごとの当たり外れを確かめたものではない`,
     "出店後は、あなたの店を加えた数(実際の店の数+1)で需要を分け合う計算です。商圏が小さいほど、この分だけ不利に出ます",
@@ -142,7 +163,7 @@ export function mountStoreForecast({ before, getSample, onAIError }) {
     const g = await geocode(a).catch(() => null); if (!g) { $("sf-cmsg").textContent = "住所が見つかりませんでした。"; return; } addComp(name, g.lat, g.lon, g.level === "town" ? `${g.label}(町丁目の中心)` : `${g.label}(市区町村の中心)`); };
   $("sf-cpick").onclick = () => { if (!$("sf-cname").value.trim()) { $("sf-cmsg").textContent = "先に店の名前を入れてください。"; $("sf-cname").focus(); return; } if (!last) { $("sf-cmsg").textContent = "先に売上を予測してください。"; return; } activeMap()?.setPick("comp", `地図をタップして「${$("sf-cname").value.trim()}」を置きます`); $("sf-cmsg").textContent = "地図をタップしてください。"; };
   $("sf-clist").onclick = (e) => { const i = e.target.closest("button")?.dataset.del; if (i == null) return; comps = comps.filter((_, k) => k !== Number(i)); saveComps(); drawComps(); };
-  const run = async (pin) => {
+  const run = async (pin, { quiet = false } = {}) => {
     const addr = $("sf-addr").value.trim(); if (busy) return; if (!pin && !addr) { $("sf-msg").textContent = "住所を入れてください。"; $("sf-addr").focus(); return; }
     busy = true; $("sf-run").disabled = true; $("sf-msg").textContent = pin ? "指定した位置で計算しています…" : "場所を調べています…";
     try {
@@ -153,15 +174,19 @@ export function mountStoreForecast({ before, getSample, onAIError }) {
       const [area, idx, towns] = await Promise.all([loadCatchment(g0.lat, g0.lon, Math.max(4, r + 1)), meshIndex(), loadTownsNear(g0.lat, g0.lon, Math.min(8, Math.max(4, r * 3))).catch(() => ({ towns: [], rails: [] }))]);
       const here = towns.towns.find((t) => inTown(t, g0.lon, g0.lat)), g = pin ? { ...g0, label: here ? `${here.pref}${here.city}${here.name}付近` : "地図で指定した位置" } : g0;
       const N = Object.fromEntries(idx.fields.map((f, i) => [{ retailEst: "rEst", retailEmp: "rEmp", foodEst: "fEst", foodEmp: "fEmp" }[f] ?? f, idx.total[i]]));
-      const L = sumWithin(area.cells, r, g.lat, g.lon), fc = forecast(type, L, N, form, damp), T = TYPES[type];
-      last = { g, type, form, r, L, fc, area, towns }; stale3d = true; stale2d = true;
+      const L = sumWithin(area.cells, r, g.lat, g.lon), fc0 = forecast(type, L, N, form, damp), T = TYPES[type];
+      // 実績の補正を使う設定なら、その会社の水準(k)と場所の差の反映(d)をかける
+      const cfit = getCase().calib, fc = cfit?.use && cfit.fit ? applyCalibration(fc0, { fitted: true, ...cfit.fit }, damp, STORE_ASSUMPTIONS.clip.value) : fc0;
+      last = { g, type, form, r, L, fc, fc0, area, towns, addr, damp }; lastPin = pin ?? null; stale3d = true; stale2d = true;
+      if (!pin) { prefs.addRecent(addr, type); drawRecent(); } rememberSettings();
       saveCase({ store: { address: addr, pin: pin ? { lat: pin.lat, lon: pin.lon } : null, lat: g.lat, lon: g.lon, type, form, damp, radius: r, competitors: comps, forecast: { label: `${g.label}・${T.name}(${FORMS[form]})`, annualMid: fc.annualMid, annualLow: fc.annualLow, annualHigh: fc.annualHigh, monthlyMid: fc.annualMid / 12, season: fc.season } } }, { quiet: true });
       $("sf-msg").textContent = pin ? "地図で指定した位置で計算しました。" : g.level === "town" ? "町丁目まで見つかりました。" : g.level === "city" ? "町丁目が見つからなかったため、市区町村の中心で計算しました。地図で店の位置を直せます。" : "市区町村が見つからなかったため、都道府県の中心で計算しました。地図で店の位置を直してください。";
-      $("sf-res").hidden = false; $("sf-title").textContent = `${g.label}・${T.name}・${FORMS[form]}(半径${r}km)`;
-      $("sf-summary").textContent = storeSummary({ label: g.label, T, form, fc, r });
+      $("sf-fab").textContent = "条件を変える"; $("sf-res").hidden = false; $("sf-title").textContent = `${g.label}・${T.name}・${FORMS[form]}(半径${r}km)`;
+      $("sf-summary").textContent = storeSummary({ label: g.label, T, form, fc: fc0, r }) + (fc.calib ? ` 実績${fc.calib.n}店の補正をかけると、年間約${man(fc.annualMid)}(幅 ${man(fc.annualLow)}〜${man(fc.annualHigh)})です。` : "");
+      $("sf-check-out").textContent = ""; $("sf-copy-msg").textContent = "";
       const peak = fc.monthly.indexOf(Math.max(...fc.monthly)), thin = fc.localComp != null && fc.expected < 1;
       $("sf-kpi").innerHTML = `<div class="analysis"><div class="a-cards">
-        <div class="a-card"><small>年間の売上(中間)${thin ? "・参考になりません" : ""}</small><b>${man(fc.annualMid)}</b> <i>幅 ${man(fc.annualLow)}〜${man(fc.annualHigh)}</i></div>
+        <div class="a-card"><small>年間の売上(中間)${thin ? "・参考になりません" : ""}${fc.calib ? "・実績で補正" : ""}</small><b>${man(fc.annualMid)}</b> <i>幅 ${man(fc.annualLow)}〜${man(fc.annualHigh)}${fc.calib ? `。補正前 ${man(fc.calib.raw)}(実績${fc.calib.n}店から ${fc.calib.m.toFixed(2)}倍)` : ""}</i></div>
         <div class="a-card"><small>月の売上(平均)</small><b>${man(fc.annualMid / 12)}</b> <i>多い月は${peak + 1}月(${man(fc.monthly[peak])})</i></div>
         <div class="a-card"><small>場所の有利さ(全国平均=1)</small><b>${fc.index.toFixed(2)}倍</b> <i>売上への反映 ${fc.adj.toFixed(2)}倍</i></div>
         <div class="a-card"><small>同じ業種の店</small><b>${fc.localComp == null ? "データなし" : `${cnt(fc.localComp)}店`}</b> <i>${fc.localComp == null ? "サービス業は数のデータがありません" : `需要から見た目安 ${cnt(fc.expected)}店(出店後は+1店)`}</i></div>
@@ -189,13 +214,58 @@ export function mountStoreForecast({ before, getSample, onAIError }) {
       const top = Math.max(...fc.monthly), [unit, uname, dec] = top >= 1e8 ? [1e8, "億円", 2] : [1e4, "万円", 0];
       $("sf-unit").textContent = `単位:${uname}`;
       $("sf-month").innerHTML = vbar(fc.monthly.map((v, i) => ({ label: `${i + 1}`, value: v / unit, on: v === top })), { fmt: (v) => v.toLocaleString("ja-JP", { minimumFractionDigits: dec, maximumFractionDigits: dec }) });
-      $("sf-ai-out").innerHTML = ""; setView(view); drawComps();
-      if (!pin) $("sf-res").scrollIntoView({ behavior: "smooth", block: "start" });
+      $("sf-ai-out").innerHTML = ""; setView(view); drawComps(); last.warn = warn; last.cp = cp; last.home = home; last.townList = list;
+      if (!pin && !quiet) $("sf-res").scrollIntoView({ behavior: "smooth", block: "start" });
     } finally { busy = false; $("sf-run").disabled = false; }
   };
   const go = () => run().catch((e) => ($("sf-msg").textContent = `計算できませんでした:${e.message}`));
-  attachAddressSuggest($("sf-addr"), { empty: () => EXAMPLES.map(([a]) => ({ value: a, label: a, kind: "example", sub: "例" })) });
+  attachAddressSuggest($("sf-addr"), { onPick: () => go(), empty: () => [...prefs.recent().slice(0, 5).map((o) => ({ value: o.addr, label: o.addr, kind: "recent", sub: `最近の検索${TYPES[o.type] ? `(${TYPES[o.type].name})` : ""}` })), ...EXAMPLES.map(([a]) => ({ value: a, label: a, kind: "example", sub: "例" }))] });
   attachAddressSuggest($("sf-caddr"));
+  // 最近の検索:押すと、その住所と業種ですぐ計算する
+  function drawRecent() { const list = prefs.recent().slice(0, 5), box = $("sf-recent"); box.hidden = !list.length;
+    box.innerHTML = list.length ? `<span>最近:</span>${list.map((o, i) => `<button type="button" class="chip" data-r="${i}">${esc(o.addr.replace(/^(東京都|大阪府|京都府|北海道|.{2,3}県)/, ""))}${TYPES[o.type] ? `<small>${esc(TYPES[o.type].name.split("・")[0])}</small>` : ""}</button>`).join("")}` : ""; }
+  $("sf-recent").onclick = (e) => { const i = e.target.closest("button[data-r]")?.dataset.r; if (i == null) return; const o = prefs.recent()[Number(i)]; if (!o) return; $("sf-addr").value = o.addr; if (TYPES[o.type]) { $("sf-type").value = o.type; delete $("sf-r").dataset.user; setType(); } go(); };
+  drawRecent();
+  // 実績で精度を上げる(答え合わせと補正)
+  const computeAt = async (st, damp) => { const type = TYPES[st.type] ? st.type : "cafe", T = TYPES[type], r = Math.min(5, Math.max(0.3, st.radius ?? T.radius ?? 1)), [area, idx] = await Promise.all([loadCatchment(st.lat, st.lon, Math.max(3, r + 1)), meshIndex()]);
+    const N = Object.fromEntries(idx.fields.map((f, i) => [{ retailEst: "rEst", retailEmp: "rEmp", foodEst: "fEst", foodEmp: "fEmp" }[f] ?? f, idx.total[i]])), fc = forecast(type, sumWithin(area.cells, r, st.lat, st.lon), N, st.form ?? "avg", damp), [lo, hi] = STORE_ASSUMPTIONS.clip.value;
+    return { base: fc.base, idx: Math.min(hi, Math.max(lo, fc.index)) }; };
+  const typeOptions = [["food", "飲食店"], ["retail", "小売店"], ["service", "サービス"]].map(([g, h]) => `<optgroup label="${h}">${Object.entries(TYPES).filter(([, t]) => t.group === g).map(([k, t]) => `<option value="${k}">${esc(t.name)}</option>`).join("")}</optgroup>`).join("");
+  const calib = mountCalibration($("sf-calib"), { TYPES, typeOptions, computeAt, getDamp: () => Number($("sf-damp").value) || STORE_ASSUMPTIONS.damp.value, getType: () => $("sf-type").value, getCase, saveCase, geocode, attachSuggest: (i) => attachAddressSuggest(i), onChange: () => { if (last) rerun(); } });
+  // 答え合わせ:この店の実際の年間売上と、予測を比べる。実績の一覧に入れると補正に使える
+  $("sf-check").onclick = () => { if (!last) return; const v = Number($("sf-actual").value) * 1e4, fc = last.fc; if (!(v > 0)) { $("sf-check-out").textContent = "実際の年間売上(万円)を入れてください。"; return; }
+    const d = v / fc.annualMid - 1, inR = v >= fc.annualLow && v <= fc.annualHigh;
+    $("sf-check-out").innerHTML = `予測(中間)${man(fc.annualMid)}に対して、実績${man(v)}(${d >= 0 ? "+" : "−"}${Math.abs(Math.round(d * 100))}%)。${inR ? "予測の幅の中に入っています。" : "予測の幅の外です。"} <button type="button" class="chip" id="sf-check-add">実績の一覧に入れて補正に使う</button>`;
+    $("sf-check-add").onclick = () => { calib.add({ name: last.g.label.slice(0, 40), address: last.addr || last.g.label, label: last.g.label, lat: last.g.lat, lon: last.g.lon, type: last.type, form: last.form, actual: v }).then(() => ($("sf-check-out").textContent = "実績の一覧に入れました(下の「実績で精度を上げる」)。")); }; };
+  // 結果をコピー:報告やチャットに貼れる文章
+  const resultText = () => { const { g, type, form, r, fc, L, cp, warn } = last, T = TYPES[type];
+    return [`【店舗の売上予測】${g.label}・${T.name}(${FORMS[form]})・商圏 半径${r}km`, $("sf-summary").textContent, `・年間の売上(中間):${man(fc.annualMid)}(幅 ${man(fc.annualLow)}〜${man(fc.annualHigh)})`, `・月の売上(平均):${man(fc.annualMid / 12)}`, `・場所の有利さ:${fc.index.toFixed(2)}倍(全国平均=1)`,
+      fc.localComp == null ? "・同じ業種の店:数のデータなし" : `・同じ業種の店:推計${cnt(fc.localComp)}店(需要から見た目安 ${cnt(fc.expected)}店)`, `・商圏に住む人:${fmtN(L.pop)}人(世帯 ${fmtN(L.hh)})、働く人:${fmtN(L.emp)}人`,
+      cp ? `・${cp.name}の人口:${fmtN(cp.pop)}人(2025年国勢調査、5年前より${cp.change >= 0 ? "+" : ""}${cp.change}%)` : "", ...(warn ?? []).map((w) => `※${w}`), "出典:経済センサス・国勢調査・国土数値情報ほか。統計にもとづく推計で、実際の売上を約束するものではありません。"].filter(Boolean).join("\n"); };
+  $("sf-copy").onclick = async () => { if (!last) return; const text = resultText(); try { await navigator.clipboard.writeText(text); $("sf-copy-msg").textContent = "コピーしました。"; } catch { const t = document.createElement("textarea"); t.value = text; t.rows = 8; t.className = "sf-copybox"; $("sf-copy-msg").textContent = "下の文章を選んでコピーしてください。"; $("sf-copy-msg").after(t); t.select(); } };
+  // 報告書:いまの結果・地図・人口・町・駅・競合店・月ごとの売上・収支の見通し・注意・出典を1つにまとめる
+  $("sf-report").onclick = () => { if (!last) return; const { g, type, form, r, fc, L, cp, home, warn, area, townList } = last, T = TYPES[type], c = getCase(), peak = fc.monthly.indexOf(Math.max(...fc.monthly));
+    // 地図の画像は立体の地図から撮る。平面の地図を見ていて立体がまだ古い(前の場所)ときは、見えない所で作り直してから撮る
+    if (stale3d && last.towns.towns.length) { map3d = createMap3D($("sf-3d"), { lat: g.lat, lon: g.lon, radius: r, stations: area.stations, data: last.towns, competitors: comps, onPick, label: T.name }); stale3d = false; }
+    const day = new Date(), ymd = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(day.getDate()).padStart(2, "0")}`;
+    let pl = null; if (c.pl) { const p = { ...c.pl, sales: fc.annualMid / 12, season: fc.season }, o = simulatePL(p, {});
+      pl = [["1年目の売上", man(o.year1.sales)], ["1年目の利益", man(o.year1.profit)], ["3年目の売上", man(o.year3.sales)], ["3年目の利益", man(o.year3.profit)], ["利益が出る月の売上(損益分岐)", man(o.breakEven)], ["手元のお金がいちばん少ない時", `${man(o.minCash)}(${o.minAt}か月目)`], ["初期投資を取り戻す時期", o.payback ? `${o.payback}か月目` : "3年以内には取り戻せない"]]; }
+    const html = buildReportHTML({ title: `売上予測報告書 ${g.label}`, place: g.label, typeName: T.name, formName: FORMS[form], radius: r, date: day.toLocaleDateString("ja-JP", { year: "numeric", month: "long", day: "numeric" }), client: c.client?.name?.trim() || "", caseName: c.name && c.name !== "新しい案件" ? c.name : "",
+      summary: $("sf-summary").textContent, kpis: [["年間の売上(中間)", man(fc.annualMid), `幅 ${man(fc.annualLow)}〜${man(fc.annualHigh)}`], ["月の売上(平均)", man(fc.annualMid / 12), `多い月は${peak + 1}月`], ["場所の有利さ", `${fc.index.toFixed(2)}倍`, "全国平均=1"], ["同じ業種の店", fc.localComp == null ? "データなし" : `${cnt(fc.localComp)}店`, fc.localComp == null ? "" : `需要から見た目安 ${cnt(fc.expected)}店`], ["商圏に住む人", `${fmtN(L.pop)}人`, `世帯 ${fmtN(L.hh)}`], ["商圏で働く人", `${fmtN(L.emp)}人`, "経済センサス2021"]],
+      calib: fc.calib ? `実績${fc.calib.n}店の答え合わせから補正しています(補正前 ${man(fc.calib.raw)} → 補正後 ${man(fc.annualMid)}、${fc.calib.m.toFixed(2)}倍)。` : "", warnings: warn ?? [], mapImg: stale3d ? null : map3d?.snapshot?.() ?? null,
+      city: cp ? [["市区町村", `${home.pref}${cp.name}`], ["人口(2025年10月1日)", `${fmtN(cp.pop)}人`], ["5年前からの増減", `${cp.pop - cp.pop2020 >= 0 ? "+" : "−"}${fmtN(Math.abs(cp.pop - cp.pop2020))}人(${cp.change}%)`], ["世帯", `${fmtN(cp.hh)}世帯`], ["人口密度", `${fmtN(cp.density)}人/km²`], ...(cp.parent ? [[`${cp.parent.name}全体`, `${fmtN(cp.parent.pop)}人`]] : [])] : null,
+      towns: (townList ?? []).map((o) => [o.t.name || o.t.city, Math.round(o.share * 100), o.pop]), stations: area.stations.slice(0, 6).map((s) => [s.name, s.d.toFixed(2), s.riders]), comps: comps.map((o) => [o.name, kmTo(o).toFixed(2), o.how]),
+      monthly: fc.monthly, seasonSource: SB.seasonSource, pl,
+      method: ["売上の基準:業種ごとの全国の1店あたり売上(経済センサス・商業動態統計・経済構造実態調査)。飲食店は2015年の値を家計調査の外食支出の伸びで2025年の水準に直した値", `場所の有利・不利:住民と働く人の数から見た「普通の店の数」÷(実際の同業の店の数+自分の店)。47都道府県の実際の1店あたり売上との相関は${SB.validation.map((v) => `${v.label}${v.corr}`).join("、")}`, `売上への反映:場所の有利さの${last.damp}乗。幅は中間の0.6〜1.5倍(店ごとの差が大きいための目安)`, "商圏の人口・働く人:1kmメッシュ(国勢調査2020・経済センサス2021)を、円に入る面積の割合で集計"],
+      sources: ["総務省・経済産業省「経済センサス‐活動調査」(2016年・2021年)、経済産業省「商業動態統計」、総務省「経済構造実態調査」", "総務省「家計調査」(外食の支出と月ごとの波)", "総務省統計局「令和2年国勢調査」(1kmメッシュ・小地域)、「令和7年国勢調査 人口等基本集計」", "国土交通省「国土数値情報」(鉄道データ・駅別乗降客数データ)、「位置参照情報」(大字・町丁目)", "日本郵便「郵便番号データ」"] });
+    openReport(html, { filename: `売上予測報告書_${g.label.replace(/[\\/:*?"<>|\s]/g, "")}_${ymd}.html` }); };
+  // スマホ:画面を下に送って実行ボタンが見えなくなったら、下に小さな実行ボタンを出す
+  // 入力中(スマホでキーボードが出ている間)は、入力欄を隠さないようにボタンを引っ込める
+  let runSeen = false, typing = false; const fabShow = () => { $("sf-fab").hidden = runSeen || typing; };
+  new IntersectionObserver(([e]) => { runSeen = e.isIntersecting; fabShow(); }).observe($("sf-run"));
+  el.addEventListener("focusin", (e) => { typing = e.target.matches("input:not([type=checkbox]):not([type=radio]), textarea"); fabShow(); });
+  el.addEventListener("focusout", () => { typing = false; setTimeout(fabShow, 150); });
+  $("sf-fab").onclick = () => { if (!last) return go(); el.querySelector(".sf-input").scrollIntoView({ behavior: "smooth", block: "start" }); };
   $("sf-run").onclick = go; $("sf-addr").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); go(); } });
   el.querySelector(".sf-ex").onclick = (e) => { const i = e.target.closest("button")?.dataset.i; if (i == null) return; const [a, t] = EXAMPLES[i]; $("sf-addr").value = a; $("sf-type").value = t; delete $("sf-r").dataset.user; setType(); go(); };
   $("sf-pl").onclick = () => { location.hash = "#whatif"; };
@@ -207,6 +277,6 @@ export function mountStoreForecast({ before, getSample, onAIError }) {
       $("sf-ai-msg").textContent = "";
     } catch (err) { $("sf-ai-msg").textContent = askMessage(err); if (askIsGone(err)) onAIError?.(err); }
   };
-  el.addEventListener("lab:open", () => { const c = getCase().store; comps = Array.isArray(c?.competitors) ? c.competitors.filter((o) => o && typeof o.name === "string" && Number.isFinite(o.lat) && Number.isFinite(o.lon)) : []; drawComps(); if (c?.address || c?.pin) { $("sf-addr").value = c.address ?? ""; if (TYPES[c.type]) $("sf-type").value = c.type; if (FORMS[c.form]) $("sf-form").value = c.form; if (c.damp) $("sf-damp").value = String(c.damp); setType(); $("sf-r").value = c.radius; $("sf-r").dataset.user = "1"; run(c.pin ?? undefined).catch(() => {}); } else setType(); });
+  el.addEventListener("lab:open", () => { calib.reload(); const c = getCase().store; comps = Array.isArray(c?.competitors) ? c.competitors.filter((o) => o && typeof o.name === "string" && Number.isFinite(o.lat) && Number.isFinite(o.lon)) : []; drawComps(); if (c?.address || c?.pin) { $("sf-addr").value = c.address ?? ""; if (TYPES[c.type]) $("sf-type").value = c.type; if (FORMS[c.form]) $("sf-form").value = c.form; if (c.damp) $("sf-damp").value = String(c.damp); setType(); $("sf-r").value = c.radius; $("sf-r").dataset.user = "1"; run(c.pin ?? undefined).catch(() => {}); } else setType(); });
   return { tabs: [["store", "店舗の売上予測"]] };
 }

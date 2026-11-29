@@ -127,7 +127,7 @@ export function createStoreMap(root, { lat, lon, radius = 1, stations = [], data
   if (here) gFrame.appendChild(el("path", { d: here.rings.map(ring).join(""), class: "smap-frame", "fill-rule": "evenodd" }));
   const ctl = document.createElement("div"); ctl.className = "smap-ctl";
   ctl.innerHTML = `<button type="button" data-a="in" aria-label="拡大">＋</button><button type="button" data-a="out" aria-label="縮小">−</button><button type="button" data-a="home" aria-label="店を中心に戻す">⌖</button>`;
-  const legend = document.createElement("details"); legend.className = "smap-legend"; legend.open = (root.clientWidth || 600) > 560;
+  const legend = document.createElement("details"); legend.className = "smap-legend"; legend.open = (root.clientWidth || innerWidth) > 560;
   legend.innerHTML = `<summary>凡例</summary><div class="smap-lrow"><i class="sw pin"></i>あなたの店 <i class="sw pin comp"></i>競合店(登録した店)</div><div class="smap-lrow"><i class="sw frame"></i>店のある町${here ? `(${esc(here.name || here.city)})` : ""}</div><div class="smap-lrow"><i class="sw circle"></i>商圏(半径${radius}km、点線は${radius * 2}km)</div>
     <div class="smap-lrow"><i class="sw rail-c"></i>鉄道(路線ごとの色は見分けるための目安)</div><div class="smap-lrow"><i class="sw st"></i>駅(大きさ=1日の乗降客数)</div>
     <div class="smap-lh">町の色:人口密度(1km²あたり)</div>${DENSITY.map(([, l], i) => `<div class="smap-lrow"><i class="sw t${i}"></i>${l}</div>`).join("")}`;
@@ -275,7 +275,7 @@ export function createMap3D(root, { lat, lon, radius = 1, stations = [], data, l
     for (const c of list) { if (!inLimit(c.lon, c.lat, 1)) continue; const g = pin(X(c.lon), Z(c.lat), 0x1a73e8, 1); g.traverse((o) => (o.userData = { comp: c })); pickables.push(...g.children); compObjs.push(g, tag(c.name, { x: X(c.lon), z: Z(c.lat), y: 18, size: 0.026, bg: "#1a73e8", fg: "#ffffff", border: "rgba(255,255,255,.8)", priority: 6 })); } };
   drawComps(competitors);
   // 凡例・操作ボタン・説明の吹き出し
-  const legend = document.createElement("details"); legend.className = "j-legend m3-legend"; legend.open = (root.clientWidth || 600) > 560;
+  const legend = document.createElement("details"); legend.className = "j-legend m3-legend"; legend.open = (root.clientWidth || innerWidth) > 560;
   legend.innerHTML = `<summary>地図の見方</summary><div class="j-row"><span style="color:#d93025">●</span> あなたの店 <span style="color:#1a73e8;margin-left:6px">●</span> 競合店(登録した店)</div><div class="j-row"><span style="color:#d93025">○</span> 商圏 半径${radius}km(金色は${radius * 2}km)</div>
     <div class="j-row"><span style="color:#3a3f48">◎</span> 駅(大きさ=1日の乗降客数)</div><div class="j-row"><span style="color:#00a7db">━</span> 鉄道(色は路線を見分けるための目安)</div><div class="j-row"><span style="color:#d9ae89">■</span> 町(色が濃いほど人口密度が高い)</div><div class="j-row"><span style="color:#c0392b">□</span> 店のある町${here ? `(${esc(here.name || here.city)})` : ""}</div>
     <p class="j-note">ドラッグで回す、右ドラッグ・2本指で移動、ホイール・ピンチで拡大縮小。町や駅をタップすると説明が出ます。</p>`;
@@ -288,8 +288,9 @@ export function createMap3D(root, { lat, lon, radius = 1, stations = [], data, l
   const setCam = () => { cam.dist = Math.min(maxDist, Math.max(40, cam.dist)); const off = Math.hypot(cam.tx, cam.tz), lim = limitU * 0.9; if (off > lim) { cam.tx *= lim / off; cam.tz *= lim / off; }
     camera.position.set(cam.tx + cam.dist * Math.sin(cam.yaw) * Math.cos(cam.pitch), cam.dist * Math.sin(cam.pitch), cam.tz + cam.dist * Math.cos(cam.yaw) * Math.cos(cam.pitch)); camera.lookAt(cam.tx, 0, cam.tz);
     scene.fog.near = cam.dist * 1.05; scene.fog.far = cam.dist * 2.4; render(); };
-  // 札が重なったら、大事な札(店→競合店→市区町村→大きな駅→路線名)を残して、ほかを隠す
-  const vec = new THREE.Vector3(), declutter = () => { const w = root.clientWidth || 600, h = root.clientHeight || 400, k = h / (2 * Math.tan((camera.fov * Math.PI) / 360)), boxes = [];
+  // 札が重なったら、大事な札(店→競合店→市区町村→大きな駅→路線名)を残して、ほかを隠す。
+  // 先にカメラの位置を反映する(一度も描いていない地図をすぐ画像にするときも、札が正しく出るように)
+  const vec = new THREE.Vector3(), declutter = () => { camera.updateMatrixWorld(); const w = root.clientWidth || 600, h = root.clientHeight || 400, k = h / (2 * Math.tan((camera.fov * Math.PI) / 360)), boxes = [];
     for (const sp of [...sprites].sort((a, b) => b.userData.priority - a.userData.priority)) { vec.copy(sp.position).project(camera); if (vec.z > 1 || Math.abs(vec.x) > 1.2 || Math.abs(vec.y) > 1.2) { sp.visible = false; continue; }
       const sx = ((vec.x + 1) / 2) * w, sy = ((1 - vec.y) / 2) * h, ph = sp.scale.y * k, pw = sp.scale.x * k, b = [sx - pw / 2 - 2, sy - ph / 2 - 2, sx + pw / 2 + 2, sy + ph / 2 + 2];
       const hit = boxes.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]); sp.visible = !hit; if (!hit) boxes.push(b); } };
@@ -322,5 +323,7 @@ export function createMap3D(root, { lat, lon, radius = 1, stations = [], data, l
   }
   const setPick = (mode, text) => { picking = mode; hint.hidden = !mode; hint.textContent = text ?? ""; root.classList.toggle("picking", !!mode); };
   root._stop3d = () => {};
-  return { here, setPick, home, setCompetitors: (list) => { drawComps(list); render(); } };
+  // 報告書用の画像:いまの見た目をそのまま絵にする(描いた直後に読み出すので、描画のバッファを残す設定はいらない)
+  const snapshot = () => { try { declutter(); renderer.render(scene, camera); return renderer.domElement.toDataURL("image/png"); } catch { return null; } };
+  return { here, setPick, home, snapshot, setCompetitors: (list) => { drawComps(list); render(); } };
 }

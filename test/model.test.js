@@ -673,3 +673,36 @@ test("住所:郵便番号でも探せる・入力の途中で候補が出る", a
   assert.ok((await suggestAddress("大阪市北"))[0].label.endsWith("大阪市北区"));
   assert.equal((await geocode("愛知県蒲郡市")).level, "city"); // 郡を外すと「市」だけになる名前も正しく探せる
 });
+import { fitCalibration, checkCalibration, applyCalibration, parseYen, parseStoreRows, matchType } from "../public/js/storecalib.js";
+import { buildReportHTML } from "../public/js/storereport.js";
+test("実績で補正:会社の水準 k と場所の差の反映 d を求め、1店ずつ外して確かめる", () => {
+  const mk = (idx, k, d) => ({ base: 2e7, idx, actual: k * 2e7 * idx ** d });
+  const five = [0.6, 0.8, 1, 1.2, 1.5].map((i) => mk(i, 1.3, 0.6)), f5 = fitCalibration(five, 0.6);
+  assert.ok(f5.fitted && !f5.slopeFitted && Math.abs(f5.d - 0.6) < 1e-9); assert.ok(Math.abs(f5.k - 1.3 ** (5 / 7)) < 1e-9); // 5店:控えめ(5/7)
+  const eight = [0.5, 0.6, 0.8, 1, 1.2, 1.5, 2, 2.5].map((i) => mk(i, 1.3, 0.9)), f8 = fitCalibration(eight, 0.6);
+  assert.ok(f8.slopeFitted && Math.abs(f8.d - 0.9) < 1e-9 && Math.abs(f8.k - 1.3 ** 0.8) < 1e-9);
+  assert.equal(fitCalibration(five.slice(0, 2), 0.6).fitted, false); // 2店では補正しない
+  const chk = checkCalibration(eight, 0.6); assert.ok(chk.after < chk.before, `${chk.after} < ${chk.before}`);
+  const fc = { index: 1.5, adj: 1.5 ** 0.6, annualMid: 100, annualLow: 60, annualHigh: 150, monthly: Array(12).fill(100 / 12) };
+  const a = applyCalibration(fc, f8, 0.6, [0.35, 3]); assert.ok(Math.abs(a.calib.m - f8.k * 1.5 ** (0.9 - 0.6)) < 1e-9 && Math.abs(a.annualMid - 100 * a.calib.m) < 1e-9);
+  assert.ok(Math.abs(a.adj - 1.5 ** f8.d) < 1e-9); // 「売上への反映」は場所の効き目だけ(会社の水準 k は入れない)
+});
+test("実績の貼り付け:万円・円・億の読み分け、タブとカンマ(引用符つき)、見出しの行は読み飛ばす", () => {
+  assert.equal(parseYen("4200"), 4.2e7); assert.equal(parseYen("4,200万円"), 4.2e7); assert.equal(parseYen("42000000"), 4.2e7); assert.equal(parseYen("4.2億"), 4.2e8); assert.equal(parseYen("１２００"), 1.2e7); assert.equal(parseYen("abc"), null);
+  const T = { cafe: { name: "喫茶店・カフェ" }, izakaya: { name: "居酒屋・ビヤホール" } };
+  assert.equal(matchType("カフェ", T, "x"), "cafe"); assert.equal(matchType("居酒屋", T, "x"), "izakaya"); assert.equal(matchType("", T, "x"), "x");
+  const r = parseStoreRows("店名\t住所\t年間売上\n本店\t東京都渋谷区神宮前4丁目\t4200\tカフェ\n\"新宿店\",\"160-0022\",\"3,800\"\n壊れた行", T, "izakaya");
+  assert.equal(r.rows.length, 2); assert.deepEqual(r.skipped, [1, 4]);
+  assert.equal(r.rows[0].type, "cafe"); assert.equal(r.rows[1].type, "izakaya"); assert.equal(r.rows[1].actual, 3.8e7); assert.equal(r.rows[1].address, "160-0022");
+});
+test("報告書:結果の数字・出典が入り、文字はエスケープされる", () => {
+  const html = buildReportHTML({ title: "t", place: "東京都渋谷区<神宮前>", typeName: "喫茶店・カフェ", formName: "全国の平均的な店", radius: 0.5, date: "2026年11月29日", client: "A社", caseName: "", summary: "まとめ<script>", kpis: [["年間の売上(中間)", "1,684万円", "幅"]], calib: "", warnings: ["注意1"], mapImg: null, city: [["人口", "238,826人"]], towns: [["神宮前一丁目", 100, 1954]], stations: [["原宿", "0.24", 134814]], comps: [["テスト店", "0.53", "x"]], monthly: Array(12).fill(1.4e6), seasonSource: "家計調査", pl: [["1年目の売上", "1,684万円"]], method: ["m1"], sources: ["s1"] });
+  assert.ok(html.startsWith("<!doctype html>") && html.includes("1,684万円") && html.includes("238,826人") && html.includes("原宿") && html.includes("テスト店") && html.includes("1年目の売上"));
+  assert.ok(!html.includes("<神宮前>") && !html.includes("まとめ<script>") && html.includes("&lt;神宮前&gt;"));
+
+  // 地図の画像はPNGのデータだけを入れる(ほかの文字列は入れずに、画像なしの案内を出す)
+  const base = { title: "t", place: "p", typeName: "x", formName: "y", radius: 1, date: "d", summary: "s", kpis: [], warnings: [], monthly: Array(12).fill(1e6), seasonSource: "", method: [], sources: [] };
+  assert.ok(buildReportHTML({ ...base, mapImg: "data:image/png;base64,iVBORw0KGgo=" }).includes('<img src="data:image/png;base64,iVBORw0KGgo="'));
+  const bad = buildReportHTML({ ...base, mapImg: 'x" onerror="alert(1)' });
+  assert.ok(!bad.includes("<img") && !bad.includes("onerror") && bad.includes("地図の画像を作れませんでした"));
+});
