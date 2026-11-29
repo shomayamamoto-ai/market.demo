@@ -354,3 +354,15 @@ label.chip{display:inline-flex;align-items:center;gap:6px;line-height:1.4}label.
 .form-grid .lbl{display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;min-width:0}.form-grid .lbl b{font-weight:700;color:var(--accent);font-size:12.5px;white-space:nowrap}
 .unit-in{display:flex;align-items:center;gap:6px;min-width:0}.unit-in input{flex:1 1 auto;min-width:0;text-align:right}.unit-in i{font-style:normal;font-size:13px;color:var(--sub);flex:none;min-width:1.4em}
 .num-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr))}
+@media (min-width:560px){.form-grid .span2{grid-column:span 2}}
+.s-bar select{-webkit-appearance:none;appearance:none;background-image:var(--select-arrow);background-repeat:no-repeat;background-position:right 10px center;background-size:10px 7px;padding-right:26px}
+/* ---- 住所の候補(開け閉めできる一覧) ---- */
+.as-wrap{position:relative;min-width:0}.as-wrap input{width:100%;padding-right:46px}
+.as-toggle{position:absolute;right:4px;top:50%;transform:translateY(-50%);min-height:38px;min-width:38px;padding:0;border:0;border-radius:8px;background:none;color:var(--sub);display:grid;place-items:center}
+.as-toggle:hover{background:var(--soft)}.as-wrap.open .as-toggle svg{transform:rotate(180deg)}
+.as-list{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;margin:0;padding:4px;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.16);max-height:min(330px,52vh);overflow:auto}
+.as-list li{padding:9px 12px;border-radius:8px;cursor:pointer;font-size:14.5px;line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
+.as-list li[aria-selected="true"],.as-list li[data-i]:hover{background:var(--accent-soft)}
+.as-list li small{display:block;color:var(--sub);font-size:12px}.as-list li.as-zip{font-variant-numeric:tabular-nums}
+.as-list li.as-empty{color:var(--sub);cursor:default;font-size:13px}
+.as-toggle svg{width:14px;height:9px;flex:none;display:block;transition:transform .15s}

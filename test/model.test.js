@@ -661,3 +661,15 @@ test("地図:路線の名前と色・市区町村の人口(令和7年国勢調�
   const k = cityPop("大阪府", "大阪市北区"); assert.equal(k.parent.name, "大阪市"); assert.ok(k.parent.pop > 2.7e6);
   assert.equal(cityPop("東京都", "存在しない区"), null);
 });
+import { zipOf, zipLookup, suggestAddress } from "../public/js/geocode.js";
+test("住所:郵便番号でも探せる・入力の途中で候補が出る", async () => {
+  for (const z of ["150-0001", "1500001", "〒150-0001", "〒１５０－０００１"]) assert.equal(zipOf(z), "1500001", z);
+  assert.equal(zipOf("東京都渋谷区神宮前1-2-3"), null);
+  const a = await zipLookup("1500001"); assert.equal(a.pref, "東京都"); assert.equal(a.city, "渋谷区"); assert.equal(a.town, "神宮前");
+  const g = await geocode("150-0001"); assert.equal(g.level, "town"); assert.ok(g.label.includes("〒150-0001") && g.label.includes("神宮前")); assert.ok(Math.abs(g.lat - 35.669) < 0.01);
+  const u = await geocode("530-0001"); assert.ok(u.label.includes("梅田"));
+  assert.ok((await suggestAddress("150")).every((x) => x.label.startsWith("〒150-")));
+  assert.ok((await suggestAddress("渋谷区神宮前1"))[0].label.endsWith("神宮前一丁目"));
+  assert.ok((await suggestAddress("大阪市北"))[0].label.endsWith("大阪市北区"));
+  assert.equal((await geocode("愛知県蒲郡市")).level, "city"); // 郡を外すと「市」だけになる名前も正しく探せる
+});

@@ -9,6 +9,7 @@ import { loadTownsNear, inTown, townsInCircle, createStoreMap, createMap3D, city
 import { askMessage, askIsGone } from "./ask.js";
 import { esc, vbar } from "./charts.js";
 import { getCase, saveCase } from "./consult-case.js";
+import { attachAddressSuggest } from "./addrsuggest.js";
 
 export const STORE_ASSUMPTIONS = {
   damp: { value: 0.6, note: "場所の有利・不利を、売上にどれだけ反映するか(初期値は0.6乗)。県単位の検証では、有利さと1店あたり売上はほぼ比例(傾き約1)だったが、店ごとの予測では商圏の測り方の誤差や店の力の差が大きいため、控えめにした仮定。画面で「比例」にも切り替えられる" },
@@ -66,9 +67,9 @@ export function mountStoreForecast({ before, getSample, onAIError }) {
   el.innerHTML = `<div class="page-head"><h1>店舗の売上予測</h1><p>住所と業種を入れると、まわりに住む人・働く人・同業の店の数から、年間と月ごとの売上の見込みを出します。商圏は地図で確かめられます。</p></div>
     <div class="card sf-input">
       <div class="sf-step"><span>1</span>お店の場所</div>
-      <label class="sf-addr">住所 <input id="sf-addr" type="text" enterkeyhint="go" autocomplete="street-address" placeholder="例:東京都渋谷区神宮前1-2-3"></label>
+      <label class="sf-addr">住所または郵便番号 <input id="sf-addr" type="text" enterkeyhint="go" placeholder="例:東京都渋谷区神宮前1-2-3、150-0001"></label>
       <div class="sf-ex"><span>例:</span>${EXAMPLES.map(([a], i) => `<button type="button" class="chip" data-i="${i}">${esc(a.replace(/^(東京都|大阪府|福岡県|埼玉県)/, "").replace(/1-2-3$/, "1丁目"))}</button>`).join("")}</div>
-      <p class="note">町丁目まで調べます(番地より細かい位置は使いません)。結果の地図で、店の位置をタップして直せます。</p>
+      <p class="note">打ち始めると候補が出ます(右端の ▾ で開け閉め、↑↓で選んでEnter)。郵便番号だけでも探せます。町丁目まで調べ、番地より細かい位置は使いません。結果の地図で、店の位置をタップして直せます。</p>
       <div class="sf-step"><span>2</span>業種と店の形</div>
       <div class="form-grid">
         <label>業種 <select id="sf-type">${[["food", "飲食店"], ["retail", "小売店"], ["service", "サービス"]].map(([g, h]) => `<optgroup label="${h}">${Object.entries(TYPES).filter(([, t]) => t.group === g).map(([k, t]) => `<option value="${k}">${esc(t.name)}</option>`).join("")}</optgroup>`).join("")}</select></label>
@@ -86,7 +87,7 @@ export function mountStoreForecast({ before, getSample, onAIError }) {
         <button type="button" id="sf-move" class="secondary sf-small">店の位置を地図で直す</button><span class="note" id="sf-mapnote"></span></div>
       <div id="sf-3d" class="trade3d"></div><div id="sf-map" hidden></div>
       <div class="sf-comp"><h3>競合店</h3><p class="note">近くの競合店の名前と場所を登録すると、地図に青いピンで表示します。住所で入れる(町丁目の中心に置きます)か、地図をタップして置けます。登録した店は、この案件に保存されます。</p>
-        <div class="form-grid"><label>店の名前 <input id="sf-cname" type="text" placeholder="例:○○カフェ 神宮前店"></label><label class="wide">住所(地図で置くときは空でよい) <input id="sf-caddr" type="text" placeholder="例:東京都渋谷区神宮前4丁目"></label></div>
+        <div class="form-grid"><label>店の名前 <input id="sf-cname" type="text" placeholder="例:○○カフェ 神宮前店"></label><label class="wide">住所または郵便番号(地図で置くときは空でよい) <input id="sf-caddr" type="text" placeholder="例:東京都渋谷区神宮前4丁目、150-0001"></label></div>
         <div class="form-row"><button type="button" id="sf-cadd">住所で追加</button><button type="button" id="sf-cpick" class="secondary">地図をタップして置く</button><span id="sf-cmsg" class="note" role="status"></span></div>
         <div id="sf-clist" class="table-scroll"></div></div>
       <div class="sf-lists"><div><h3>商圏にかかる町</h3><div id="sf-towns" class="table-scroll"></div></div><div><h3>近くの駅</h3><div id="sf-detail" class="table-scroll"></div></div></div>
@@ -193,6 +194,8 @@ export function mountStoreForecast({ before, getSample, onAIError }) {
     } finally { busy = false; $("sf-run").disabled = false; }
   };
   const go = () => run().catch((e) => ($("sf-msg").textContent = `計算できませんでした:${e.message}`));
+  attachAddressSuggest($("sf-addr"), { empty: () => EXAMPLES.map(([a]) => ({ value: a, label: a, kind: "example", sub: "例" })) });
+  attachAddressSuggest($("sf-caddr"));
   $("sf-run").onclick = go; $("sf-addr").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); go(); } });
   el.querySelector(".sf-ex").onclick = (e) => { const i = e.target.closest("button")?.dataset.i; if (i == null) return; const [a, t] = EXAMPLES[i]; $("sf-addr").value = a; $("sf-type").value = t; delete $("sf-r").dataset.user; setType(); go(); };
   $("sf-pl").onclick = () => { location.hash = "#whatif"; };

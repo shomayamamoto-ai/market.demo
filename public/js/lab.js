@@ -71,7 +71,7 @@ export function mountLab(def, { seedOf }) {
   el.innerHTML = `<div class="page-head"><h1>${esc(def.title)}</h1><p>${esc(def.lead)}</p></div>
     <div class="card">
       <div class="form-grid">
-        <label>条件 <select id="${id("preset")}">${Object.entries(def.presets).map(([k, p]) => `<option value="${k}">${esc(p.label)}</option>`).join("")}</select></label>
+        <label class="span2">条件 <select id="${id("preset")}">${Object.entries(def.presets).map(([k, p]) => `<option value="${k}">${esc(p.label)}</option>`).join("")}</select></label>
         ${(def.params ?? []).map((p) => `<label>${esc(p.label)} <input id="${id(p.key)}" type="number" value="${p.value}" min="${p.min}" max="${p.max}" step="${p.step ?? 1}"></label>`).join("")}
       </div>
       <details><summary>詳細設定(試行回数)</summary><div class="form-grid"><label>試行回数 <input id="${id("runs")}" type="number" value="${def.runs ?? 30}" min="1" max="200"></label></div></details>
