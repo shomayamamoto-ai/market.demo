@@ -554,3 +554,20 @@ test("ステルス値上げの村:正直な店が先につぶれ、2つのルー
   assert.ok(b.content < 0.65 && b.satisfaction < 0.66);
   assert.ok(d.bustHonest < 0.5 && d.satisfaction > 0.85 && d.shareHonest > 0.5);
 });
+
+import { fitScore, checkAI, avoidFlags } from "../public/js/interview.js";
+test("面談の評価:根拠の引用が文字起こしに無い項目は点数を使わず、避けるべき質問を見つける", () => {
+  const t = "面接官:前職での成果は? 応募者:売上を前年比120%にしました。チームの仕組みを作り直しました。";
+  const r = checkAI({ criteria: [{ key: "execution", score: 4, evidence: ["売上を前年比120%にしました"] }, { key: "values", score: 5, evidence: ["御社の理念に深く共感しています"] }] }, t, ["execution", "values"]);
+  assert.equal(r.items.execution.score, 4); assert.equal(r.items.values.score, null); assert.equal(r.items.values.dropped, 1);
+  const f = fitScore([{ key: "execution", w: 3, score: 4 }, { key: "values", w: 2, score: null }]); assert.ok(Math.abs(f.fit - 0.75) < 1e-9 && Math.abs(f.coverage - 0.6) < 1e-9);
+  assert.ok(avoidFlags("面接官:ご家族のお仕事は?").length >= 1);
+});
+
+import { simulatePL } from "../public/js/whatif.js";
+test("もしもの収支:何も変えなければ基準と同じで、価格を上げると客数は弾力性どおりに減る", () => {
+  const p = { sales: 3e6, cogs: 35, staff: 4, wage: 250000, rent: 3e5, other: 3e5, invest: 1e7, loan: 8e6, rate: 2, years: 7, cash: 3e6 };
+  const a = simulatePL(p), b = simulatePL(p, {}); assert.equal(a.year1.sales, b.year1.sales);
+  const c = simulatePL(p, { price: 10, elasticity: 2.62 }); assert.ok(Math.abs(c.volume - 1.1 ** -2.62) < 1e-9);
+  assert.ok(Math.abs(a.breakEven - a.fixed / 0.65) < 1);
+});

@@ -44,6 +44,9 @@ import { regime } from "./regime.js";
 import { elders } from "./elders.js";
 import { maker } from "./maker.js";
 import { shrink } from "./shrink.js";
+import { mountWhatIf } from "./whatif.js";
+import { mountABTest } from "./abtest.js";
+import { mountInterview } from "./interview.js";
 import { persist } from "./persist.js";
 import { queue, spreadModel, schelling, newsvendor, laffer } from "./theory.js";
 import { threshold, tournament, commons, split } from "./experiments.js";
@@ -171,6 +174,7 @@ async function init() {
 // ---------- 画面の切り替え(大きな区分 → 画面) ----------
 const NAV = [
   { key: "home", label: "はじめに", tabs: [["home", "はじめに"]] },
+  { key: "consult", label: "経営コンサル", tabs: [] },
   { key: "3d", label: "3Dで見る", tabs: [["visual", "3Dシミュレーション"]] },
   { key: "custom", label: "自分で試す", tabs: [["custom", "オリジナルの実験"]] },
   { key: "japan", label: "仮想の日本", tabs: [["people", "人口とペルソナ"], ["market", "市場の規模感"]] },
@@ -195,6 +199,10 @@ function buildNav() {
   NAV.find((g) => g.key === "region").tabs.push(...mountWeather({ before: $("tab-score") }).tabs);
   NAV.find((g) => g.key === "region").tabs.push(...mountTravel({ before: $("tab-score") }).tabs);
   NAV.find((g) => g.key === "japan").tabs.push(...mountMarriage({ before: $("tab-score") }).tabs);
+  // 経営コンサル:クライアントの情報から、店舗・会社・組織の「もし〇〇だったら」を試算する
+  NAV.find((g) => g.key === "consult").tabs.push(...mountABTest({ before: $("tab-score"), getPersonas: () => state.personas, getSample: () => state.sample, onAIError: pageAIFailed }).tabs);
+  NAV.find((g) => g.key === "consult").tabs.push(...mountInterview({ before: $("tab-score"), getSample: () => state.sample, onAIError: pageAIFailed }).tabs);
+  NAV.find((g) => g.key === "consult").tabs.push(...mountWhatIf({ before: $("tab-score") }).tabs);
   NAV.find((g) => g.key === "japan").tabs.push(...mountMind({ before: $("tab-score"), getPersonas: () => state.personas }).tabs);
   NAV.find((g) => g.key === "japan").tabs.push(...mountCvs({ before: $("tab-score"), getPersonas: () => state.personas }).tabs);
   NAV.find((g) => g.key === "japan").tabs.push(...mountEducation({ before: $("tab-score") }).tabs);
