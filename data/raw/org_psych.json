@@ -1,0 +1,2771 @@
+{
+ "meta": {
+  "generated": "2026-11-28",
+  "scope": "Organizational psychology / personnel economics evidence for the workplace simulator (public/js/org.js). Excludes Big Five, well-being, loneliness, K6 prevalence, minimum wage/tenure/matching/non-regular, behaviour-change incentives (covered by other agents).",
+  "downloads_dir": "/tmp/claude-0/-home-user-market-demo/58797c3c-dab0-558e-9c19-020f9abfe635/scratchpad/orgpsy_dl",
+  "scripts_dir": "/tmp/claude-0/-home-user-market-demo/58797c3c-dab0-558e-9c19-020f9abfe635/scratchpad/orgpsy_work",
+  "verified_legend": "True = number read from the cited document; 'partial' = direction/significance verified, coefficients not fully transcribed; 'derived' = own calculation from official tables; False = not retrieved (recalled from abstract), listed for completeness only",
+  "related_existing_files": [
+   "job_mobility.json (wage change on job change, 雇用動向調査 matrices)",
+   "labor_stats.json",
+   "psychology2.json"
+  ]
+ },
+ "top10_for_simulator": [
+  {
+   "rank": 1,
+   "param": "PRESETS.piece / incentive effect",
+   "number": "Piece rate: +20% within worker, +36% firm-level incl. sorting (Lazear WP); money alone +7-9% in a data-entry RCT (Kosfeld et al.)",
+   "ids": [
+    "pay_lazear_safelite",
+    "pay_kosfeld_neckermann_yang_meaning"
+   ]
+  },
+  {
+   "rank": 2,
+   "param": "crown (recognition)",
+   "number": "Unannounced public recognition of top performers: +7.2% overall, +11.2% (0.46 SD) among NON-recipients, ~0 for recipients; symbolic award +18% only when task meaning is low",
+   "ids": [
+    "award_bradler_dur_neckermann_non",
+    "pay_kosfeld_neckermann_yang_meaning"
+   ]
+  },
+  {
+   "rank": 3,
+   "param": "imitate / peer comparison",
+   "number": "Peer productivity elasticity of effort 0.17 (Mas-Moretti); perceived peer salary elasticity of hours -0.94 vs manager +0.15 (Cullen-Perez-Truglia); unjustified pay inequality -0.24 SD output, -12% attendance (Breza)",
+   "ids": [
+    "peer_mas_moretti",
+    "peer_cullen_perez_truglia",
+    "peer_breza_kaur_shamdasani"
+   ]
+  },
+  {
+   "rank": 4,
+   "param": "fatigue / overtime (hours-output and health curve)",
+   "number": "Mental health flat to 50 h/wk then GHQ +1.10 (50-55h), +1.65 (55-60h), +2.29 (60h+, ~0.4 SD); overtime share +1pp -> team productivity -1.4%; hours cut after 2008 -> +7.6% team productivity",
+   "ids": [
+    "hours_kuroda_yamamoto_ghq_threshold",
+    "hours_shangguan_devaro_owan_team"
+   ]
+  },
+  {
+   "rank": 5,
+   "param": "push (work to fast workers)",
+   "number": "4-person Japanese design teams: top worker 57% of hours, 2nd 25%, 3rd 12%, 4th 5%",
+   "ids": [
+    "hours_shangguan_devaro_owan_team"
+   ]
+  },
+  {
+   "rank": 6,
+   "param": "burnout exit rate",
+   "number": "Strong stress 67.5% of workers (2025); MH sick leave >=1 month 0.6%/yr + MH quits 0.2%/yr of workers; work volume top stressor (39.5%, 51.6% in 20s)",
+   "ids": [
+    "stress_mhlw_anzen_2025"
+   ]
+  },
+  {
+   "rank": 7,
+   "param": "quit determinants (quitYouth, switchCost)",
+   "number": "2025 job changers' reasons: men pay 9.9%, relations 8.9%, hours 8.5%; women hours 12.9%, relations 11.5%, pay 8.6%; young: first-job quit hours 28.5%, relations 26.4%, pay 21.8%; 31.2% of young regulars want to move (60% for pay)",
+   "ids": [
+    "turnover_doukou_2025_reasons",
+    "turnover_young_survey_2023"
+   ]
+  },
+  {
+   "rank": 8,
+   "param": "manager / climate effects on exits",
+   "number": "Manager people skills p10->p90: -60% turnover (1 SD: -35%, IV); power harassment 19.3%/3yrs, 14.9% of victims quit, 61.1% lose motivation",
+   "ids": [
+    "mgr_hoffman_tadelis_people_skills",
+    "harass_mhlw_fy2023"
+   ]
+  },
+  {
+   "rank": 9,
+   "param": "natural turnover vs WFH/hybrid",
+   "number": "WFH RCT +13% performance, attrition 35%->17%; hybrid attrition 7.2%->4.7% (-33%) with no performance change; Japan WFH productivity 61%(2020)->78%(2021) of office (self-rated)",
+   "ids": [
+    "wfh_bloom_ctrip_2013",
+    "wfh_bloom_han_liang_hybrid",
+    "wfh_morikawa_firm_panel_2022"
+   ]
+  },
+  {
+   "rank": 10,
+   "param": "intrinsic / engagement",
+   "number": "UWES (0-6) mean 3.42 for Japanese regulars; +1 point -> +1.4% firm labor productivity (coef 0.014); only 15.9% of firms say performance-pay evaluation works well, 23.8% say it lowers motivation",
+   "ids": [
+    "eng_mhlw_whitepaper_2019",
+    "pay_mhlw_shuro2004_performance_eval"
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "id": "pay_lazear_safelite",
+   "topic": "1_pay_motivation",
+   "cite": "Lazear, E.P. (1996) Performance Pay and Productivity. NBER Working Paper 5672 (published AER 90(5), 2000)",
+   "url": "https://www.nber.org/system/files/working_papers/w5672/w5672.pdf",
+   "country": "US",
+   "data": "Safelite Glass Corp. worker-month output records, 1994-95 switch from hourly wage to piece rate (with wage guarantee)",
+   "method": "Within-worker panel + firm-level comparison; logit for separations",
+   "numbers": {
+    "firm_level_productivity_gain_pct": 36,
+    "within_worker_incentive_effect_pct": 20,
+    "range_reported_in_abstract_pct": [
+     20,
+     36
+    ],
+    "share_of_gain_from_incentives": "more than half (remainder = lower turnover of most productive + hiring more productive)",
+    "incumbent_wage_gain_pct": 9.6,
+    "share_of_worker_gain_passed_to_worker": "about half",
+    "turnover_change_overall_pp_per_month": 0.7,
+    "turnover_change_overall_rel": "+~20% of turnover rate",
+    "turnover_reduction_at_90th_pct_ability_pp_per_month": 1.4,
+    "variance_of_output": "rises after switch (more able attracted)",
+    "AER_2000_published_total_gain_pct": {
+     "value": 44,
+     "verified": false,
+     "note": "published-version figure (44%, about half selection) not retrieved; aeaweb.org not allowed"
+    }
+   },
+   "interpretation_ja": "時間給から出来高給に変えると、同じ人でも約2割多く処理し、会社全体では選別（できる人が残り、入ってくる）も加わって約36%生産性が上がった（WP版）。賃金も約1割上昇し、上位者の離職は相対的に減った。シミュレーターの『歩合制』でエースが増え生産量が上がる方向は実証と一致。ただし効果の半分前後は『人の入れ替わり（選別）』で、同じ人の努力変化だけではない。",
+   "page": "Abstract p.1; p.1-2 (summary points 2-5); p.24-25 (Table 4 turnover logits); p.32-33 (Summary)",
+   "verified": true,
+   "sim_link": [
+    "PRESETS.piece",
+    "imitate",
+    "quitYouth"
+   ]
+  },
+  {
+   "id": "pay_gneezy_list_gift_fades",
+   "topic": "1_pay_motivation",
+   "cite": "Gneezy, U. & List, J.A. (2006) Putting Behavioral Economics to Work: Testing for Gift Exchange in Labor Markets Using Field Experiments. NBER WP 12063 (Econometrica 74(5))",
+   "url": "https://www.nber.org/system/files/working_papers/w12063/w12063.pdf",
+   "country": "US",
+   "data": "Two field experiments: library data entry; door-to-door fundraising; unexpected higher wage ('gift') vs market wage",
+   "method": "Randomized field experiment; time profile of effort",
+   "numbers": {
+    "library_first_90min_books_gift": 51.7,
+    "library_first_90min_books_nogift": 40.7,
+    "library_first_90min_gain_pct": 25,
+    "fundraising_first_3h_usd_per_hour_gift": 11.0,
+    "fundraising_first_3h_usd_per_hour_nogift": 6.4,
+    "fundraising_first_3h_gain_pct": 70,
+    "after_few_hours": "no significant difference (fundraising: $0.39/h gap after lunch)",
+    "net": "with same budget, market wage would have produced more output"
+   },
+   "interpretation_ja": "予想外の賃上げ（ご褒美）は最初の数時間だけ努力を2〜7割押し上げるが、すぐ元に戻る。固定給を上げても『やる気』の効果は長続きしない。シミュレーターで定額給を上げたときに働き方が恒久的に変わる設定にするなら、過大評価に注意。",
+   "page": "p.8-10 (Results A, B; Table 1-4, Fig.1-2)",
+   "verified": true,
+   "sim_link": [
+    "PRESETS.fixedPush.fixed"
+   ]
+  },
+  {
+   "id": "pay_kosfeld_neckermann_yang_meaning",
+   "topic": "1_pay_motivation",
+   "cite": "Kosfeld, M., Neckermann, S. & Yang, X. (2014) Knowing that you matter, matters! The Interplay of Meaning, Monetary Incentives, and Worker Recognition. Tinbergen Institute DP 2014-043/VII (published Economic Inquiry 2017)",
+   "url": "https://repub.eur.nl/pub/51102/2014-043.pdf",
+   "country": "China (field experiment, student data-entry workers)",
+   "data": "2x3 field experiment: meaning (high/low) x pay (fixed / fixed+piece rate / fixed+symbolic award to best worker)",
+   "method": "Randomized field experiment, Mann-Whitney tests and regressions",
+   "numbers": {
+    "meaning_effect_pct": 15.4,
+    "meaning_effect_regression_pct": 14,
+    "piece_rate_effect_low_meaning_pct": 8.6,
+    "piece_rate_effect_regression_range_pct": [
+     7,
+     9
+    ],
+    "piece_rate_effect_high_meaning_pct": 5,
+    "symbolic_award_effect_low_meaning_pct": 18.2,
+    "symbolic_award_effect_high_meaning": "about 0 (1853 vs 1844 questions, p=0.989)",
+    "meaning_x_recognition_interaction": "negative, highly significant",
+    "crowding_out_of_money": "small, insignificant"
+   },
+   "interpretation_ja": "仕事の意義（やりがい）を伝えるだけで約15%、出来高給は約8%、表彰（シンボルだけ）はやりがいが低い仕事で約18%成果を上げた。ただし、やりがいが高い仕事では表彰の上乗せ効果はほぼゼロ（やりがいと表彰は同じ『自分の価値を示したい』経路で働き、足し算にならない）。お金はやりがいの有無に関係なくプラス。シミュレーターの『やりがい(intrinsic)』と『表彰(crown)』は加算でなく代替的にするのが実証に近い。",
+   "page": "p.5 (summary); p.13-14 Table 1; p.17-18 Results 1-3",
+   "verified": true,
+   "sim_link": [
+    "intrinsic",
+    "PRESETS.crown.crown"
+   ]
+  },
+  {
+   "id": "pay_onishi_owan_nagaoka_inventors",
+   "topic": "1_pay_motivation",
+   "cite": "Onishi, K., Owan, H. & Nagaoka, S. (2015) Monetary Incentives for Corporate Inventors: Intrinsic motivation, project selection and inventive performance. RIETI DP 15-E-071",
+   "url": "https://www.rieti.go.jp/jp/publications/dp/15e071.pdf",
+   "country": "Japan",
+   "data": "Panel of Japanese corporate inventors; policy change in early 2000s forcing firms to strengthen revenue-based inventor rewards",
+   "method": "Panel regressions exploiting policy-induced change in reward schemes; interaction with survey-measured intrinsic motivation",
+   "numbers": {
+    "elasticity_patent_quality_wrt_payment_ceiling": "10% higher ceiling -> about +0.05% forward citations per patent (economically small)",
+    "elasticity_science_use_wrt_payment_ceiling": "10% higher ceiling -> about -0.13 to -0.14% non-patent-literature citations",
+    "intrinsic_motivation_vs_productivity": "significantly positive",
+    "interaction": "strong intrinsic motivation weakens marginal effect of money on productivity and strengthens shift to less exploratory projects"
+   },
+   "interpretation_ja": "日本の企業研究者で、発明報奨（お金）を強めても特許の質はごくわずかしか上がらず、むしろリスクのある探索的研究が減った。やりがい（内発的動機）が強い人ほどお金の上乗せ効果は小さい。『お金は量、やりがいは質』という海外メタ分析（Cerasoliら2014、本ファイルでは未検証）と整合的な日本の証拠。",
+   "page": "Abstract; p.(Results) lines on Table 3-4: 10% ceiling -> 0.05% citations; 0.13-0.14% decline in science intensity",
+   "verified": true,
+   "sim_link": [
+    "intrinsic",
+    "PRESETS.piece"
+   ]
+  },
+  {
+   "id": "pay_mhlw_shuro2004_performance_eval",
+   "topic": "1_pay_motivation",
+   "cite": "厚生労働省『平成16年就労条件総合調査』結果の概況 4-2 賃金制度 (第13-16表)",
+   "url": "https://www.mhlw.go.jp/toukei/itiran/roudou/jikan/syurou/04/4-2.html",
+   "country": "Japan",
+   "data": "Establishment survey of firms with 30+ employees, 2004 (comparison with 2001)",
+   "method": "Official survey tabulation",
+   "numbers": {
+    "firms_reflecting_individual_performance_in_pay_pct": 53.2,
+    "of_which_have_performance_evaluation_system_pct": 62.8,
+    "evaluation_system_works_well_pct": 15.9,
+    "works_but_needs_partial_fix_pct": 45.3,
+    "needs_considerable_improvement_pct": 30.4,
+    "not_working_pct": 0.9,
+    "works_well_pct_2001": 10.6,
+    "problems_caused_by_evaluation_multi3": {
+     "employees_do_not_accept_results": 31.4,
+     "evaluation_lowers_work_motivation": 23.8,
+     "employees_do_not_accept_system": 16.8
+    },
+    "evaluator_side_issues_multi3": {
+     "hard_to_align_criteria_across_departments": 54.5,
+     "evaluators_not_trained": 50.5,
+     "hard_to_differentiate_many_middle_ratings": 36.3,
+     "time_consuming": 24.5,
+     "teamwork_makes_individual_rating_hard": 19.0
+    }
+   },
+   "interpretation_ja": "成果主義（個人業績の賃金反映）を入れた企業のうち『うまくいっている』と答えたのは16%だけ。4社に1社は『評価で勤労意欲が下がる』、3割は『本人が評価結果に納得しない』と回答。チームワークの仕事では個人評価が難しい（19%）。評価のゆがみが『やる気の低下』を生む経路は、シミュレーターの評価ルールが働き方を変える前提を支持するが、成果主義＝即やる気向上ではない。",
+   "page": "4-2 賃金制度 (4)(5), 第14表, 第15表, 第16表",
+   "verified": true,
+   "sim_link": [
+    "PRESETS.piece",
+    "PRESETS.crown"
+   ]
+  },
+  {
+   "id": "pay_tatemichi2009_seikashugi_morale",
+   "topic": "1_pay_motivation",
+   "cite": "立道信吾 (2009)「成果主義がモラールと生産性に与える影響――飴か鞭か」社会学評論 60(2):225-241 (JILPT『企業戦略と人材マネジメントに関する総合調査』2004 企業・労働者マッチデータ)",
+   "url": "https://www.jstage.jst.go.jp/article/jsr/60/2/60_2_225/_pdf",
+   "country": "Japan",
+   "data": "JILPT 2004 firm (HR managers) and worker surveys, matched",
+   "method": "Typology of HR-manager vs worker perception of 成果主義; OLS on morale proxy (commitment) and change in sales per regular employee 1999-2004; logit",
+   "numbers": {
+    "workers_in_adopting_firms_who_think_not_adopted_pct": 25.6,
+    "workers_in_nonadopting_firms_who_think_adopted_pct": 45.6,
+    "adoption_reason_to_raise_motivation_pct": 77.8,
+    "adoption_reason_cut_labor_cost_pct": 8.8,
+    "morale_effect_HR_reported_adoption": "significantly negative",
+    "morale_effect_when_workers_perceive_adoption": "significantly positive",
+    "sales_per_employee_growth": "significantly higher only when adoption is both implemented and perceived (一致成果主義)",
+    "what_makes_workers_perceive": "absolute wage level and faster promotion"
+   },
+   "interpretation_ja": "成果主義を『導入した』と人事が言っても、労働者の4人に1人は気づいていない。導入が本人に伝わっていない場合はモラール（この会社で働きたい気持ち）が下がり、伝わって納得されている場合だけモラールも生産性も上がる。評価ルールは『見え方（認知）』を通じて効く。表の数値（係数）は画像で抽出できず、符号と有意性のみ。",
+   "page": "p.226 表1 (導入理由), p.229-231 (認識ギャップ 25.6%/45.6%, モラール・生産性の回帰の符号)",
+   "verified": "partial (percentages verified; regression coefficients in image tables not extracted)",
+   "sim_link": [
+    "PRESETS.piece",
+    "imitate"
+   ]
+  },
+  {
+   "id": "pay_kojima_ota2009_feedback_appraisal",
+   "topic": "6_loafing_feedback_goals",
+   "cite": "小島弥生・太田恵子 (2009)「企業従業員の職務満足度と人事評価システムの捉え方との関連」産業・組織心理学研究 22(2):75-86",
+   "url": "https://www.jstage.jst.go.jp/article/jaiop/22/2/22_75/_pdf",
+   "country": "Japan",
+   "data": "Questionnaire survey of company employees",
+   "method": "Comparison of job satisfaction by perceived appraisal type (performance / seniority / mixed) x presence of feedback meeting",
+   "numbers": {
+    "finding": "performance-based perceivers more satisfied WITH feedback meetings; mixed-system perceivers more satisfied WITHOUT; rejection-avoiders less satisfied with feedback meetings"
+   },
+   "interpretation_ja": "評価面談（フィードバック）は誰にでも効くわけではない。成果主義だと認識している人には満足度を上げるが、年功と成果の混合型だと思っている人や、否定されるのを避けたい人ではむしろ満足度が下がる。",
+   "page": "Abstract p.75",
+   "verified": "partial (direction only; no effect sizes extracted)",
+   "sim_link": [
+    "PRESETS.crown"
+   ]
+  },
+  {
+   "id": "award_bradler_dur_neckermann_non",
+   "topic": "1_pay_motivation",
+   "cite": "Bradler, C., Dur, R., Neckermann, S. & Non, A. (2013) Employee Recognition and Performance: A Field Experiment. Tinbergen Institute DP 2013-038/VII (published Management Science 62(11), 2016)",
+   "url": "https://repub.eur.nl/pub/39189/2013-038.pdf",
+   "country": "Germany",
+   "data": ">300 hired student workers, 3-hour data-entry job; unannounced public thank-you card after 2 hours to best 3 / best 1 / all",
+   "method": "Randomized field experiment; regressions controlling for baseline performance (cubic) and rank",
+   "numbers": {
+    "best3_recognition_effect_clicks_per_min": 1.2,
+    "best3_recognition_effect_pct": 7.2,
+    "best3_recognition_effect_sd": 0.28,
+    "non_recipients_best3_effect_clicks": 1.59,
+    "non_recipients_best3_effect_pct": 11.2,
+    "non_recipients_best3_effect_sd": 0.46,
+    "non_recipients_best1_effect_clicks": 1.05,
+    "recipients_effect": "not significant (slight decrease in Best1)",
+    "recognition_to_all": "positive, only weakly significant, smaller",
+    "quality_error_rate_effect": "no significant effect (baseline errors 1.5%)"
+   },
+   "interpretation_ja": "上位者だけを予告なく表彰すると、職場全体の処理量が約7%上がった。上がったのは主に『表彰されなかった人』（約11%、0.46標準偏差）で、表彰された本人はほとんど変わらない。周りに合わせたい気持ち（同調）が効いていると解釈。シミュレーターの『表彰』は受賞者の手取りに上乗せする形だが、実証では非受賞者の働き方を引き上げる経路が大きい。",
+   "page": "Abstract; p.12-14 (Table 3, Fig.3, fn.26)",
+   "verified": true,
+   "sim_link": [
+    "PRESETS.crown.crown",
+    "imitate"
+   ]
+  },
+  {
+   "id": "award_delfgaauw_relative_performance",
+   "topic": "1_pay_motivation",
+   "cite": "Delfgaauw, J., Dur, R., Non, A. & Verbeke, W. (2010) Dynamic Incentive Effects of Relative Performance Pay: A Field Experiment. Tinbergen Institute DP 2010-124/1",
+   "url": "https://repub.eur.nl/pub/21864/2010-1241.pdf",
+   "country": "Netherlands",
+   "data": "189 stores of a retail chain; 4-week store tournament with weekly relative-performance feedback",
+   "method": "Randomized field experiment",
+   "numbers": {
+    "average_effect": "no higher performance on average",
+    "laggards": "stores far behind do not respond",
+    "near_winning": "responsiveness increases as stores get close to winning"
+   },
+   "interpretation_ja": "店舗間の順位で賞金を出す制度は、平均では成果を上げなかった。大きく負けている店はあきらめ、勝ちそうな店だけが頑張る。『上位者だけが得をする仕組み』は下位層のやる気を引き出さない可能性。",
+   "page": "Abstract p.1",
+   "verified": true,
+   "sim_link": [
+    "PRESETS.crown"
+   ]
+  },
+  {
+   "id": "peer_mas_moretti",
+   "topic": "1_pay_motivation",
+   "cite": "Mas, A. & Moretti, E. (2006) Peers at Work. NBER WP 12508 (AER 99(1), 2009)",
+   "url": "https://www.nber.org/system/files/working_papers/w12508/w12508.pdf",
+   "country": "US",
+   "data": "Scanner-level productivity of supermarket checkers; unsystematic within-day shift changes",
+   "method": "Worker fixed effects; exogenous variation in co-worker permanent productivity",
+   "numbers": {
+    "elasticity_effort_wrt_coworker_productivity": 0.17,
+    "statement": "10% increase in co-worker average permanent productivity -> 1.7% increase in worker effort",
+    "swap_below_avg_for_above_avg_worker_effect_on_others_pct": 1.1,
+    "who_responds": "mostly low-productivity workers",
+    "mechanism": "social pressure: respond to workers who can see them"
+   },
+   "interpretation_ja": "速い人が同じシフトに入ると、周りの人の努力が上がる（同僚の生産性10%増で自分の努力1.7%増）。特に遅い人が引き上げられる。見られているという社会的圧力が効く。シミュレーターの『周りの3人を見て真似る(imitate=0.5)』は方向は正しいが、実証の効果量（弾力性0.17）に比べると一度に働き方ごと乗り換える確率としては大きめの可能性。",
+   "page": "Abstract; p.2-3",
+   "verified": true,
+   "sim_link": [
+    "imitate",
+    "threshold"
+   ]
+  },
+  {
+   "id": "peer_card_mas_moretti_saez",
+   "topic": "4_engagement_turnover",
+   "cite": "Card, D., Mas, A., Moretti, E. & Saez, E. (2010, rev. 2011) Inequality at Work: The Effect of Peer Salaries on Job Satisfaction. NBER WP 16396 (AER 102(6), 2012)",
+   "url": "https://www.nber.org/system/files/working_papers/w16396/w16396.pdf",
+   "country": "US",
+   "data": "University of California employees; randomized information about website listing peers' pay; follow-up survey",
+   "method": "Randomized information treatment; ordered probit",
+   "numbers": {
+    "below_median_satisfaction_effect": "negative (t=2.1)",
+    "below_median_job_search_effect": "positive (t=2.6)",
+    "below_median_dissatisfied_and_searching": "positive (t=3)",
+    "above_median_effect": "insignificant",
+    "money_equivalent": "being $10,000 closer to median ~ $5,500-22,000 extra income in satisfaction terms"
+   },
+   "interpretation_ja": "同僚の給料を知ると、中央値より低い人は満足度が下がり転職活動の意向が増えるが、高い人は満足度が上がらない（非対称）。『周りと比べる』仕組みは損をしている側の離職を増やす方向にだけ強く働く。シミュレーターの比較・離脱ロジックで、上振れより下振れに強く反応させる根拠。",
+   "page": "Abstract; p.21-23 (Tables 5-6)",
+   "verified": true,
+   "sim_link": [
+    "threshold",
+    "burnout",
+    "quitYouth"
+   ]
+  },
+  {
+   "id": "peer_cullen_perez_truglia",
+   "topic": "1_pay_motivation",
+   "cite": "Cullen, Z. & Perez-Truglia, R. (2018, rev. 2021) How Much Does Your Boss Make? The Effects of Salary Comparisons. NBER WP 24841 (JPE 130(3), 2022)",
+   "url": "https://www.nber.org/system/files/working_papers/w24841/w24841.pdf",
+   "country": "Southeast Asia (multinational bank, n=2,060)",
+   "data": "Administrative records + survey + information-provision experiment on manager and peer salaries",
+   "method": "Natural field experiment, IV",
+   "numbers": {
+    "elasticity_hours_wrt_perceived_manager_salary": 0.15,
+    "p": 0.042,
+    "elasticity_emails_wrt_manager_salary": 0.13,
+    "elasticity_sales_wrt_manager_salary": 0.106,
+    "elasticity_hours_wrt_perceived_peer_salary": -0.94,
+    "p_peer": 0.045,
+    "elasticity_emails_wrt_peer_salary": -0.431,
+    "elasticity_sales_wrt_peer_salary": -0.731
+   },
+   "interpretation_ja": "上司の給料が思ったより高いと知ると部下は少し頑張る（弾力性+0.15、昇進への期待）が、同僚の給料が思ったより高いと知ると大きく手を抜く（弾力性-0.94）。横の比較は努力を下げる方向に強い。シミュレーターの『同僚と手取りを比べる』仕組みは、得な人の真似だけでなく『損だと感じた人の手抜き』も起こしうる。",
+   "page": "p.4 (Introduction summary of IV results)",
+   "verified": true,
+   "sim_link": [
+    "imitate",
+    "threshold"
+   ]
+  },
+  {
+   "id": "peer_breza_kaur_shamdasani",
+   "topic": "1_pay_motivation",
+   "cite": "Breza, E., Kaur, S. & Shamdasani, Y. (2016) The Morale Effects of Pay Inequality. NBER WP 22491 (QJE 133(2), 2018)",
+   "url": "https://www.nber.org/system/files/working_papers/w22491/w22491.pdf",
+   "country": "India",
+   "data": "Month-long experiment with manufacturing workers in production units",
+   "method": "Randomized: same flat wage vs wages differentiated by baseline productivity rank",
+   "numbers": {
+    "output_effect_of_pay_inequality_sd": -0.24,
+    "attendance_effect_pct": -12,
+    "dynamics": "effects strengthen in later weeks",
+    "when_productivity_differences_clearly_observable": "no discernible effect"
+   },
+   "interpretation_ja": "同じ仕事なのに理由が見えない賃金差をつけると、低い側の生産量は0.24標準偏差、出勤は12%落ち、週を追うごとに悪化した。ただし生産性の差がはっきり見える仕事では差をつけても問題なかった。『早い人ほど多くもらう』仕組みは、差の理由が見えるときだけ受け入れられる。",
+   "page": "Abstract",
+   "verified": true,
+   "sim_link": [
+    "PRESETS.piece",
+    "imitate"
+   ]
+  },
+  {
+   "id": "mgr_lazear_shaw_stanton_bosses",
+   "topic": "4_engagement_turnover",
+   "cite": "Lazear, E.P., Shaw, K.L. & Stanton, C.T. (2012, rev. 2013) The Value of Bosses. NBER WP 18317 (JOLE 33(4), 2015)",
+   "url": "https://www.nber.org/system/files/working_papers/w18317/w18317.pdf",
+   "country": "US",
+   "data": "Technology-based service workers' productivity, large company",
+   "method": "Boss fixed effects",
+   "numbers": {
+    "replace_bottom10_with_top10_boss": "raises team output by more than adding one worker to a nine-member team (~>11%)",
+    "average_boss_productivity_vs_worker": 1.75,
+    "retention": "workers assigned to better bosses less likely to leave"
+   },
+   "interpretation_ja": "上司の質の差は大きく、下位10%の上司を上位10%に替えると、9人チームに1人増やす以上に成果が増える。良い上司の下では離職も少ない。シミュレーターに上司・管理者の要素はないが、離職や働き方の変化の大きな要因。",
+   "page": "Abstract",
+   "verified": true,
+   "sim_link": [
+    "burnout",
+    "quitYouth"
+   ]
+  },
+  {
+   "id": "mgr_hoffman_tadelis_people_skills",
+   "topic": "4_engagement_turnover",
+   "cite": "Hoffman, M. & Tadelis, S. (2018, rev. 2020) People Management Skills, Employee Attrition, and Manager Rewards. NBER WP 24360 (JPE 129(1), 2021)",
+   "url": "https://www.nber.org/system/files/working_papers/w24360/w24360.pdf",
+   "country": "US",
+   "data": "Personnel data from a large high-tech firm; survey-measured manager people skills (MOR)",
+   "method": "OLS and IV (new workers joining, manager moves)",
+   "numbers": {
+    "mean_attrition_pct_per_month": 1.37,
+    "annual_equiv_pct": 15,
+    "OLS_1sd_people_skill_attrition_pp_per_month": -0.156,
+    "OLS_rel_pct": -11,
+    "IV_1sd_people_skill_attrition_pp_per_month": -0.475,
+    "IV_rel_pct": -35,
+    "p10_to_p90_manager_turnover_change_pct": -60,
+    "regretted_quits_p10_to_p90": "roughly -50%"
+   },
+   "interpretation_ja": "部下とのコミュニケーションがうまい上司（上位10%）の下では、下手な上司（下位10%）に比べ離職が約6割少ない。月1.37%の離職率に対し、上司の人間関係スキル1標準偏差で35%減。離職の決め手は給料だけでなく直属の上司。",
+   "page": "p.15 (Table 3 baseline)",
+   "verified": true,
+   "sim_link": [
+    "burnout",
+    "quitYouth",
+    "natural"
+   ]
+  },
+  {
+   "id": "mgr_kuroda_yamamoto_good_boss",
+   "topic": "4_engagement_turnover",
+   "cite": "Kuroda, S. & Yamamoto, I. (2016) Good Boss, Bad Boss, Workers' Mental Health and Productivity: Evidence from Japan. RIETI DP 16-E-101",
+   "url": "https://www.rieti.go.jp/jp/publications/dp/16e101.pdf",
+   "country": "Japan",
+   "data": "Longitudinal survey of Japanese employees with information on immediate bosses",
+   "method": "Individual fixed effects",
+   "numbers": {
+    "desire_to_quit_mean": 0.523,
+    "findings": "good boss communication & managerial competency improve mental health, raise productivity, lower presenteeism; bad communication / low competency raise probability of quitting (desire to quit and job search)"
+   },
+   "interpretation_ja": "日本の労働者パネルで、上司のコミュニケーションと管理能力が良いと部下のメンタルヘルスと生産性が上がり、悪いと離職意向・転職活動が増える。過去3年に辞めたいと思ったことがある人は52%。",
+   "page": "Abstract; Table 1 (desire to quit mean 0.523)",
+   "verified": "partial (signs verified; coefficients not transcribed)",
+   "sim_link": [
+    "burnout",
+    "quitYouth"
+   ]
+  },
+  {
+   "id": "hours_kuroda_yamamoto_ghq_threshold",
+   "topic": "2_overwork",
+   "cite": "Kuroda, S. & Yamamoto, I. (2016) Workers' Mental Health, Long Work Hours, and Workplace Management: Evidence from workers' longitudinal data in Japan. RIETI DP 16-E-017",
+   "url": "https://www.rieti.go.jp/jp/publications/dp/16e017.pdf",
+   "country": "Japan",
+   "data": "4-wave longitudinal survey of Japanese workers (n=2,187 obs in Table 4); GHQ-12 (0-36, mean 14.53, SD 5.69)",
+   "method": "Fixed-effects regressions with 5-hour dummies (ref 35-40h/week); IV",
+   "numbers": {
+    "GHQ12_mean": 14.532,
+    "GHQ12_sd": 5.688,
+    "mean_weekly_hours": 45.1,
+    "coef_per_extra_hour": 0.07,
+    "coef_by_hours_vs_35_40h": {
+     "<35": -0.447,
+     "40-45": 0.224,
+     "45-50": 0.653,
+     "50-55": 1.099,
+     "55-60": 1.654,
+     "60+": 2.29
+    },
+    "se_by_hours": {
+     "40-45": 0.337,
+     "45-50": 0.448,
+     "50-55": 0.565,
+     "55-60": 0.739,
+     "60+": 0.766
+    },
+    "coef_over_50h_dummy": 1.067,
+    "se_over_50h": 0.36,
+    "coef_60plus_in_sd_units": 0.4,
+    "discretion_coef": -1.665,
+    "clear_job_description_coef": -1.12,
+    "coworker_quit_for_mental_health_GHQ_gap": "about +1 point"
+   },
+   "interpretation_ja": "週50時間までは心の健康の悪化がはっきりしないが、50時間を超えると急に悪くなる（35〜40時間比で60時間以上は+2.3点＝約0.4標準偏差）。仕事の裁量があると悪化が小さい。同僚がメンタル不調で辞めた職場では他の人の状態も悪い（伝染）。シミュレーターの『疲れ＝仕事量の2乗＋能力超過分の追加』という凸型の仮定を支持。所定(40h)の約1.25倍＝50h付近が閾値の目安。",
+   "page": "p.13-14; Table 1 (p.29), Table 4 (p.32), Table 5 (p.33)",
+   "verified": true,
+   "sim_link": [
+    "fatigue",
+    "overtime",
+    "burnout"
+   ]
+  },
+  {
+   "id": "hours_kuroda_yamamoto_why_overwork",
+   "topic": "2_overwork",
+   "cite": "Kuroda, S. & Yamamoto, I. (2016) Why Do People Overwork at the Risk of Impairing Mental Health? RIETI DP 16-E-037 (J. Happiness Studies 2019)",
+   "url": "https://www.rieti.go.jp/jp/publications/dp/16e037.pdf",
+   "country": "Japan",
+   "data": "Longitudinal data of Japanese workers",
+   "method": "Fixed-effects; non-linear hours dummies for job satisfaction and mental health",
+   "numbers": {
+    "job_satisfaction_promotion_vs_lt40h": {
+     "40-45": -0.398,
+     "45-50": -0.583,
+     "50-55": -0.492,
+     "55-65": -0.366,
+     "65+": 0.109,
+     "note": "Table 2 col(3); 55-65 and 65+ not significant -> U-shape"
+    },
+    "promotion_probit_vs_lt40h": {
+     "40-45": 0.166,
+     "45-50": 0.163,
+     "50-55": 0.43,
+     "55-65": 0.48,
+     "65+": 0.516,
+     "over55_dummy": 0.293,
+     "note": "Table 3 random-effects probit; 50h+ significant"
+    },
+    "mental_health_condition_vs_lt40h": {
+     "40-45": -0.32,
+     "45-50": -0.939,
+     "50-55": -1.062,
+     "55-65": -1.611,
+     "65+": -2.423,
+     "per_hour": -0.079,
+     "note": "Table 4 col(3)/(1); higher = better"
+    },
+    "beliefs": "workers underestimate mental-health risk of overwork"
+   },
+   "interpretation_ja": "長く働くほど昇進確率は上がり（週50時間以上で有意）、仕事の満足は40〜55時間で下がった後55時間超で戻る（U字）。一方、心の健康は労働時間に比例して悪化し続ける（65時間超で-2.4）。昇進（キャリアの見返り）が長時間労働の動機で、本人は健康リスクを過小評価しがち。シミュレーターの『エース』が疲れても続ける理由として、やりがいだけでなく昇進期待を入れる根拠になる。",
+   "page": "Abstract; Table 2 (p.19), Table 3 (p.20), Table 4 (p.21)",
+   "verified": true,
+   "sim_link": [
+    "intrinsic",
+    "fatigue",
+    "threshold"
+   ]
+  },
+  {
+   "id": "hours_shangguan_devaro_owan_team",
+   "topic": "2_overwork",
+   "cite": "Shangguan, R., DeVaro, J. & Owan, H. (2021) Enhancing Team Productivity through Shorter Working Hours: Evidence from the Great Recession. RIETI DP 21-E-040",
+   "url": "https://www.rieti.go.jp/jp/publications/dp/21e040.pdf",
+   "country": "Japan",
+   "data": "Single-firm Japanese construction-design project data (job-level revenue and worker hours), around the 2008-09 crisis",
+   "method": "Event-study + calibrated model of within-team labor allocation; 2SLS with industry demand",
+   "numbers": {
+    "team_productivity_gain_after_hours_cut_pct": 7.6,
+    "simulated_gain_pct": 7.3,
+    "worker_level_productivity_gain_pct": 3.1,
+    "share_explained_by_worker_productivity": 0.42,
+    "overtime_share_effect": "1 pp higher overtime share -> about -1.4% team productivity (2SLS)",
+    "hours_concentration_4_person_team_pct": {
+     "rank1": 57,
+     "rank2": 25,
+     "rank3": 12,
+     "rank4": 5
+    },
+    "overtime_share_of_hours_pct": 17,
+    "overtime_share_top_worker_pct": 18.8,
+    "overtime_share_5th_worker_pct": 15.7,
+    "job_level_productivity_sd_log": 0.76,
+    "plus1sd_job_productivity_vs_mean_pct": 114,
+    "regular_worker_separation_rate_pct_per_year": "about 1-2",
+    "mechanism": "most able workers get hours first; when demand exceeds their capacity, weaker workers join -> larger teams less productive"
+   },
+   "interpretation_ja": "日本の設計事務所のデータで、4人チームの労働時間の57%を1位の人が、25%を2位が担っていた（仕事は速い人に集中する）。リーマン後に残業が減ると、チーム生産性は7.6%上がった（残業比率1%ポイント増で生産性約1.4%減）。上昇の6割は『誰に仕事を回すか』の再配分による。シミュレーターの『早い人に仕事を回す(push)』は日本の現場の姿として実証的に裏づけられ、長時間化で生産性が落ちる（逆U字）点も支持される。",
+   "page": "p.3 (intro), p.14 fn.31 (hours shares), p.28 (Table 12 2SLS), Section 4.2.1",
+   "verified": true,
+   "sim_link": [
+    "PRESETS.fixedPush.push",
+    "fatigue",
+    "overtime"
+   ]
+  },
+  {
+   "id": "hours_ma_et_al_cslc_55h",
+   "topic": "2_overwork",
+   "cite": "Ma, X., Kawakami, A., Inui, T. & Zhao, M. (2023) The Impact of Long Working Hours on Mental Health Status in Japan: Evidence from a National Representative Survey. RIETI DP 23-E-069",
+   "url": "https://www.rieti.go.jp/jp/publications/dp/23e069.pdf",
+   "country": "Japan",
+   "data": "国民生活基礎調査 (CSLC) 2003-2019 microdata; K6 mental health score",
+   "method": "OLS with hour dummies (ref 45h) and PSM (ATT)",
+   "numbers": {
+    "K6_mean_55h_plus": 3.536,
+    "K6_mean_under_55h": 3.205,
+    "coef_60h_plus_dummy_magnitude": 1.994,
+    "coef_40h_plus_dummy_magnitude": 0.695,
+    "sign_note": "text calls coefficients 'negatively valued' yet interprets them as higher illness risk; magnitudes as reported (ref = 45h)",
+    "heterogeneity": "larger effects for non-regular workers, women, managers"
+   },
+   "interpretation_ja": "全国調査の個票で、週55時間以上の人は心の不調（K6）がやや高く、60時間以上で影響が最大。非正規・女性・管理職で影響が大きい。",
+   "page": "p.11 (descriptives), p.13-14 (Table 3)",
+   "verified": "partial (coefficient scale per paper's definition)",
+   "sim_link": [
+    "fatigue",
+    "burnout"
+   ]
+  },
+  {
+   "id": "hours_karoushi_whitepaper_2026_share60",
+   "topic": "2_overwork",
+   "cite": "厚生労働省『令和8年版 過労死等防止対策白書』第1章 第1-1-1-4図, 第1-1-1-5図 (資料: 総務省 労働力調査)",
+   "url": "https://www.mhlw.go.jp/content/11200000/001758976.pdf",
+   "country": "Japan",
+   "data": "労働力調査, non-agricultural employees, last week of month",
+   "method": "Official statistics",
+   "numbers": {
+    "share60_among_40plus_2025_pct": 7.7,
+    "share60_among_40plus_2024_pct": 8.0,
+    "share60_all_employees_2025_pct": 4.2,
+    "employees_60h_plus_2025_10k": 253,
+    "target_by_2028_pct": 5.0,
+    "highest_male_age_groups": "30-39 and 40-49 (40-49 highest since 2021)",
+    "highest_female_age_group": "60+"
+   },
+   "interpretation_ja": "週60時間以上働く雇用者は全雇用者の4.2%（253万人、2025年）、週40時間以上の人に限ると7.7%で長期的に減少中。男性30〜40代で高い。",
+   "page": "第1章 p.5-7",
+   "verified": true,
+   "sim_link": [
+    "overtime"
+   ]
+  },
+  {
+   "id": "hours_lfs2025_60h_by_age_sex_derived",
+   "topic": "2_overwork",
+   "cite": "総務省『労働力調査 基本集計 2025年平均』地域別結果 第3表（全国）から当方計算",
+   "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040403982&fileKind=0",
+   "country": "Japan",
+   "data": "就業者（自営含む）の月末1週間の就業時間別人数, 2025年平均",
+   "method": "share = 週60時間以上 / 従業者（休業者除く）; derived",
+   "numbers": {
+    "share60_pct_by_age": {
+     "就業者": 4.7,
+     "15～24歳": 2.1,
+     "15～19歳": 0.9,
+     "20～24歳": 2.4,
+     "25～34歳": 4.9,
+     "25～29歳": 4.5,
+     "30～34歳": 5.3,
+     "35～44歳": 5.7,
+     "35～39歳": 5.5,
+     "40～44歳": 5.9,
+     "45～54歳": 5.7,
+     "45～49歳": 5.9,
+     "50～54歳": 5.5,
+     "55～64歳": 4.6,
+     "55～59歳": 5.2,
+     "60～64歳": 4.1,
+     "65歳以上": 3.1
+    },
+    "share60_pct_by_age_male": {
+     "就業者": 7.0,
+     "15～24歳": 2.5,
+     "15～19歳": 0.0,
+     "20～24歳": 3.0,
+     "25～34歳": 6.9,
+     "25～29歳": 6.1,
+     "30～34歳": 7.7,
+     "35～44歳": 9.0,
+     "35～39歳": 8.5,
+     "40～44歳": 9.4,
+     "45～54歳": 8.9,
+     "45～49歳": 9.3,
+     "50～54歳": 8.6,
+     "55～64歳": 7.0,
+     "55～59歳": 7.8,
+     "60～64歳": 6.0,
+     "65歳以上": 4.1
+    },
+    "share60_pct_by_age_female": {
+     "就業者": 1.9,
+     "15～24歳": 1.4,
+     "15～19歳": 0.0,
+     "20～24歳": 1.8,
+     "25～34歳": 2.4,
+     "25～29歳": 2.7,
+     "30～34歳": 2.2,
+     "35～44歳": 1.7,
+     "35～39歳": 1.6,
+     "40～44歳": 2.0,
+     "45～54歳": 1.9,
+     "45～49歳": 2.0,
+     "50～54歳": 2.1,
+     "55～64歳": 1.7,
+     "55～59歳": 1.9,
+     "60～64歳": 1.6,
+     "65歳以上": 1.8
+    },
+    "share49plus_pct_by_age_male": {
+     "就業者": 19.7,
+     "15～24歳": 8.8,
+     "15～19歳": 1.9,
+     "20～24歳": 10.3,
+     "25～34歳": 20.9,
+     "25～29歳": 19.2,
+     "30～34歳": 22.7,
+     "35～44歳": 24.7,
+     "35～39歳": 24.1,
+     "40～44歳": 25.3,
+     "45～54歳": 25.0,
+     "45～49歳": 25.8,
+     "50～54歳": 24.2,
+     "55～64歳": 19.0,
+     "55～59歳": 22.0,
+     "60～64歳": 15.2,
+     "65歳以上": 9.8
+    }
+   },
+   "interpretation_ja": "週60時間以上の人の割合は男性40〜44歳で9.4%、45〜49歳9.3%が最も高く、女性は2%前後。20代前半は低い。（就業者ベースのため雇用者ベースの白書値とは異なる）",
+   "page": "第3表 rows 週49～59時間, 週60時間以上, 従業者",
+   "verified": "derived (from official table)",
+   "sim_link": [
+    "overtime",
+    "ageFatigue"
+   ]
+  },
+  {
+   "id": "hours_karoshi_claims_fy2025",
+   "topic": "2_overwork",
+   "cite": "厚生労働省『令和8年版 過労死等防止対策白書』第1章 2(1) 民間雇用労働者の労災補償の状況 (資料: 過労死等の労災補償状況)",
+   "url": "https://www.mhlw.go.jp/content/11200000/001758976.pdf",
+   "country": "Japan",
+   "data": "労災保険 請求・支給決定件数 (年度)",
+   "method": "Official administrative statistics",
+   "numbers": {
+    "brain_heart_claims_FY2025": 1254,
+    "brain_heart_claims_death_FY2025": 303,
+    "brain_heart_awards_FY2025": 217,
+    "brain_heart_awards_death_FY2025": 67,
+    "mental_claims_FY2025": 4958,
+    "mental_claims_suicide_FY2025": 215,
+    "mental_awards_FY2025": 1082,
+    "mental_awards_suicide_FY2025": 76,
+    "mental_award_rate_by_event_FY2025": {
+     "対人関係": {
+      "decisions": 1759,
+      "awards": 236
+     },
+     "パワーハラスメント": {
+      "decisions": 403,
+      "awards": 222
+     },
+     "仕事の量・質": {
+      "decisions": 508,
+      "awards": 183
+     }
+    },
+    "mental_awards_by_monthly_overtime_FY2025": {
+     "<20h": 57,
+     "20-40h": 54,
+     "40-60h": 55,
+     "60-80h": 46,
+     "80-100h": 40,
+     "100-120h": 52,
+     "120-140h": 35,
+     "140-160h": 15,
+     "160h+": 29,
+     "other(extreme event, hours not examined)": 699
+    }
+   },
+   "interpretation_ja": "2025年度の精神障害の労災請求は4,958件（前年度比+1,178）と急増、認定は1,082件。認定理由で多いのは対人関係・パワハラ・仕事の量と質。認定事案の多くは長時間労働ではなく『強いできごと（ハラスメント等）』で認定されている。シミュレーターの離脱（燃え尽き）は手取り＝報酬−疲れで決まるが、現実の重い不調は人間関係・ハラスメント起因が大きい。",
+   "page": "第1章 p.37-38 (第1-2-1-3図), p.61-62 (第1-2-1-32図), p.80 (第1-2-1-55表), p.82-83 (第1-2-1-57/58図)",
+   "verified": true,
+   "sim_link": [
+    "burnout"
+   ]
+  },
+  {
+   "id": "hours_age_injury_rate_derived",
+   "topic": "2_overwork",
+   "cite": "厚生労働省『令和7年 労働災害発生状況（確定）』報道発表別添 死傷災害(年齢・業種別) ÷ 総務省『労働力調査（詳細集計）』長期時系列表10 2025年 雇用者数（当方計算）",
+   "url": "https://www.mhlw.go.jp/bunya/roudoukijun/anzeneisei11/rousai-hassei/xls/b25-16.xlsx",
+   "country": "Japan",
+   "data": "休業4日以上の死傷者数 2025 (all industries) by age; LFS employees by 10-year age 2025",
+   "method": "Derived rate per 1,000 employees (numerator excludes COVID-19 cases); approximate",
+   "numbers": {
+    "injuries_lost4days_2025_by_age": {
+     "15-24": 10602,
+     "25-34": 15903,
+     "35-44": 17975,
+     "45-54": 30111,
+     "55-64": 35279,
+     "65+": 25463
+    },
+    "employees_2025_10k_by_age": {
+     "15-24": 564,
+     "25-34": 1100,
+     "35-44": 1164,
+     "45-54": 1480,
+     "55-64": 1175,
+     "65+": 695
+    },
+    "rate_per_1000_employees": {
+     "15-24": 1.88,
+     "25-34": 1.45,
+     "35-44": 1.54,
+     "45-54": 2.03,
+     "55-64": 3.0,
+     "65+": 3.66
+    },
+    "relative_to_35_44": {
+     "15-24": 1.22,
+     "25-34": 0.94,
+     "35-44": 1.0,
+     "45-54": 1.32,
+     "55-64": 1.95,
+     "65+": 2.38
+    },
+    "total_injuries_2025": 135333
+   },
+   "interpretation_ja": "休業4日以上のけがの発生率は25〜44歳が最も低く（千人あたり約1.5件）、55〜64歳で約3.0件、65歳以上で約3.7件と2倍超。体力・回復力の年齢差の代理指標として、シミュレーターの『40歳以降1歳ごとに疲れやすさ+1.5%』（60歳で1.3倍）より、けがのリスクの年齢勾配はやや急（55〜64歳で35〜44歳の約2倍）。ただし疲労そのものではない点に注意。",
+   "page": "xlsx sheet 死傷災害(年齢・業種別); LFS 表10 2025年 雇用者",
+   "verified": "derived (from official tables)",
+   "sim_link": [
+    "ageFatigue"
+   ]
+  },
+  {
+   "id": "stress_mhlw_anzen_2025",
+   "topic": "3_stress_burnout",
+   "cite": "厚生労働省『令和7(2025)年 労働安全衛生調査（実態調査）』の概況 (2026年8月7日公表) 個人調査 第17表, 事業所調査 第1表, 第20表",
+   "url": "https://www.mhlw.go.jp/toukei/list/dl/r07-46-50_gaikyo.pdf",
+   "country": "Japan",
+   "data": "Establishment survey (8,054 valid, 10+ employees) and individual survey (8,393 valid), reference 2025-10-31",
+   "method": "Official survey",
+   "numbers": {
+    "strong_stress_share_pct": 67.5,
+    "strong_stress_share_2024_pct": 68.3,
+    "sources_among_stressed_pct": {
+     "仕事の量": 39.5,
+     "仕事の失敗・責任の発生等": 39.5,
+     "対人関係(セクハラ・パワハラを含む)": 32.9,
+     "仕事の質": 30.7,
+     "顧客・取引先等からのクレーム": 22.1,
+     "会社の将来性": 20.5,
+     "役割・地位の変化等": 17.7,
+     "雇用の安定性": 7.6,
+     "事故や災害の体験": 2.9
+    },
+    "strong_stress_by_age_pct": {
+     "<20": 39.7,
+     "20-29": 72.0,
+     "30-39": 69.0,
+     "40-49": 71.5,
+     "50-59": 66.0,
+     "60+": 54.5
+    },
+    "work_volume_source_by_age_pct": {
+     "20-29": 51.6,
+     "30-39": 43.0,
+     "40-49": 38.9,
+     "50-59": 34.6,
+     "60+": 27.3
+    },
+    "interpersonal_source_by_age_pct": {
+     "20-29": 26.1,
+     "30-39": 37.1,
+     "40-49": 36.8,
+     "50-59": 31.5,
+     "60+": 28.5
+    },
+    "strong_stress_by_type_pct": {
+     "正社員": 69.1,
+     "契約社員": 58.8,
+     "パート": 61.7,
+     "派遣": 53.5
+    },
+    "has_someone_to_consult_pct": 94.8,
+    "mh_leave_1month_plus_worker_share_pct": 0.6,
+    "mh_quit_worker_share_pct": 0.2,
+    "establishments_with_mh_leave_or_quit_pct": 13.5,
+    "establishments_with_leave_pct": 10.8,
+    "establishments_with_quit_pct": 6.5,
+    "mh_leave_by_size_pct": {
+     "1000+": 1.1,
+     "500-999": 1.1,
+     "300-499": 0.8,
+     "100-299": 0.7,
+     "50-99": 0.5,
+     "30-49": 0.4,
+     "10-29": 0.3
+    },
+    "mh_leave_quit_info_comm_pct": {
+     "leave": 1.4,
+     "quit": 0.5
+    },
+    "overtime_80h_month_any_in_year_pct": 1.4,
+    "overtime_80h_male_pct": 2.4,
+    "overtime_80h_female_pct": 0.3,
+    "overtime_80h_age40s_pct": 2.3
+   },
+   "interpretation_ja": "強い不安・ストレスを感じる労働者は67.5%。原因は『仕事の量』と『失敗・責任』が各39.5%、対人関係32.9%。20代では仕事の量（51.6%）が突出。メンタル不調で1か月以上休む人は年0.6%、辞める人は年0.2%（合計約0.8%/年）。シミュレーターの燃え尽き離脱（手取りが生活ラインを下回った人の35%/年）を全体平均に直すと、職場全体で年0.2%（退職）〜0.8%（休業含む）程度が実データの目安。",
+   "page": "p.3 第1表; p.15 第17表; p.17 第18表; p.19 第20表",
+   "verified": true,
+   "sim_link": [
+    "burnout",
+    "fatigue",
+    "ageFatigue"
+   ]
+  },
+  {
+   "id": "eng_mhlw_whitepaper_2019",
+   "topic": "4_engagement_turnover",
+   "cite": "厚生労働省『令和元年版 労働経済の分析』第II部第3章 第1節・第2節（JILPT『人手不足等をめぐる現状と働き方等に関する調査』2019 個票の独自集計）",
+   "url": "https://www.mhlw.go.jp/wp/hakusyo/roudou/19/dl/19-1-2-3_02.pdf",
+   "country": "Japan",
+   "data": "JILPT 2019 firm and worker survey (regular employees ~16,579 for UWES-3); firm productivity from linked financial data (n=2,954 firms)",
+   "method": "UWES-3 (0-6 scale) descriptive; DI comparison; OLS of log labor productivity on UWES with controls",
+   "numbers": {
+    "uwes3_regular_employees_mean": 3.42,
+    "vigor": 2.78,
+    "dedication": 3.92,
+    "absorption": 3.55,
+    "uwes_limited_regular": 3.51,
+    "uwes_regular_typical": 3.41,
+    "productivity_coef_per_1pt_uwes": 0.014,
+    "t": 2.1,
+    "productivity_coef_weighted": 0.026,
+    "t_weighted": 4.8,
+    "productivity_gain_per_1pt_range_pct": [
+     1,
+     2
+    ],
+    "retention_DI_newhires_3yr_by_uwes": {
+     "<=2": 0.25,
+     "3": 2.83,
+     "4": 5.23,
+     "5": 5.82,
+     "6": 8.08
+    },
+    "retention_DI_newhires_shortage_firms": {
+     "<=2": -4.46,
+     "3": -1.03,
+     "4": 0.8,
+     "5": 1.36,
+     "6": 5.63
+    },
+    "separation_DI_all_firms_decline_minus_rise": {
+     "<=2": 4.89,
+     "3": 3.98,
+     "4": 5.28,
+     "5": 7.29,
+     "6": 8.54
+    },
+    "separation_DI_shortage_firms_decline_minus_rise": {
+     "<=2": -0.3,
+     "3": -0.33,
+     "4": 0.3,
+     "5": 2.84,
+     "6": 2.62
+    },
+    "international": "Japan lowest among 16 countries in Shimazu et al. (2010) UWES-9 comparison (values shown only in chart; partly cultural response style)",
+    "drivers": "growth feeling, self-efficacy, career outlook, 'challenge stressors' (high-speed work, work concentrated on oneself), enough recovery time, discretion, good relations -> significantly positive"
+   },
+   "interpretation_ja": "日本の正社員のワーク・エンゲイジメント（0〜6点）は平均3.42で『活力』が低い。エンゲイジメントが1点高い企業は労働生産性が1〜2%高く、新入社員の定着や離職率低下とも正の相関（因果は双方向の可能性）。『ハイスピードで働く』『自分に仕事が集中』といった挑戦的ストレスもエンゲイジメントとは正の関係で、シミュレーターの『背伸びで能力が伸びる(learn)』『やりがい(intrinsic)』と整合。一方で疲労と負の相関、ワーカホリックとも正の相関で、行き過ぎは燃え尽きに通じる。",
+   "page": "第1節 p.176-179 (第2-(3)-3図, コラム2-3); 第2節 p.196-199 (第2-(3)-10図, 12図); まとめ p.273-275",
+   "verified": "yes (DI values read from chart labels)",
+   "sim_link": [
+    "intrinsic",
+    "learn",
+    "natural"
+   ]
+  },
+  {
+   "id": "turnover_doukou_2025_reasons",
+   "topic": "4_engagement_turnover",
+   "cite": "厚生労働省『令和7年 雇用動向調査結果の概要』表5 転職入職者が前職を辞めた理由別割合, 付属統計表3-1/3-2",
+   "url": "https://www.mhlw.go.jp/toukei/itiran/roudou/koyou/doukou/26-2/dl/gaikyou.pdf",
+   "country": "Japan",
+   "data": "Establishment survey (5+ employees), job changers employed at survey time whose previous job was employee; 2025",
+   "method": "Official survey (worker-reported reason for leaving previous job; separate establishment-reported separation reasons)",
+   "numbers": {
+    "male_total_pct": {
+     "仕事の内容に興味を持てなかった": 5.2,
+     "能力・個性・資格を生かせなかった": 5.2,
+     "職場の人間関係が好ましくなかった": 8.9,
+     "会社の将来が不安だった": 6.9,
+     "給料等収入が少なかった": 9.9,
+     "労働時間、休日等の労働条件が悪かった": 8.5,
+     "結婚": 0.5,
+     "出産・育児": 0.5,
+     "介護・看護": 0.8,
+     "その他の個人的理由": 16.8,
+     "定年・契約期間の満了": 16.1,
+     "会社都合": 5.3,
+     "その他の理由（出向等を含む）": 12.1
+    },
+    "female_total_pct": {
+     "仕事の内容に興味を持てなかった": 4.6,
+     "能力・個性・資格を生かせなかった": 3.9,
+     "職場の人間関係が好ましくなかった": 11.5,
+     "会社の将来が不安だった": 4.3,
+     "給料等収入が少なかった": 8.6,
+     "労働時間、休日等の労働条件が悪かった": 12.9,
+     "結婚": 1.4,
+     "出産・育児": 1.6,
+     "介護・看護": 1.0,
+     "その他の個人的理由": 23.8,
+     "定年・契約期間の満了": 9.8,
+     "会社都合": 6.2,
+     "その他の理由（出向等を含む）": 7.8
+    },
+    "male_2024_selected": {
+     "給料等収入が少なかった": 10.1,
+     "職場の人間関係": 9.0,
+     "労働条件": 8.6
+    },
+    "female_2024_selected": {
+     "給料等収入が少なかった": 8.3,
+     "職場の人間関係": 11.7,
+     "労働条件": 12.8
+    },
+    "separation_rate_2025_pct": {
+     "total": 13.7,
+     "male": 12.5,
+     "female": 15.1
+    },
+    "separation_rate_personal_reasons_2025_pct": {
+     "total": 10.2,
+     "male": 8.8,
+     "female": 11.7
+    },
+    "separation_rate_employer_reasons_2025_pct": {
+     "total": 0.9,
+     "male": 0.9,
+     "female": 0.8
+    },
+    "share_personal_reasons_among_separations_pct": 74.3
+   },
+   "interpretation_ja": "2025年に転職した人が前の会社を辞めた理由（個人的理由のうち）は、男性で『給料が少ない』9.9%、『人間関係』8.9%、『労働条件（時間・休日）』8.5%がほぼ並び、女性では『労働条件』12.9%、『人間関係』11.5%が『給料』8.6%を上回る。年齢別は series 参照（男性25〜34歳で給料13%台、会社の将来不安11%前後）。シミュレーターの『エースが高い給料の転職先へ移る』は男性若手では妥当だが、実際の離職は給料・人間関係・労働時間の3つがほぼ同程度で効いている。",
+   "page": "p.13-14 表5; p.17 図6; p.21 付属統計表3-1, 3-2",
+   "verified": true,
+   "sim_link": [
+    "quitYouth",
+    "switchCost",
+    "burnout",
+    "natural"
+   ]
+  },
+  {
+   "id": "turnover_young_survey_2023",
+   "topic": "4_engagement_turnover",
+   "cite": "厚生労働省『令和5年 若年者雇用実態調査』個人調査 表17（初めて勤務した会社をやめた主な理由）, 表18-19（転職希望と理由）",
+   "url": "https://www.mhlw.go.jp/toukei/list/dl/4-21c-jyakunenkoyou-r05_07.pdf",
+   "country": "Japan",
+   "data": "Workers aged 15-34, 2023 (comparisons with 2018, 2013)",
+   "method": "Official survey",
+   "numbers": {
+    "left_first_job_share_pct": 42.7,
+    "first_job_quit_reasons_multi3_pct": {
+     "労働時間・休日・休暇の条件がよくなかった": 28.5,
+     "人間関係がよくなかった": 26.4,
+     "賃金の条件がよくなかった": 21.8,
+     "仕事が自分に合わない": 21.7,
+     "ノルマや責任が重すぎた": 15.2,
+     "結婚・子育てのため": 12.1,
+     "会社に将来性がない": 11.5,
+     "健康上の理由": 9.4
+    },
+    "first_job_quit_reasons_note": "4 values (28.5/26.4/21.8/21.7) confirmed in text; others mapped by header column order",
+    "young_regular_want_to_change_job_pct": 31.2,
+    "2018_pct": 27.6,
+    "2013_pct": 25.7,
+    "male_pct": 27.7,
+    "female_pct": 35.1,
+    "age20_24_pct": 35.0,
+    "reasons_want_change_pct": {
+     "賃金の条件がよい会社にかわりたい": 59.9,
+     "労働時間・休日・休暇の条件がよい会社にかわりたい": 50.0
+    }
+   },
+   "interpretation_ja": "若者が最初の会社を辞めた理由は労働時間・休日（28.5%）、人間関係（26.4%）、賃金（21.8%）の順。今の会社から転職したい若手正社員は31.2%で増加傾向、理由の6割が『もっと賃金のよい会社へ』、5割が『労働時間・休日のよい会社へ』。若手ほど外の条件に反応しやすいという、シミュレーターの『35歳未満は転職確率1.5倍』の方向を支持。",
+   "page": "r05_07 p.(表17); r05_08 p.(表18, 表19)",
+   "verified": true,
+   "sim_link": [
+    "quitYouth",
+    "switchCost"
+   ]
+  },
+  {
+   "id": "psysafe_tsuno_2022_68firms",
+   "topic": "5_psychological_safety",
+   "cite": "津野香奈美・早原聡子・木村節子・岡田康子 (2022)「企業68社における職場のハラスメント防止対策の実施状況や組織風土とハラスメントの実態，対策実施後の従業員や職場の変化」産業衛生学雑誌 64(6):367-379",
+   "url": "https://www.jstage.jst.go.jp/article/sangyoeisei/64/6/64_2021-036-E/_html/-char/ja",
+   "country": "Japan",
+   "data": "68 group companies (~20,000 employees); firm-level share of employees endorsing climate items; past-year harassment prevalence",
+   "method": "Kruskal-Wallis / ANOVA across firm groups (low <70%, mid 70-80%, high >=80% endorsement)",
+   "numbers": {
+    "mean_firm_power_harassment_prevalence_pct": 9.4,
+    "range": [
+     0,
+     33.3
+    ],
+    "mean_sexual_harassment_pct": 2.9,
+    "power_harassment_by_'easy_to_voice_dissent'": {
+     "low(<70%) n=44": 11.29,
+     "mid(70-80%) n=17": 5.51,
+     "high(>=80%) n=7": 6.56,
+     "p": 0.002
+    },
+    "power_harassment_by_'members_accept_my_initiatives'": {
+     "low n=17": 13.78,
+     "mid n=18": 8.72,
+     "high n=33": 7.42,
+     "p": 0.024
+    },
+    "power_harassment_by_'not_distracted_by_non_work_concerns'": {
+     "low n=44": 11.33,
+     "mid n=22": 6.26,
+     "high n=2": 0.0,
+     "p": 0.001
+    },
+    "power_harassment_by_'respect_my_ability'": {
+     "low n=9": 11.44,
+     "mid n=23": 12.59,
+     "high n=36": 6.77,
+     "p": 0.004
+    }
+   },
+   "interpretation_ja": "『反対意見を言いやすい』と答える社員が7割未満の会社ではパワハラ経験率が11.3%、7割以上の会社では約5.5〜6.6%とほぼ半分。心理的安全性の高い職場はハラスメントが少ない（会社単位の相関で因果は未確定）。",
+   "page": "表3",
+   "verified": true,
+   "sim_link": [
+    "burnout"
+   ]
+  },
+  {
+   "id": "psysafe_review_2025",
+   "topic": "5_psychological_safety",
+   "cite": "(著者略)『心理的安全性と産業保健における意義』産業医学レビュー 38(1):53- (2025) — Frazier et al. (2017) メタ分析の要約を含む",
+   "url": "https://www.jstage.jst.go.jp/article/ohpfrev/38/1/38_53/_pdf/-char/ja",
+   "country": "review (mostly Western studies)",
+   "data": "Narrative review",
+   "method": "Review; summarizes Frazier et al. 2017 meta-analysis qualitatively",
+   "numbers": {
+    "frazier_2017_summary": "psychological safety associated with engagement, task performance, information sharing, learning, OCB (weaker than performance), voice, creativity, commitment, job satisfaction at individual level; similar at group level; peer support strong antecedent; emotional stability/learning orientation weak antecedents",
+    "effect_sizes": null
+   },
+   "interpretation_ja": "心理的安全性は、学習・情報共有・発言・業績・エンゲイジメントと正の関係（Frazierら2017のメタ分析）。同僚の支援が強い先行要因。ただし研究は欧米中心で、日本など集団主義文化で同じ効果が出るかは未確定。数値（相関係数）は本資料からは取れない。",
+   "page": "p.57-62",
+   "verified": "secondary (qualitative only)",
+   "sim_link": [
+    "imitate"
+   ]
+  },
+  {
+   "id": "loafing_natsumeda_2024_8020",
+   "topic": "6_loafing_feedback_goals",
+   "cite": "棗田みな美・横田晋大・中西大輔 (2024)「2種類の集団課題を用いた『二八の法則』の実証研究」社会心理学研究 40(1):28-34",
+   "url": "https://www.jstage.jst.go.jp/article/jssp/40/1/40_2023-014/_pdf",
+   "country": "Japan",
+   "data": "75 undergraduates in groups of 4-5; 5 trials of math task; disjunctive (best member's score) vs additive (mean) reward",
+   "method": "Lab experiment",
+   "numbers": {
+    "result": "no behavioral equilibrium following the 80/20 rule in either task",
+    "n": 75
+   },
+   "interpretation_ja": "『2割が働き8割が怠ける（働きアリの法則）』が人間の集団で自然に生じるかを実験したが、どちらの報酬方式でも再現されなかった。少数のエースに仕事が偏る構造は自然法則ではなく、仕事の回し方（push）など制度で生まれるという見方と整合。",
+   "page": "Abstract p.28",
+   "verified": true,
+   "sim_link": [
+    "PRESETS.fixedPush.push"
+   ]
+  },
+  {
+   "id": "loafing_agata_2026_heavylifter",
+   "topic": "6_loafing_feedback_goals",
+   "cite": "阿形亜子・香月章宏 (2026)「チームのヘビーリフターはジェネラリストか？―企業組織における，業務量分配と使用アプリケーションの関連―」応用心理学研究 52(1):66-67",
+   "url": "https://www.jstage.jst.go.jp/article/oushinken/52/1/52_66/_pdf",
+   "country": "Japan",
+   "data": "11 employees of a small IT firm, PC log data (May 2023)",
+   "method": "Correlation",
+   "numbers": {
+    "r_number_of_apps_vs_daily_PC_hours": 0.81,
+    "p": "<.01",
+    "n": 11,
+    "mean_daily_pc_hours": 4.96,
+    "sd": 2.12
+   },
+   "interpretation_ja": "いろいろな仕事ができる人（使うアプリの種類が多い人）ほど業務時間が長い（r=0.81、ただし11人だけの事例）。『この人ならできる』と頼まれやすく、仕事が集中する可能性。",
+   "page": "p.66-67",
+   "verified": "yes (very small n; illustrative only)",
+   "sim_link": [
+    "PRESETS.fixedPush.push"
+   ]
+  },
+  {
+   "id": "goals_ikeda_furukawa_2015",
+   "topic": "6_loafing_feedback_goals",
+   "cite": "池田浩・古川久敬 (2015)「集団目標管理と職務の相互依存性が職務パフォーマンスに及ぼす効果」心理学研究 86(1):69-75",
+   "url": "https://www.jstage.jst.go.jp/article/jjpsy/86/1/86_86.14317/_pdf",
+   "country": "Japan",
+   "data": "140 Japanese employees",
+   "method": "Moderated regression",
+   "numbers": {
+    "beta_group_goals_on_task_perf": -0.01,
+    "beta_group_goals_on_contextual_perf": 0.22,
+    "beta_interdependence_on_task_perf": 0.3,
+    "beta_interdependence_on_contextual": 0.48,
+    "beta_interaction_task": 0.22,
+    "beta_interaction_contextual": 0.21,
+    "R2_task_full": 0.15,
+    "R2_contextual_full": 0.48
+   },
+   "interpretation_ja": "職場全体の目標（集団目標）は、助け合いなど役割外の行動（文脈的パフォーマンス）を高めるが、本来業務の成績には直接効かない。仕事の相互依存が高い職場でだけ効き、依存が低い職場ではむしろ本来業務を下げる。シミュレーターの『手伝いの即時還元(helpPay)』のようなチーム型報酬は、仕事がつながっている職場で効果的。",
+   "page": "p.72 Table 2",
+   "verified": true,
+   "sim_link": [
+    "PRESETS.giveback.helpPay"
+   ]
+  },
+  {
+   "id": "appraisal_kawaguchi_owan_takahashi_grades",
+   "topic": "7_star_performers_distribution",
+   "cite": "Kawaguchi, D., Owan, H. & Takahashi, K. (2016) Biases in Subjective Performance Evaluation. RIETI DP 16-E-059",
+   "url": "https://www.rieti.go.jp/jp/publications/dp/16e059.pdf",
+   "country": "Japan",
+   "data": "Personnel data of a large Japanese manufacturing company, 2006-2013",
+   "method": "Tabulation of evaluation grades; regressions on supervisor-subordinate similarity",
+   "numbers": {
+    "grade_distribution_nonmanagers_2006_pct": {
+     "S": 1.9,
+     "A1": 19.7,
+     "A2": 62.3,
+     "A3": 13.6,
+     "B": 2.0,
+     "C": 0.6
+    },
+    "grade_distribution_nonmanagers_2013_pct_after_consolidation": {
+     "S": 14.3,
+     "A": 77.0,
+     "B": 7.4,
+     "C": 1.2
+    },
+    "grade_distribution_managers_2013_pct": {
+     "S": 12.4,
+     "A": 74.5,
+     "B": 11.6,
+     "C": 1.5
+    },
+    "middle_grade_share": "60-80% of observations",
+    "female_managers_vs_male_supervisors": "male supervisors 11.1pp less likely to give good grades and 20.5pp more likely to give bad grades to female workers than female managers (few female managers ~1%)",
+    "married_male_vs_single_male_good_eval_pp": 2.9,
+    "married_female_good_eval_pp": -6.0
+   },
+   "interpretation_ja": "日本の大手メーカーの人事評価は中位（A）に6〜8割が集中し、最上位Sは2〜15%。評価の差がつきにくい（＝成果の分布より評価の分布がずっと狭い）。シミュレーターの『上位5%を表彰』は現実の最上位評価の割合（2〜15%）の範囲内。評価者と被評価者の属性の近さで評価の正確さが変わる。",
+   "page": "p.15; Table 1 (p.34)",
+   "verified": true,
+   "sim_link": [
+    "PRESETS.crown"
+   ]
+  },
+  {
+   "id": "wfh_bloom_ctrip_2013",
+   "topic": "8_telework",
+   "cite": "Bloom, N., Liang, J., Roberts, J. & Ying, Z.J. (2013) Does Working from Home Work? Evidence from a Chinese Experiment. NBER WP 18871 (QJE 130(1), 2015)",
+   "url": "https://www.nber.org/system/files/working_papers/w18871/w18871.pdf",
+   "country": "China",
+   "data": "CTrip call-center volunteers randomized to WFH vs office, 9 months",
+   "method": "RCT",
+   "numbers": {
+    "performance_gain_pct": 13,
+    "from_more_minutes_pct": 9,
+    "from_more_calls_per_minute_pct": 4,
+    "attrition_treatment_pct": 17.0,
+    "attrition_control_pct": 35.0,
+    "attrition_reduction": "about half",
+    "after_reselection_gain_pct": 22,
+    "promotion_conditional_on_performance": "fell"
+   },
+   "interpretation_ja": "在宅勤務を希望者にランダムに割り当てると成果が13%上がり（休憩・病欠の減少で9%、静かな環境で4%）、9か月の離職は35%→17%と半減。ただし昇進は不利になった。",
+   "page": "Abstract; p.(Table 8 notes) attrition 35.0% vs 17.0%",
+   "verified": true,
+   "sim_link": [
+    "natural",
+    "burnout"
+   ]
+  },
+  {
+   "id": "wfh_bloom_han_liang_hybrid",
+   "topic": "8_telework",
+   "cite": "Bloom, N., Han, R. & Liang, J. (2022, rev. 2023) How Hybrid Working From Home Works Out. NBER WP 30292 (published as 'Hybrid working from home improves retention without damaging performance', Nature 630, 2024)",
+   "url": "https://www.nber.org/system/files/working_papers/w30292/w30292.pdf",
+   "country": "China",
+   "data": "RCT of 1,612 graduate engineers, marketing and finance employees at Trip.com (2 WFH days/week)",
+   "method": "RCT",
+   "numbers": {
+    "attrition_treatment_6m_pct": 4.7,
+    "attrition_control_6m_pct": 7.2,
+    "attrition_reduction_pct": 33,
+    "performance_reviews_promotions": "no significant effect (6 and 12 months)",
+    "lines_of_code_change_pct": 4.4,
+    "lines_of_code_significance": "insignificant",
+    "managers": "managers less likely to volunteer, predicted negative productivity effect, saw increased attrition under hybrid"
+   },
+   "interpretation_ja": "週2日の在宅（ハイブリッド）は離職を3分の1減らし（7.2%→4.7%、6か月）、評価・昇進・成果は変わらなかった。管理職は懐疑的。",
+   "page": "Abstract; p.9 (Section III); p.15 (Table 10)",
+   "verified": true,
+   "sim_link": [
+    "natural"
+   ]
+  },
+  {
+   "id": "wfh_morikawa_employee_2020",
+   "topic": "8_telework",
+   "cite": "Morikawa, M. (2020) Productivity of Working from Home during the COVID-19 Pandemic: Evidence from an Employee Survey. RIETI DP 20-E-073",
+   "url": "https://www.rieti.go.jp/jp/publications/dp/20e073.pdf",
+   "country": "Japan",
+   "data": "Original employee survey, June 2020",
+   "method": "Self-assessed WFH productivity relative to usual workplace (=100)",
+   "numbers": {
+    "wfh_share_pct": 32,
+    "wfh_share_of_hours_pct": 19,
+    "mean_wfh_productivity": 60.6,
+    "median": 70,
+    "sd": 35.1,
+    "early_adopters_mean": 76.8,
+    "new_adopters_mean": 58.1,
+    "share_home_lower_pct": 82.0,
+    "share_home_higher_pct": 3.9
+   },
+   "interpretation_ja": "コロナ初期の日本では在宅の生産性は職場の6〜7割と自己評価され、8割以上が職場より低いと回答。もともと在宅経験のある人は77%と高い。",
+   "page": "Abstract; p.(Table 6) 21",
+   "verified": true,
+   "sim_link": []
+  },
+  {
+   "id": "wfh_morikawa_firm_panel_2022",
+   "topic": "8_telework",
+   "cite": "Morikawa, M. (2022) Productivity Dynamics of Work from Home since the Onset of the COVID-19 Pandemic: Evidence from a panel of firm surveys. RIETI DP 22-E-061",
+   "url": "https://www.rieti.go.jp/jp/publications/dp/22e061.pdf",
+   "country": "Japan",
+   "data": "Panel of original firm surveys 2020-2021",
+   "method": "Firm-assessed WFH productivity relative to office (=100)",
+   "numbers": {
+    "firm_mean_2020": 68.3,
+    "firm_mean_2021": 72.2,
+    "sd_2020": 23.5,
+    "sd_2021": 25.3,
+    "continuing_firms_2020": 73.9,
+    "continuing_firms_2021": 79.4,
+    "share_firms_home_lower_2020_pct": 92.3,
+    "share_firms_home_lower_2021_pct": 83.5,
+    "employee_panel_2020": 60.6,
+    "employee_panel_2021": 77.5
+   },
+   "interpretation_ja": "会社から見た在宅の生産性は2020年68%→2021年72%と改善（継続企業は74→79%）。社員の自己評価も61%→78%に上昇。慣れ（学習）で差は縮むが、職場より約2割低い水準が続いた。",
+   "page": "p.(Table 7) around lines 318-340",
+   "verified": true,
+   "sim_link": []
+  },
+  {
+   "id": "wfh_morikawa_ess2022",
+   "topic": "8_telework",
+   "cite": "Morikawa, M. (2025) Telework in Japan: An Overview from Micro Data of a Large Statistical Survey. RIETI DP 25-E-001 (就業構造基本調査2022 個票)",
+   "url": "https://www.rieti.go.jp/jp/publications/dp/25e001.pdf",
+   "country": "Japan",
+   "data": "Employment Status Survey 2022 microdata",
+   "method": "Descriptive + regressions",
+   "numbers": {
+    "telework_implementation_rate": "<20%",
+    "home_share_among_teleworkers": ">90%",
+    "avg_frequency_among_teleworkers_pct": 35,
+    "telework_share_of_total_labor_input_pct": 7,
+    "gender_gap_raw_pp": 10,
+    "gender_gap_adjusted_pp": "<1",
+    "teleworker_wage_premium_adjusted_pct": [
+     30,
+     40
+    ]
+   },
+   "interpretation_ja": "2022年の大規模統計で、テレワーク実施率は2割未満、実施者の頻度は平均35%、全体の労働投入に占める比率は約7%。",
+   "page": "Abstract",
+   "verified": true,
+   "sim_link": []
+  },
+  {
+   "id": "wfh_mlit_2025",
+   "topic": "8_telework",
+   "cite": "国土交通省『令和7年度 テレワーク人口実態調査－調査結果－』(2026年3月24日公表)",
+   "url": "https://www.mlit.go.jp/report/press/content/001989216.pdf",
+   "country": "Japan",
+   "data": "Web survey of 40,000 workers (36,391 employed-type), Oct-Nov 2025",
+   "method": "Official commissioned survey",
+   "numbers": {
+    "employee_teleworker_ever_pct_2025": 25.2,
+    "employee_teleworker_ever_pct_2024": 24.6,
+    "past_year_telework_rate_pct_2025": 16.8,
+    "past_year_telework_rate_pct_2024": 15.6,
+    "self_employed_teleworker_pct_2025": 30.7,
+    "male_employee_pct": 31.7,
+    "female_employee_pct": 17.8,
+    "capital_region": "30%+ since FY2020"
+   },
+   "interpretation_ja": "雇用されて働く人のうち直近1年にテレワークした人は16.8%（2025年度、前年比+1.2ポイント）で、コロナ後の減少が下げ止まり。",
+   "page": "p.3, p.8 (2-1), p.10 (2-2)",
+   "verified": true,
+   "sim_link": []
+  },
+  {
+   "id": "wfh_kitagawa_et_al_2021",
+   "topic": "8_telework",
+   "cite": "Kitagawa, R., Kuroda, S., Okudaira, H. & Owan, H. (2021) Working from Home: Its Effects on Productivity and Mental Health. RIETI DP 21-E-024",
+   "url": "https://www.rieti.go.jp/jp/publications/dp/21e024.pdf",
+   "country": "Japan",
+   "data": "Surveys at four Japanese manufacturing firms (n=24,175)",
+   "method": "First-difference within-person",
+   "numbers": {
+    "productivity": "declined more for WFH workers than non-WFH",
+    "main_reasons": "poor WFH setup, communication difficulties",
+    "mental_health": "significantly better for WFH workers",
+    "age_pattern": "losses larger in 30s-50s",
+    "preferred_WFH_days_among_WFH_workers_pct": {
+     "none": 7.2,
+     "1-2 days/week": 52.3,
+     "3+ days/week": 22.0
+    }
+   },
+   "interpretation_ja": "日本の製造業4社で、在宅勤務者は生産性がやや落ちた（設備と意思疎通の問題）が、心の健康は良かった。在宅経験者の半数は週1〜2日の在宅を希望。",
+   "page": "Abstract; p.12 (Results 4.1); p.(Discussion) 673-679",
+   "verified": "partial (directional; coefficients not transcribed)",
+   "sim_link": []
+  },
+  {
+   "id": "harass_mhlw_fy2023",
+   "topic": "9_harassment",
+   "cite": "厚生労働省 令和5年度委託事業『職場のハラスメントに関する実態調査報告書』(PwCコンサルティング, 2024年3月; 公表 2024-05-17) 概要版・本体",
+   "url": "https://www.mhlw.go.jp/content/11910000/001541317.pdf",
+   "country": "Japan",
+   "data": "Worker web survey n=8,000 (20-64, quota by sex/age/regular), Jan 2024; firm survey n=7,780",
+   "method": "Commissioned survey",
+   "numbers": {
+    "experienced_past3y_pct": {
+     "パワハラ": 19.3,
+     "セクハラ": 6.3,
+     "顧客等からの著しい迷惑行為(カスハラ)": 10.8
+    },
+    "repeated_many_times_share_among_victims_pct": {
+     "パワハラ": 32.0,
+     "セクハラ": 26.4
+    },
+    "power_harassment_by_employer_effort_pct": {
+     "積極的に取り組んでいる": 15.2,
+     "あまり取り組んでいない": 35.1
+    },
+    "impacts_power_harassment_victims_pct": {
+     "怒り・不満・不安": 68.5,
+     "仕事への意欲が減退": 61.1,
+     "職場のコミュニケーションが減った": 36.3,
+     "眠れなくなった": 25.0,
+     "会社を休むことが増えた": 11.7,
+     "通院・服薬": 10.7,
+     "入院": 1.1,
+     "特に影響なし": 11.6
+    },
+    "impacts_sexual_harassment_pct": {
+     "怒り・不満・不安": 48.5,
+     "意欲減退": 33.0,
+     "眠れなくなった": 13.7,
+     "休むことが増えた": 6.8,
+     "通院・服薬": 6.0
+    },
+    "impacts_customer_harassment_pct": {
+     "怒り・不満・不安": 63.8,
+     "意欲減退": 46.1,
+     "眠れなくなった": 16.7,
+     "休むことが増えた": 5.7,
+     "通院・服薬": 3.8
+    },
+    "actions_after_pct": {
+     "パワハラ": {
+      "何もしなかった": 36.9,
+      "しばらく会社を休んだ": 8.5,
+      "会社を退職した": 14.9
+     },
+     "セクハラ": {
+      "何もしなかった": 51.7,
+      "しばらく会社を休んだ": 3.4,
+      "会社を退職した": 7.4
+     },
+     "カスハラ": {
+      "何もしなかった": 35.2,
+      "社内の上司に相談": 38.2,
+      "しばらく会社を休んだ": 3.7,
+      "会社を退職した": 4.5
+     }
+    },
+    "note_quit": "'会社を退職した' counts only those who later found new jobs (currently jobless excluded) -> underestimate",
+    "why_nothing_'nothing_would_solve_it'_pct": {
+     "パワハラ": 65.6,
+     "セクハラ": 52.7,
+     "カスハラ": 56.1
+    }
+   },
+   "interpretation_ja": "過去3年に職場でパワハラを受けた人は19.3%、カスハラ10.8%、セクハラ6.3%。パワハラ被害者の6割が意欲低下、15%が退職（再就職できた人のみ数えるので過小）、8.5%が休職。会社が積極的に対策している職場では経験率15%、不熱心な職場では35%。シミュレーターに人間関係の要素はないが、離脱と意欲低下の大きな原因。",
+   "page": "概要版 p.20-24 (図表17, 19); 本体 p.105-106 (図表105-106), p.120 (図表129), p.133-135 (図表153-155)",
+   "verified": true,
+   "sim_link": [
+    "burnout",
+    "intrinsic"
+   ]
+  },
+  {
+   "id": "mh_kuroda_yamamoto_firm_profit",
+   "topic": "3_stress_burnout",
+   "cite": "Kuroda, S. & Yamamoto, I. (2016) Does Mental Health Matter for Firm Performance? Evidence from longitudinal Japanese firm data. RIETI DP 16-E-016",
+   "url": "https://www.rieti.go.jp/jp/publications/dp/16e016.pdf",
+   "country": "Japan",
+   "data": "Japanese firms 2004-2014 (RIETI firm survey linked to financial data)",
+   "method": "Firm fixed effects and FE-IV",
+   "numbers": {
+    "profit_rate_elasticity": "1% increase in mental-health sick-leave+turnover ratio -> 0.2% decline in profit rate (ROS)",
+    "work_hours_effect": "10 more weekly hours -> +0.06 pp sick-leave+turnover ratio (10% significance)",
+    "max_avg_mh_leave_turnover_rate_pct": 0.56,
+    "WLB_promotion_office": "-0.26 pp sick-leave+turnover ratio",
+    "performance_based_pay": "associated with better mental health (lower ratio); ~40% of firms use performance-based pay"
+   },
+   "interpretation_ja": "メンタル不調による休職・退職者の割合が高い企業ほど利益率が低い（FE・IVでも負）。成果主義の賃金制度を使う企業のほうがメンタル不調による休職・退職は少なかった（年功よりも）。",
+   "page": "p.10-13 (Table II, III)",
+   "verified": true,
+   "sim_link": [
+    "burnout",
+    "PRESETS.piece"
+   ]
+  },
+  {
+   "id": "mh_okudaira_middle_managers",
+   "topic": "2_overwork",
+   "cite": "Okudaira, H., Kitagawa, R., Aizawa, T., Kuroda, S. & Owan, H. (2024) Middle Managers and Employee Health. RIETI DP 24-E-053",
+   "url": "https://www.rieti.go.jp/jp/publications/dp/24e053.pdf",
+   "country": "Japan",
+   "data": "Periodic employee transfers at a large listed Japanese firm; health check and stress check data",
+   "method": "Manager fixed effects via rotation",
+   "numbers": {
+    "finding": "manager-driven overtime correlates with higher stress burden and physical symptoms (headache, backache) among male non-managerial-track employees; metabolic syndrome risk differs by gender"
+   },
+   "interpretation_ja": "同じ会社でも上司によって部下の残業時間が変わり、上司起因の残業が多いと男性一般職のストレスと体の症状が増えた。",
+   "page": "Abstract",
+   "verified": "partial (directional)",
+   "sim_link": [
+    "fatigue",
+    "PRESETS.fixedPush.push"
+   ]
+  },
+  {
+   "id": "unv_cerasoli_2014",
+   "topic": "1_pay_motivation",
+   "cite": "Cerasoli, C.P., Nicklin, J.M. & Ford, M.T. (2014) Intrinsic motivation and extrinsic incentives jointly predict performance: A 40-year meta-analysis. Psychological Bulletin 140(4):980-1008",
+   "url": "https://doi.org/10.1037/a0035661",
+   "country": "multi",
+   "data": "40-year meta-analysis",
+   "method": "Meta-analysis",
+   "numbers": {
+    "intrinsic_motivation_performance_rho_range": [
+     0.21,
+     0.45
+    ],
+    "pattern": "intrinsic motivation better predicts quality; incentives better predict quantity; IM less predictive when incentives directly performance-salient",
+    "status": "not retrieved (host not allowed / blocked); value recalled from the published abstract, not checked against the document"
+   },
+   "interpretation_ja": "（未検証）内発的動機は成果と中〜強い相関。やりがいは質、インセンティブは量を予測。成果直結の報酬が目立つと、やりがいの予測力は弱まる。",
+   "page": null,
+   "verified": false,
+   "sim_link": [
+    "intrinsic"
+   ]
+  },
+  {
+   "id": "unv_deci_koestner_ryan_1999",
+   "topic": "1_pay_motivation",
+   "cite": "Deci, E.L., Koestner, R. & Ryan, R.M. (1999) A meta-analytic review of experiments examining the effects of extrinsic rewards on intrinsic motivation. Psychological Bulletin 125(6):627-668",
+   "url": "https://doi.org/10.1037/0033-2909.125.6.627",
+   "country": "multi (mostly US lab)",
+   "data": "128 experiments",
+   "method": "Meta-analysis",
+   "numbers": {
+    "tangible_expected_rewards_free_choice_d": -0.34,
+    "engagement_contingent_d": -0.4,
+    "completion_contingent_d": -0.44,
+    "performance_contingent_d": -0.28,
+    "verbal_rewards_d": 0.33,
+    "unexpected_tangible_d": "~0",
+    "status": "not retrieved (host not allowed / blocked); value recalled from the published abstract, not checked against the document"
+   },
+   "interpretation_ja": "（未検証）予告された物的報酬は自由時間の内発的意欲を下げ（d≈-0.3〜-0.4）、ほめ言葉は上げる（d≈+0.3）。",
+   "page": null,
+   "verified": false,
+   "sim_link": [
+    "intrinsic"
+   ]
+  },
+  {
+   "id": "unv_karau_williams_1993",
+   "topic": "6_loafing_feedback_goals",
+   "cite": "Karau, S.J. & Williams, K.D. (1993) Social loafing: A meta-analytic review and theoretical integration. JPSP 65(4):681-706",
+   "url": "https://doi.org/10.1037/0022-3514.65.4.681",
+   "country": "multi",
+   "data": "78 studies",
+   "method": "Meta-analysis",
+   "numbers": {
+    "social_loafing_effect_d": 0.44,
+    "status": "not retrieved (host not allowed / blocked); value recalled from the published abstract, not checked against the document"
+   },
+   "interpretation_ja": "（未検証）集団で働くと個人の努力が見えにくくなり、平均d≈0.44の手抜きが生じる。評価可能性・課題の意味・小集団で減る。",
+   "page": null,
+   "verified": false,
+   "sim_link": [
+    "imitate"
+   ]
+  },
+  {
+   "id": "unv_kluger_denisi_1996",
+   "topic": "6_loafing_feedback_goals",
+   "cite": "Kluger, A.N. & DeNisi, A. (1996) The effects of feedback interventions on performance. Psychological Bulletin 119(2):254-284",
+   "url": "https://doi.org/10.1037/0033-2909.119.2.254",
+   "country": "multi",
+   "data": "607 effect sizes, 23,663 observations",
+   "method": "Meta-analysis",
+   "numbers": {
+    "mean_d": 0.41,
+    "share_negative_effects": "about one-third (~38%)",
+    "status": "not retrieved (host not allowed / blocked); value recalled from the published abstract, not checked against the document"
+   },
+   "interpretation_ja": "（未検証）フィードバックは平均で成果を上げる（d≈0.41）が、約3分の1のケースでは逆に下げる。",
+   "page": null,
+   "verified": false,
+   "sim_link": [
+    "PRESETS.crown"
+   ]
+  },
+  {
+   "id": "unv_locke_latham_2002",
+   "topic": "6_loafing_feedback_goals",
+   "cite": "Locke, E.A. & Latham, G.P. (2002) Building a practically useful theory of goal setting and task motivation. American Psychologist 57(9):705-717",
+   "url": "https://doi.org/10.1037/0003-066X.57.9.705",
+   "country": "multi",
+   "data": "Narrative summary of ~35 years of goal-setting research",
+   "method": "Review",
+   "numbers": {
+    "specific_difficult_vs_do_best_d_range": [
+     0.52,
+     0.82
+    ],
+    "status": "not retrieved (host not allowed / blocked); value recalled from the published abstract, not checked against the document"
+   },
+   "interpretation_ja": "（未検証）具体的で難しい目標は『ベストを尽くせ』より成果が高い（効果量d≈0.5〜0.8）。",
+   "page": null,
+   "verified": false,
+   "sim_link": [
+    "learn"
+   ]
+  },
+  {
+   "id": "unv_oboyle_aguinis_2012",
+   "topic": "7_star_performers_distribution",
+   "cite": "O'Boyle, E. Jr. & Aguinis, H. (2012) The best and the rest: Revisiting the norm of normality of individual performance. Personnel Psychology 65(1):79-119",
+   "url": "https://doi.org/10.1111/j.1744-6570.2011.01239.x",
+   "country": "multi",
+   "data": "198 samples, 633,263 researchers, entertainers, politicians, athletes",
+   "method": "Distribution fitting",
+   "numbers": {
+    "paretian_better_fit": "in most samples performance follows a power law rather than normal distribution",
+    "concentration_claim": "often quoted: top 1% produce ~10% and top 5% ~26% of output (the latter number is likely 'top 5%', not 'top 10%')",
+    "status": "not retrieved (host not allowed / blocked); value recalled from the published abstract, not checked against the document"
+   },
+   "interpretation_ja": "（未検証）研究者・スポーツ選手などの成果は正規分布でなくべき乗分布に近く、一部の『スター』が大きな割合を生む。ただし対象は成果が累積しやすい職種で、一般の会社員に当てはまるかは不明。日本の大手メーカーの評価分布（appraisal_kawaguchi_owan_takahashi_grades）は逆に中位に強く集中。",
+   "page": null,
+   "verified": false,
+   "sim_link": [
+    "PRESETS.crown"
+   ]
+  },
+  {
+   "id": "unv_pencavel_2014",
+   "topic": "2_overwork",
+   "cite": "Pencavel, J. (2014) The Productivity of Working Hours. IZA DP 8129 / Economic Journal 125(589), 2015",
+   "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2429648",
+   "country": "UK (WWI munitions workers)",
+   "data": "Hours and output of munition workers",
+   "method": "Production function in hours",
+   "numbers": {
+    "shape": "output proportional to hours up to ~49-50 h/week, then rising less than proportionally; beyond ~63 h little or no extra output (inverted-U / plateau)",
+    "status": "not retrieved (host not allowed / blocked); value recalled from the published abstract, not checked against the document; SSRN returned 403 Cloudflare challenge",
+    "secondary_confirmation": "Shangguan, DeVaro & Owan (RIETI DP 21-E-040, p.3) cite Pencavel (2015) as evidence of an inverted-U hours-productivity profile (qualitative only)"
+   },
+   "interpretation_ja": "（数値は未検証）週50時間前後までは働いた分だけ成果が増えるが、それ以上は伸びが鈍り、60時間台ではほぼ増えない。日本の企業データ（RIETI 21-E-040：残業1%増で生産性1.4%減）と方向は一致。",
+   "page": null,
+   "verified": false,
+   "sim_link": [
+    "fatigue",
+    "overtime"
+   ]
+  },
+  {
+   "id": "unv_who_ilo_pega_2021",
+   "topic": "2_overwork",
+   "cite": "Pega, F. et al. (2021) Global, regional, and national burdens of ischemic heart disease and stroke attributable to exposure to long working hours for 194 countries, 2000-2016. Environment International 154:106595 (WHO/ILO Joint Estimates)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/ (article page returned reCAPTCHA; not retrieved)",
+   "country": "global",
+   "data": "Systematic reviews + exposure data",
+   "method": "Comparative risk assessment",
+   "numbers": {
+    ">=55h_vs_35-40h_stroke_RR": 1.35,
+    "IHD_RR": 1.17,
+    "deaths_2016": 745194,
+    "exposed_share_global_pct": 8.9,
+    "status": "not retrieved (host not allowed / blocked); value recalled from the published abstract, not checked against the document"
+   },
+   "interpretation_ja": "（未検証）週55時間以上は35〜40時間に比べ脳卒中リスク約35%増、虚血性心疾患約17%増。",
+   "page": null,
+   "verified": false,
+   "sim_link": [
+    "fatigue",
+    "ageFatigue"
+   ]
+  }
+ ],
+ "series": {
+  "strong_stress_share": {
+   "name": "仕事や職業生活に関する強い不安・悩み・ストレスがある労働者の割合",
+   "unit": "%",
+   "values": {
+    "2013": 52.3,
+    "2015": 55.7,
+    "2016": 59.5,
+    "2017": 58.3,
+    "2018": 58.0,
+    "2020": 54.2,
+    "2021": 53.3,
+    "2022": 82.2,
+    "2023": 82.7,
+    "2024": 68.3,
+    "2025": 67.5
+   },
+   "source": "厚生労働省 労働安全衛生調査（実態調査）各年概況 (H30 第5図; R2-R7 本文)",
+   "notes": "Series breaks: 2022-23 wording '強い不安、悩み、ストレス' with different format (~82%); 2024 format changed again ('強い' bold, explicit 'no strong stress' option) -> compare levels only within 2013-2021 and 2024-2025."
+  },
+  "mh_leave_1m_worker_share": {
+   "name": "メンタルヘルス不調により連続1か月以上休業した労働者の割合（過去1年）",
+   "unit": "% of regular workers",
+   "values": {
+    "2018": 0.4,
+    "2020": 0.4,
+    "2021": 0.5,
+    "2022": 0.6,
+    "2023": 0.6,
+    "2024": 0.5,
+    "2025": 0.6
+   },
+   "source": "労働安全衛生調査（実態調査）R2-R7 概況 第1表",
+   "notes": "2018 value from R2 bracket"
+  },
+  "mh_quit_worker_share": {
+   "name": "メンタルヘルス不調により退職した労働者の割合（過去1年）",
+   "unit": "% of regular workers",
+   "values": {
+    "2018": 0.2,
+    "2020": 0.1,
+    "2021": 0.2,
+    "2022": 0.2,
+    "2023": 0.2,
+    "2024": 0.2,
+    "2025": 0.2
+   },
+   "source": "同上",
+   "notes": "Workers who quit after leave counted only as quits"
+  },
+  "mh_establishment_share": {
+   "name": "メンタル不調で連続1か月以上休業又は退職した労働者がいた事業所の割合",
+   "unit": "% of establishments (10+ employees)",
+   "values": {
+    "2018": 10.3,
+    "2020": 9.2,
+    "2021": 10.1,
+    "2022": 13.3,
+    "2023": 13.5,
+    "2024": 12.8,
+    "2025": 13.5
+   },
+   "source": "同上",
+   "notes": ""
+  },
+  "karoshi_brain_heart_claims": {
+   "name": "脳・心臓疾患 労災請求件数",
+   "unit": "件(年度)",
+   "values": {
+    "2000": 617,
+    "2001": 690,
+    "2002": 819,
+    "2003": 742,
+    "2004": 816,
+    "2005": 869,
+    "2006": 938,
+    "2007": 931,
+    "2008": 889,
+    "2009": 767,
+    "2010": 802,
+    "2011": 898,
+    "2012": 842,
+    "2013": 784,
+    "2014": 763,
+    "2015": 795,
+    "2016": 825,
+    "2017": 840,
+    "2018": 877,
+    "2019": 936,
+    "2020": 784,
+    "2021": 753,
+    "2022": 803,
+    "2023": 1023,
+    "2024": 1030,
+    "2025": 1254
+   },
+   "source": "令和8年版過労死等防止対策白書 第1-2-1-3図 (資料: 過労死等の労災補償状況)",
+   "notes": "Read from chart data labels; FY2024-25 cross-checked with text"
+  },
+  "karoshi_brain_heart_awards": {
+   "name": "脳・心臓疾患 労災支給決定件数（業務災害）",
+   "unit": "件(年度)",
+   "values": {
+    "2000": 85,
+    "2001": 143,
+    "2002": 317,
+    "2003": 314,
+    "2004": 294,
+    "2005": 330,
+    "2006": 355,
+    "2007": 392,
+    "2008": 377,
+    "2009": 293,
+    "2010": 285,
+    "2011": 310,
+    "2012": 338,
+    "2013": 306,
+    "2014": 277,
+    "2015": 251,
+    "2016": 260,
+    "2017": 253,
+    "2018": 238,
+    "2019": 216,
+    "2020": 194,
+    "2021": 172,
+    "2022": 194,
+    "2023": 216,
+    "2024": 241,
+    "2025": 217
+   },
+   "source": "同上",
+   "notes": "Dec 2001 criteria revision explains jump 2001->2002; excludes 複数業務要因災害"
+  },
+  "karoshi_mental_claims": {
+   "name": "精神障害 労災請求件数",
+   "unit": "件(年度)",
+   "values": {
+    "2000": 212,
+    "2001": 265,
+    "2002": 341,
+    "2003": 447,
+    "2004": 524,
+    "2005": 656,
+    "2006": 819,
+    "2007": 952,
+    "2008": 927,
+    "2009": 1136,
+    "2010": 1181,
+    "2011": 1272,
+    "2012": 1257,
+    "2013": 1409,
+    "2014": 1456,
+    "2015": 1515,
+    "2016": 1586,
+    "2017": 1732,
+    "2018": 1820,
+    "2019": 2060,
+    "2020": 2051,
+    "2021": 2346,
+    "2022": 2683,
+    "2023": 3575,
+    "2024": 3780,
+    "2025": 4958
+   },
+   "source": "令和8年版過労死等防止対策白書 第1-2-1-32図",
+   "notes": "Read from chart labels; FY2024-25 cross-checked with text"
+  },
+  "karoshi_mental_awards": {
+   "name": "精神障害 労災支給決定件数（業務災害）",
+   "unit": "件(年度)",
+   "values": {
+    "2000": 36,
+    "2001": 70,
+    "2002": 100,
+    "2003": 108,
+    "2004": 130,
+    "2005": 127,
+    "2006": 205,
+    "2007": 268,
+    "2008": 269,
+    "2009": 234,
+    "2010": 308,
+    "2011": 325,
+    "2012": 475,
+    "2013": 436,
+    "2014": 497,
+    "2015": 472,
+    "2016": 498,
+    "2017": 506,
+    "2018": 465,
+    "2019": 509,
+    "2020": 608,
+    "2021": 629,
+    "2022": 710,
+    "2023": 883,
+    "2024": 1056,
+    "2025": 1082
+   },
+   "source": "同上",
+   "notes": "2023-09 criteria revision (customer harassment etc. added) coincides with surge"
+  },
+  "share60h_among_40h_plus": {
+   "name": "週40時間以上の雇用者に占める週60時間以上の雇用者の割合",
+   "unit": "%",
+   "values": {
+    "2000": 16.6,
+    "2001": 16.7,
+    "2002": 17.4,
+    "2003": 17.9,
+    "2004": 17.7,
+    "2005": 17.0,
+    "2006": 15.4,
+    "2007": 15.2,
+    "2008": 15.0,
+    "2009": 14.1,
+    "2010": 14.4,
+    "2011": 14.4,
+    "2012": 14.0,
+    "2013": 14.1,
+    "2014": 14.0,
+    "2015": 13.3,
+    "2016": 12.6,
+    "2017": 12.1,
+    "2018": 11.6,
+    "2019": 10.9,
+    "2020": 9.0,
+    "2021": 8.8,
+    "2022": 8.9,
+    "2023": 8.4,
+    "2024": 8.0,
+    "2025": 7.7
+   },
+   "source": "令和8年版過労死等防止対策白書 第1-1-1-5図 (総務省 労働力調査, 非農林業雇用者)",
+   "notes": "2011 excludes Iwate, Miyagi, Fukushima"
+  },
+  "employees_60h_plus_10k": {
+   "name": "週60時間以上の雇用者数",
+   "unit": "万人",
+   "values": {
+    "2000": 631,
+    "2001": 609,
+    "2002": 630,
+    "2003": 638,
+    "2004": 639,
+    "2005": 617,
+    "2006": 580,
+    "2007": 554,
+    "2008": 537,
+    "2009": 491,
+    "2010": 502,
+    "2011": 476,
+    "2012": 490,
+    "2013": 474,
+    "2014": 464,
+    "2015": 450,
+    "2016": 429,
+    "2017": 432,
+    "2018": 397,
+    "2019": 374,
+    "2020": 292,
+    "2021": 290,
+    "2022": 298,
+    "2023": 291,
+    "2024": 269,
+    "2025": 253
+   },
+   "source": "同上",
+   "notes": ""
+  },
+  "share60h_all_employees": {
+   "name": "全雇用者に占める週60時間以上の雇用者の割合",
+   "unit": "%",
+   "values": {
+    "2000": 12.0,
+    "2001": 11.6,
+    "2002": 12.1,
+    "2003": 12.2,
+    "2004": 12.2,
+    "2005": 11.7,
+    "2006": 10.8,
+    "2007": 10.3,
+    "2008": 10.0,
+    "2009": 9.2,
+    "2010": 9.4,
+    "2011": 9.3,
+    "2012": 9.1,
+    "2013": 8.8,
+    "2014": 8.5,
+    "2015": 8.2,
+    "2016": 7.7,
+    "2017": 7.7,
+    "2018": 6.9,
+    "2019": 6.4,
+    "2020": 5.1,
+    "2021": 5.0,
+    "2022": 5.1,
+    "2023": 5.0,
+    "2024": 4.6,
+    "2025": 4.2
+   },
+   "source": "令和8年版過労死等防止対策白書 第1-1-1-4図",
+   "notes": "2025 value 4.2% (253万人) and -0.4pt vs 2024 confirmed in text"
+  },
+  "share60h_by_age_sex_2025_derived": {
+   "name": "週60時間以上働く人の割合（就業者・従業者ベース, 性・年齢別, 2025）",
+   "unit": "%",
+   "values": {
+    "男女計": {
+     "就業者": 4.7,
+     "15～24歳": 2.1,
+     "15～19歳": 0.9,
+     "20～24歳": 2.4,
+     "25～34歳": 4.9,
+     "25～29歳": 4.5,
+     "30～34歳": 5.3,
+     "35～44歳": 5.7,
+     "35～39歳": 5.5,
+     "40～44歳": 5.9,
+     "45～54歳": 5.7,
+     "45～49歳": 5.9,
+     "50～54歳": 5.5,
+     "55～64歳": 4.6,
+     "55～59歳": 5.2,
+     "60～64歳": 4.1,
+     "65歳以上": 3.1
+    },
+    "男": {
+     "就業者": 7.0,
+     "15～24歳": 2.5,
+     "15～19歳": 0.0,
+     "20～24歳": 3.0,
+     "25～34歳": 6.9,
+     "25～29歳": 6.1,
+     "30～34歳": 7.7,
+     "35～44歳": 9.0,
+     "35～39歳": 8.5,
+     "40～44歳": 9.4,
+     "45～54歳": 8.9,
+     "45～49歳": 9.3,
+     "50～54歳": 8.6,
+     "55～64歳": 7.0,
+     "55～59歳": 7.8,
+     "60～64歳": 6.0,
+     "65歳以上": 4.1
+    },
+    "女": {
+     "就業者": 1.9,
+     "15～24歳": 1.4,
+     "15～19歳": 0.0,
+     "20～24歳": 1.8,
+     "25～34歳": 2.4,
+     "25～29歳": 2.7,
+     "30～34歳": 2.2,
+     "35～44歳": 1.7,
+     "35～39歳": 1.6,
+     "40～44歳": 2.0,
+     "45～54歳": 1.9,
+     "45～49歳": 2.0,
+     "50～54歳": 2.1,
+     "55～64歳": 1.7,
+     "55～59歳": 1.9,
+     "60～64歳": 1.6,
+     "65歳以上": 1.8
+    }
+   },
+   "source": "労働力調査 基本集計 2025年平均 地域別 第3表（全国）, 当方計算",
+   "notes": "Includes self-employed; denominator excludes those on leave"
+  },
+  "prev_job_quit_reasons_2025_by_sex_age": {
+   "name": "転職入職者が前職を辞めた理由別割合（性・年齢別, 2025）",
+   "unit": "% of job changers (row=100)",
+   "values": {
+    "男": {
+     "計": {
+      "仕事の内容に興味を持てなかった": 5.2,
+      "能力・個性・資格を生かせなかった": 5.2,
+      "職場の人間関係が好ましくなかった": 8.9,
+      "会社の将来が不安だった": 6.9,
+      "給料等収入が少なかった": 9.9,
+      "労働時間、休日等の労働条件が悪かった": 8.5,
+      "結婚": 0.5,
+      "出産・育児": 0.5,
+      "介護・看護": 0.8,
+      "その他の個人的理由": 16.8,
+      "定年・契約期間の満了": 16.1,
+      "会社都合": 5.3,
+      "その他の理由（出向等を含む）": 12.1
+     },
+     "20～24歳": {
+      "仕事の内容に興味を持てなかった": 6.3,
+      "能力・個性・資格を生かせなかった": 3.5,
+      "職場の人間関係が好ましくなかった": 10.3,
+      "会社の将来が不安だった": 2.4,
+      "給料等収入が少なかった": 13.8,
+      "労働時間、休日等の労働条件が悪かった": 12.4,
+      "結婚": 0.5,
+      "出産・育児": 0.2,
+      "介護・看護": 0.2,
+      "その他の個人的理由": 26.5,
+      "定年・契約期間の満了": 5.2,
+      "会社都合": 1.3,
+      "その他の理由（出向等を含む）": 7.8
+     },
+     "25～29歳": {
+      "仕事の内容に興味を持てなかった": 6.5,
+      "能力・個性・資格を生かせなかった": 5.6,
+      "職場の人間関係が好ましくなかった": 10.7,
+      "会社の将来が不安だった": 11.0,
+      "給料等収入が少なかった": 13.1,
+      "労働時間、休日等の労働条件が悪かった": 10.5,
+      "結婚": 1.8,
+      "出産・育児": 0.3,
+      "介護・看護": 0.5,
+      "その他の個人的理由": 20.0,
+      "定年・契約期間の満了": 6.8,
+      "会社都合": 3.3,
+      "その他の理由（出向等を含む）": 9.1
+     },
+     "30～34歳": {
+      "仕事の内容に興味を持てなかった": 9.0,
+      "能力・個性・資格を生かせなかった": 5.2,
+      "職場の人間関係が好ましくなかった": 5.9,
+      "会社の将来が不安だった": 10.0,
+      "給料等収入が少なかった": 13.4,
+      "労働時間、休日等の労働条件が悪かった": 13.0,
+      "結婚": 0.8,
+      "出産・育児": 0.8,
+      "介護・看護": 0.3,
+      "その他の個人的理由": 13.7,
+      "定年・契約期間の満了": 3.6,
+      "会社都合": 8.8,
+      "その他の理由（出向等を含む）": 11.8
+     },
+     "35～39歳": {
+      "仕事の内容に興味を持てなかった": 5.5,
+      "能力・個性・資格を生かせなかった": 6.9,
+      "職場の人間関係が好ましくなかった": 9.5,
+      "会社の将来が不安だった": 12.7,
+      "給料等収入が少なかった": 11.2,
+      "労働時間、休日等の労働条件が悪かった": 11.1,
+      "結婚": 0.5,
+      "出産・育児": 3.2,
+      "介護・看護": 0.8,
+      "その他の個人的理由": 13.6,
+      "定年・契約期間の満了": 4.8,
+      "会社都合": 3.3,
+      "その他の理由（出向等を含む）": 13.5
+     },
+     "40～44歳": {
+      "仕事の内容に興味を持てなかった": 7.9,
+      "能力・個性・資格を生かせなかった": 11.0,
+      "職場の人間関係が好ましくなかった": 7.3,
+      "会社の将来が不安だった": 10.7,
+      "給料等収入が少なかった": 9.5,
+      "労働時間、休日等の労働条件が悪かった": 9.6,
+      "結婚": 0.2,
+      "出産・育児": 0.5,
+      "介護・看護": 0.5,
+      "その他の個人的理由": 13.8,
+      "定年・契約期間の満了": 5.8,
+      "会社都合": 5.4,
+      "その他の理由（出向等を含む）": 11.0
+     },
+     "45～49歳": {
+      "仕事の内容に興味を持てなかった": 4.8,
+      "能力・個性・資格を生かせなかった": 6.5,
+      "職場の人間関係が好ましくなかった": 13.3,
+      "会社の将来が不安だった": 5.8,
+      "給料等収入が少なかった": 11.5,
+      "労働時間、休日等の労働条件が悪かった": 7.5,
+      "結婚": 0.1,
+      "出産・育児": 0.7,
+      "介護・看護": 1.2,
+      "その他の個人的理由": 18.3,
+      "定年・契約期間の満了": 6.3,
+      "会社都合": 7.9,
+      "その他の理由（出向等を含む）": 15.5
+     },
+     "50～54歳": {
+      "仕事の内容に興味を持てなかった": 5.0,
+      "能力・個性・資格を生かせなかった": 6.0,
+      "職場の人間関係が好ましくなかった": 7.9,
+      "会社の将来が不安だった": 9.2,
+      "給料等収入が少なかった": 11.6,
+      "労働時間、休日等の労働条件が悪かった": 6.0,
+      "結婚": 0.0,
+      "出産・育児": null,
+      "介護・看護": 0.6,
+      "その他の個人的理由": 18.5,
+      "定年・契約期間の満了": 4.3,
+      "会社都合": 7.1,
+      "その他の理由（出向等を含む）": 20.6
+     },
+     "55～59歳": {
+      "仕事の内容に興味を持てなかった": 2.0,
+      "能力・個性・資格を生かせなかった": 6.6,
+      "職場の人間関係が好ましくなかった": 14.4,
+      "会社の将来が不安だった": 2.7,
+      "給料等収入が少なかった": 5.7,
+      "労働時間、休日等の労働条件が悪かった": 7.0,
+      "結婚": null,
+      "出産・育児": null,
+      "介護・看護": 3.8,
+      "その他の個人的理由": 12.9,
+      "定年・契約期間の満了": 9.5,
+      "会社都合": 6.5,
+      "その他の理由（出向等を含む）": 27.4
+     },
+     "60～64歳": {
+      "仕事の内容に興味を持てなかった": 1.0,
+      "能力・個性・資格を生かせなかった": 3.0,
+      "職場の人間関係が好ましくなかった": 7.2,
+      "会社の将来が不安だった": 2.3,
+      "給料等収入が少なかった": 4.1,
+      "労働時間、休日等の労働条件が悪かった": 2.8,
+      "結婚": null,
+      "出産・育児": null,
+      "介護・看護": 0.7,
+      "その他の個人的理由": 8.0,
+      "定年・契約期間の満了": 57.8,
+      "会社都合": 6.0,
+      "その他の理由（出向等を含む）": 6.8
+     },
+     "19歳以下": {
+      "仕事の内容に興味を持てなかった": 8.0,
+      "能力・個性・資格を生かせなかった": 4.4,
+      "職場の人間関係が好ましくなかった": 16.3,
+      "会社の将来が不安だった": 5.7,
+      "給料等収入が少なかった": 10.6,
+      "労働時間、休日等の労働条件が悪かった": 4.1,
+      "結婚": null,
+      "出産・育児": null,
+      "介護・看護": null,
+      "その他の個人的理由": 36.2,
+      "定年・契約期間の満了": 7.8,
+      "会社都合": 0.9,
+      "その他の理由（出向等を含む）": 3.2
+     },
+     "65歳以上": {
+      "仕事の内容に興味を持てなかった": 1.3,
+      "能力・個性・資格を生かせなかった": 0.7,
+      "職場の人間関係が好ましくなかった": 1.9,
+      "会社の将来が不安だった": 2.5,
+      "給料等収入が少なかった": 2.7,
+      "労働時間、休日等の労働条件が悪かった": 4.1,
+      "結婚": null,
+      "出産・育児": null,
+      "介護・看護": 0.4,
+      "その他の個人的理由": 12.5,
+      "定年・契約期間の満了": 52.5,
+      "会社都合": 7.9,
+      "その他の理由（出向等を含む）": 10.6
+     }
+    },
+    "女": {
+     "計": {
+      "仕事の内容に興味を持てなかった": 4.6,
+      "能力・個性・資格を生かせなかった": 3.9,
+      "職場の人間関係が好ましくなかった": 11.5,
+      "会社の将来が不安だった": 4.3,
+      "給料等収入が少なかった": 8.6,
+      "労働時間、休日等の労働条件が悪かった": 12.9,
+      "結婚": 1.4,
+      "出産・育児": 1.6,
+      "介護・看護": 1.0,
+      "その他の個人的理由": 23.8,
+      "定年・契約期間の満了": 9.8,
+      "会社都合": 6.2,
+      "その他の理由（出向等を含む）": 7.8
+     },
+     "20～24歳": {
+      "仕事の内容に興味を持てなかった": 3.5,
+      "能力・個性・資格を生かせなかった": 6.4,
+      "職場の人間関係が好ましくなかった": 10.3,
+      "会社の将来が不安だった": 5.7,
+      "給料等収入が少なかった": 5.3,
+      "労働時間、休日等の労働条件が悪かった": 18.8,
+      "結婚": 0.5,
+      "出産・育児": 1.5,
+      "介護・看護": 0.3,
+      "その他の個人的理由": 28.7,
+      "定年・契約期間の満了": 6.5,
+      "会社都合": 1.5,
+      "その他の理由（出向等を含む）": 5.2
+     },
+     "25～29歳": {
+      "仕事の内容に興味を持てなかった": 4.1,
+      "能力・個性・資格を生かせなかった": 5.2,
+      "職場の人間関係が好ましくなかった": 10.5,
+      "会社の将来が不安だった": 4.1,
+      "給料等収入が少なかった": 13.4,
+      "労働時間、休日等の労働条件が悪かった": 14.1,
+      "結婚": 5.1,
+      "出産・育児": 1.0,
+      "介護・看護": 0.2,
+      "その他の個人的理由": 27.1,
+      "定年・契約期間の満了": 2.6,
+      "会社都合": 2.9,
+      "その他の理由（出向等を含む）": 8.8
+     },
+     "30～34歳": {
+      "仕事の内容に興味を持てなかった": 2.7,
+      "能力・個性・資格を生かせなかった": 2.6,
+      "職場の人間関係が好ましくなかった": 10.6,
+      "会社の将来が不安だった": 7.8,
+      "給料等収入が少なかった": 12.2,
+      "労働時間、休日等の労働条件が悪かった": 10.1,
+      "結婚": 2.5,
+      "出産・育児": 6.2,
+      "介護・看護": 0.2,
+      "その他の個人的理由": 19.4,
+      "定年・契約期間の満了": 6.6,
+      "会社都合": 6.5,
+      "その他の理由（出向等を含む）": 10.2
+     },
+     "35～39歳": {
+      "仕事の内容に興味を持てなかった": 5.1,
+      "能力・個性・資格を生かせなかった": 4.7,
+      "職場の人間関係が好ましくなかった": 8.3,
+      "会社の将来が不安だった": 3.9,
+      "給料等収入が少なかった": 8.5,
+      "労働時間、休日等の労働条件が悪かった": 13.7,
+      "結婚": 1.3,
+      "出産・育児": 3.4,
+      "介護・看護": 0.1,
+      "その他の個人的理由": 24.2,
+      "定年・契約期間の満了": 6.3,
+      "会社都合": 6.4,
+      "その他の理由（出向等を含む）": 8.4
+     },
+     "40～44歳": {
+      "仕事の内容に興味を持てなかった": 5.8,
+      "能力・個性・資格を生かせなかった": 4.6,
+      "職場の人間関係が好ましくなかった": 15.4,
+      "会社の将来が不安だった": 3.8,
+      "給料等収入が少なかった": 11.4,
+      "労働時間、休日等の労働条件が悪かった": 8.8,
+      "結婚": 2.2,
+      "出産・育児": 1.9,
+      "介護・看護": 0.1,
+      "その他の個人的理由": 23.1,
+      "定年・契約期間の満了": 10.0,
+      "会社都合": 6.3,
+      "その他の理由（出向等を含む）": 5.7
+     },
+     "45～49歳": {
+      "仕事の内容に興味を持てなかった": 7.8,
+      "能力・個性・資格を生かせなかった": 3.9,
+      "職場の人間関係が好ましくなかった": 11.2,
+      "会社の将来が不安だった": 6.6,
+      "給料等収入が少なかった": 10.1,
+      "労働時間、休日等の労働条件が悪かった": 13.1,
+      "結婚": null,
+      "出産・育児": 0.6,
+      "介護・看護": 0.3,
+      "その他の個人的理由": 23.8,
+      "定年・契約期間の満了": 7.6,
+      "会社都合": 7.7,
+      "その他の理由（出向等を含む）": 6.2
+     },
+     "50～54歳": {
+      "仕事の内容に興味を持てなかった": 5.1,
+      "能力・個性・資格を生かせなかった": 4.6,
+      "職場の人間関係が好ましくなかった": 8.9,
+      "会社の将来が不安だった": 2.5,
+      "給料等収入が少なかった": 6.6,
+      "労働時間、休日等の労働条件が悪かった": 13.2,
+      "結婚": null,
+      "出産・育児": null,
+      "介護・看護": 2.8,
+      "その他の個人的理由": 25.2,
+      "定年・契約期間の満了": 8.8,
+      "会社都合": 9.0,
+      "その他の理由（出向等を含む）": 12.3
+     },
+     "55～59歳": {
+      "仕事の内容に興味を持てなかった": 3.7,
+      "能力・個性・資格を生かせなかった": 2.1,
+      "職場の人間関係が好ましくなかった": 16.5,
+      "会社の将来が不安だった": 2.7,
+      "給料等収入が少なかった": 3.2,
+      "労働時間、休日等の労働条件が悪かった": 13.5,
+      "結婚": null,
+      "出産・育児": null,
+      "介護・看護": 4.0,
+      "その他の個人的理由": 22.5,
+      "定年・契約期間の満了": 9.0,
+      "会社都合": 10.9,
+      "その他の理由（出向等を含む）": 9.8
+     },
+     "60～64歳": {
+      "仕事の内容に興味を持てなかった": 6.3,
+      "能力・個性・資格を生かせなかった": 1.0,
+      "職場の人間関係が好ましくなかった": 11.9,
+      "会社の将来が不安だった": 1.9,
+      "給料等収入が少なかった": 2.7,
+      "労働時間、休日等の労働条件が悪かった": 6.7,
+      "結婚": null,
+      "出産・育児": null,
+      "介護・看護": 3.2,
+      "その他の個人的理由": 14.4,
+      "定年・契約期間の満了": 34.7,
+      "会社都合": 8.3,
+      "その他の理由（出向等を含む）": 7.6
+     },
+     "19歳以下": {
+      "仕事の内容に興味を持てなかった": 3.8,
+      "能力・個性・資格を生かせなかった": 2.0,
+      "職場の人間関係が好ましくなかった": 11.5,
+      "会社の将来が不安だった": 0.0,
+      "給料等収入が少なかった": 17.1,
+      "労働時間、休日等の労働条件が悪かった": 28.3,
+      "結婚": null,
+      "出産・育児": 0.0,
+      "介護・看護": 0.1,
+      "その他の個人的理由": 24.9,
+      "定年・契約期間の満了": 4.5,
+      "会社都合": 2.5,
+      "その他の理由（出向等を含む）": 1.6
+     },
+     "65歳以上": {
+      "仕事の内容に興味を持てなかった": 1.0,
+      "能力・個性・資格を生かせなかった": 0.9,
+      "職場の人間関係が好ましくなかった": 14.8,
+      "会社の将来が不安だった": 0.4,
+      "給料等収入が少なかった": 2.2,
+      "労働時間、休日等の労働条件が悪かった": 6.9,
+      "結婚": null,
+      "出産・育児": null,
+      "介護・看護": 1.4,
+      "その他の個人的理由": 24.1,
+      "定年・契約期間の満了": 28.5,
+      "会社都合": 10.3,
+      "その他の理由（出向等を含む）": 3.5
+     }
+    }
+   },
+   "source": "厚生労働省 令和7年雇用動向調査 結果の概要 表5",
+   "notes": "Parsed from PDF text; '-' -> null; 計 includes unknown"
+  },
+  "separation_reason_shares_2025_establishment": {
+   "name": "離職理由別離職者の割合（事業所回答, 2025）",
+   "unit": "% of separations",
+   "values": {
+    "計": {
+     "契約期間の満了": 12.6,
+     "事業所側の理由": 6.5,
+     "経営上の都合": 2.7,
+     "出向": 2.0,
+     "出向元への復帰": 1.7,
+     "定年": 4.4,
+     "本人の責": 0.2,
+     "個人的理由": 74.3,
+     "結婚": 0.5,
+     "出産・育児": 1.0,
+     "介護・看護": 0.9,
+     "その他の個人的理由": 72.0,
+     "死亡・傷病": 2.0
+    },
+    "男": {
+     "契約期間の満了": 13.4,
+     "事業所側の理由": 7.5,
+     "定年": 6.5,
+     "個人的理由": 70.3,
+     "死亡・傷病": 2.0
+    },
+    "女": {
+     "契約期間の満了": 11.8,
+     "事業所側の理由": 5.5,
+     "定年": 2.4,
+     "個人的理由": 78.0,
+     "死亡・傷病": 2.1
+    },
+    "男_個人的理由_by_age": {
+     "20-24": 84.2,
+     "25-29": 82.0,
+     "30-34": 82.6,
+     "35-39": 79.8,
+     "40-44": 81.6,
+     "45-49": 76.7,
+     "50-54": 71.3,
+     "55-59": 67.4,
+     "60-64": 42.0,
+     "65+": 46.0
+    },
+    "女_個人的理由_by_age": {
+     "20-24": 83.2,
+     "25-29": 86.4,
+     "30-34": 84.3,
+     "35-39": 82.8,
+     "40-44": 83.9,
+     "45-49": 78.7,
+     "50-54": 81.1,
+     "55-59": 76.4,
+     "60-64": 55.3,
+     "65+": 56.5
+    }
+   },
+   "source": "令和7年雇用動向調査 付属統計表3-1",
+   "notes": ""
+  },
+  "harassment_experience_past3y_fy2023": {
+   "name": "過去3年間に勤務先でハラスメントを受けた割合",
+   "unit": "%",
+   "values": {
+    "パワハラ": 19.3,
+    "セクハラ": 6.3,
+    "カスハラ": 10.8
+   },
+   "source": "令和5年度 職場のハラスメントに関する実態調査 図表17/105",
+   "notes": "Web panel n=8,000, 20-64"
+  },
+  "wfh_productivity_relative_to_office": {
+   "name": "在宅勤務の生産性（職場=100）",
+   "unit": "index",
+   "values": {
+    "employee_2020": 60.6,
+    "employee_2021": 77.5,
+    "firm_2020": 68.3,
+    "firm_2021": 72.2
+   },
+   "source": "Morikawa RIETI DP 20-E-073, 22-E-061",
+   "notes": "Self/firm-assessed"
+  },
+  "telework_rate_employees": {
+   "name": "雇用型就業者の直近1年テレワーク実施率 / テレワーカー割合",
+   "unit": "%",
+   "values": {
+    "past_year_2024": 15.6,
+    "past_year_2025": 16.8,
+    "ever_2024": 24.6,
+    "ever_2025": 25.2
+   },
+   "source": "国土交通省 令和7年度テレワーク人口実態調査",
+   "notes": "2024 values derived from stated +1.2/+0.6pt changes"
+  },
+  "injury_rate_per_1000_by_age_2025_derived": {
+   "name": "休業4日以上の死傷者 千人率（年齢別, 2025, 当方計算）",
+   "unit": "per 1,000 employees",
+   "values": {
+    "15-24": 1.88,
+    "25-34": 1.45,
+    "35-44": 1.54,
+    "45-54": 2.03,
+    "55-64": 3.0,
+    "65+": 3.66
+   },
+   "source": "厚労省 令和7年労働災害発生状況（確定）÷ 労働力調査 表10 雇用者",
+   "notes": "Approximate; numerator excludes COVID-19 cases; denominator includes executives"
+  },
+  "engagement_DI_by_uwes": {
+   "name": "ワーク・エンゲイジメント・スコア別 新入社員定着率DI / 離職率DI",
+   "unit": "%pt (上昇-低下 / 低下-上昇)",
+   "values": {
+    "retention_all": {
+     "<=2": 0.25,
+     "3": 2.83,
+     "4": 5.23,
+     "5": 5.82,
+     "6": 8.08
+    },
+    "separation_all": {
+     "<=2": 4.89,
+     "3": 3.98,
+     "4": 5.28,
+     "5": 7.29,
+     "6": 8.54
+    }
+   },
+   "source": "令和元年版 労働経済の分析 第2-(3)-10図",
+   "notes": "Read from chart labels"
+  }
+ },
+ "hosts_needed": [
+  {
+   "host": "papers.ssrn.com",
+   "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2429648",
+   "what": "Pencavel (2014) hours-output curve numbers (returned 403 Cloudflare challenge; allowed host but blocked)"
+  },
+  {
+   "host": "www.iza.org",
+   "url": "https://docs.iza.org/dp8129.pdf",
+   "what": "Pencavel IZA DP 8129 'The Productivity of Working Hours' (alternative copy)"
+  },
+  {
+   "host": "pmc.ncbi.nlm.nih.gov (article pages)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11208135/",
+   "what": "Bloom, Han & Liang (2024) Nature hybrid RCT published numbers; also Pega et al. 2021 WHO/ILO long-hours estimates (reCAPTCHA; stopped)"
+  },
+  {
+   "host": "www.who.int",
+   "url": "https://www.who.int/publications/i/item/9789240034945",
+   "what": "WHO/ILO Joint Estimates of work-related burden of disease (long working hours RR)"
+  },
+  {
+   "host": "psycnet.apa.org",
+   "url": "https://doi.org/10.1037/a0035661",
+   "what": "Cerasoli, Nicklin & Ford (2014) meta-analytic rho for intrinsic motivation and incentives (quality vs quantity)"
+  },
+  {
+   "host": "psycnet.apa.org",
+   "url": "https://doi.org/10.1037/0033-2909.125.6.627",
+   "what": "Deci, Koestner & Ryan (1999) undermining effect sizes"
+  },
+  {
+   "host": "psycnet.apa.org",
+   "url": "https://doi.org/10.1037/0022-3514.65.4.681",
+   "what": "Karau & Williams (1993) social loafing d"
+  },
+  {
+   "host": "psycnet.apa.org",
+   "url": "https://doi.org/10.1037/0033-2909.119.2.254",
+   "what": "Kluger & DeNisi (1996) feedback intervention d and share negative"
+  },
+  {
+   "host": "psycnet.apa.org",
+   "url": "https://doi.org/10.1037/0003-066X.57.9.705",
+   "what": "Locke & Latham (2002) goal-setting effect sizes"
+  },
+  {
+   "host": "onlinelibrary.wiley.com",
+   "url": "https://doi.org/10.1111/peps.12183",
+   "what": "Frazier et al. (2017) psychological safety meta-analysis correlations"
+  },
+  {
+   "host": "onlinelibrary.wiley.com",
+   "url": "https://doi.org/10.1111/j.1744-6570.2011.01239.x",
+   "what": "O'Boyle & Aguinis (2012) power-law performance and concentration shares"
+  },
+  {
+   "host": "journals.sagepub.com / www.jstor.org",
+   "url": "https://doi.org/10.2307/2666999",
+   "what": "Edmondson (1999) team psychological safety and learning (ASQ) path coefficients"
+  },
+  {
+   "host": "www.aeaweb.org",
+   "url": "https://www.aeaweb.org/articles?id=10.1257/aer.90.5.1346",
+   "what": "Lazear (2000) AER published 44% gain and selection share; Kosfeld & Neckermann (2011) AEJ:Micro symbolic award +12%"
+  },
+  {
+   "host": "academic.oup.com",
+   "url": "https://doi.org/10.1093/qje/120.3.917",
+   "what": "Bandiera, Barankay & Rasul (2005) relative vs piece rate (productivity +50% under piece rates)"
+  },
+  {
+   "host": "sticerd.lse.ac.uk / eprints.lse.ac.uk",
+   "url": "https://eprints.lse.ac.uk/",
+   "what": "Bandiera-Barankay-Rasul working-paper versions (social incentives, team incentives)"
+  },
+  {
+   "host": "www.gallup.com",
+   "url": "https://www.gallup.com/workplace/349484/state-of-the-global-workplace.aspx",
+   "what": "Japan engaged-employee share (State of the Global Workplace)"
+  },
+  {
+   "host": "www.rand.org",
+   "url": "https://www.rand.org/pubs/research_reports/RR1791.html",
+   "what": "Hafner et al. (2016) sleep deprivation cost incl. Japan (% GDP, lost workdays)"
+  },
+  {
+   "host": "repub.eur.nl (login)",
+   "url": "https://repub.eur.nl/pub/85703",
+   "what": "Kosfeld, Neckermann & Yang (2017) Economic Inquiry published version (used open TI DP instead)"
+  }
+ ],
+ "not_found": [
+  "Frazier et al. (2017) numerical correlations: only qualitative Japanese review accessible (J-STAGE 産業医学レビュー 38(1)).",
+  "Burnout prevalence / MBI norms for Japan: 久保真人(2007) 日本労働研究雑誌 No.558 PDF has no text layer and renders blank; no other allowed-host source found.",
+  "Sleep and productivity in Japan (e.g., RAND estimate) not found on allowed hosts.",
+  "Dube, Giuliano & Leonard (2019) 'Fairness and Frictions' (unequal raises -> quits): NBER number not located (w24275 is a different paper).",
+  "Kosfeld & Neckermann (2011) symbolic awards (+12%): not in repub.eur.nl open files; closely related Kosfeld-Neckermann-Yang TI DP used instead.",
+  "JILPT-specific turnover-intention survey numbers: used MHLW 若年者雇用実態調査 (2023) and 2019 white paper (JILPT microdata) instead.",
+  "令和2年度 (FY2020) harassment survey experience rates (31.4/10.2/15.0%) not fetched; FY2023 used. FY2023 report does not directly compare experience rates with FY2020.",
+  "Japanese within-firm productivity dispersion beyond evaluation-grade compression (RIETI 16-E-059) and job-level productivity SD (RIETI 21-E-040).",
+  "Long-hours share by sex/age from 白書 第1-1-1-6図 lacks labels; replaced by own calculation from LFS 2025 第3表 (就業者ベース).",
+  "Evidence specifically on 'skill growth from stretch work' (learning-by-doing rate): only qualitative (2019 white paper: challenge stressors and growth feeling correlate with engagement); no annual skill-growth % found."
+ ],
+ "failures": [
+  "papers.ssrn.com: HTTP 403 Cloudflare 'Just a moment' challenge (Pencavel) - gave up, no circumvention.",
+  "pmc.ncbi.nlm.nih.gov article page PMC11208135 returned Google reCAPTCHA page; stopped further PMC article requests (search page had worked once).",
+  "www.rieti.go.jp: two transient 'connection reset by peer' errors; succeeded on later attempts.",
+  "JIL 日本労働研究雑誌 2006年9月号(成果主義特集) and 2007年1月号 PDFs: no extractable text (unmapped fonts) and blank when rendered; 立道・守島(2006), 久保(2007) numbers not extracted.",
+  "J-STAGE: 'jobsr' 12 (心理的安全性→組織学習) and 行動経済学 6 (参鍋2013 賃金インセンティブ) PDFs have garbled font encoding.",
+  "nber.org w24275 turned out to be Aparicio & Cavallo (price controls), not Dube et al.; discarded.",
+  "MLIT telework page URL guesses (toshi_daisei_tk_0000xx) 404; located via monthly press-release list instead.",
+  "立道(2009) regression tables are images; only percentages and signs extracted.",
+  "白書 chart values (claims/awards series, DI values) are read from chart data labels in text extraction; ordering checked against x-axis positions and text-stated latest values."
+ ]
+}

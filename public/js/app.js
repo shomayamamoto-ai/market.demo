@@ -47,6 +47,9 @@ import { shrink } from "./shrink.js";
 import { mountWhatIf } from "./whatif.js";
 import { mountABTest } from "./abtest.js";
 import { mountInterview } from "./interview.js";
+import { mountCases } from "./cases.js";
+import { mountOrgDesign } from "./orgdesign.js";
+import { mountOrgEvidence } from "./orgevidence.js";
 import { persist } from "./persist.js";
 import { queue, spreadModel, schelling, newsvendor, laffer } from "./theory.js";
 import { threshold, tournament, commons, split } from "./experiments.js";
@@ -201,8 +204,11 @@ function buildNav() {
   NAV.find((g) => g.key === "japan").tabs.push(...mountMarriage({ before: $("tab-score") }).tabs);
   // 経営コンサル:クライアントの情報から、店舗・会社・組織の「もし〇〇だったら」を試算する
   NAV.find((g) => g.key === "consult").tabs.push(...mountABTest({ before: $("tab-score"), getPersonas: () => state.personas, getSample: () => state.sample, onAIError: pageAIFailed }).tabs);
+  NAV.find((g) => g.key === "consult").tabs.push(...mountOrgDesign({ before: $("tab-score") }).tabs);
+  mountOrgEvidence(); // 「職場のルール」に、組織心理学の研究との照合を足す
   NAV.find((g) => g.key === "consult").tabs.push(...mountInterview({ before: $("tab-score"), getSample: () => state.sample, onAIError: pageAIFailed }).tabs);
   NAV.find((g) => g.key === "consult").tabs.push(...mountWhatIf({ before: $("tab-score") }).tabs);
+  NAV.find((g) => g.key === "consult").tabs.push(...mountCases({ before: $("tab-score") }).tabs);
   NAV.find((g) => g.key === "japan").tabs.push(...mountMind({ before: $("tab-score"), getPersonas: () => state.personas }).tabs);
   NAV.find((g) => g.key === "japan").tabs.push(...mountCvs({ before: $("tab-score"), getPersonas: () => state.personas }).tabs);
   NAV.find((g) => g.key === "japan").tabs.push(...mountEducation({ before: $("tab-score") }).tabs);

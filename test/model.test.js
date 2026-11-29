@@ -571,3 +571,22 @@ test("もしもの収支:何も変えなければ基準と同じで、価格を�
   const c = simulatePL(p, { price: 10, elasticity: 2.62 }); assert.ok(Math.abs(c.volume - 1.1 ** -2.62) < 1e-9);
   assert.ok(Math.abs(a.breakEven - a.fixed / 0.65) < 1);
 });
+
+import { sampleOrg, analyzeOrg, quitProb, parseCSV, suggest } from "../public/js/orgdesign.js";
+test("組織配置:上司の関わり方と在宅勤務で、やめる見込みが研究の方向に動き、CSVを読める", () => {
+  const p = { age: 30, mgr: 3, remote: "なし" }, base = quitProb(p);
+  assert.ok(quitProb({ ...p, mgr: 5 }) < base && quitProb({ ...p, mgr: 1 }) > base);
+  assert.ok(Math.abs(quitProb({ ...p, mgr: 5 }) / quitProb({ ...p, mgr: 1 }) - 0.4) < 0.03); // 下位10%→上位90%で約60%減
+  assert.ok(Math.abs(quitProb({ ...p, remote: "一部" }) / base - 0.67) < 1e-9);
+  const P = sampleOrg(), A = analyzeOrg(P); assert.ok(A.leavers > 0 && A.layers >= 3);
+  assert.equal(parseCSV("名前,部署,役職,上司,年齢\n山田,営業,一般,佐藤,28").length, 1);
+  const s = suggest(P); assert.ok(s.length > 0 && s[0].delta <= 0);
+});
+
+import { geocode, kanjiNum } from "../public/js/geocode.js";
+test("住所 → 緯度経度:番地つき・都道府県なし・全角数字でも町丁目まで見つかる", async () => {
+  assert.equal(kanjiNum(4), "四"); assert.equal(kanjiNum(12), "十二"); assert.equal(kanjiNum(20), "二十");
+  const a = await geocode("東京都渋谷区神宮前1-2-3"); assert.equal(a.level, "town"); assert.ok(a.label.endsWith("神宮前一丁目"));
+  const b = await geocode("渋谷区神宮前４丁目"); assert.equal(b.level, "town"); assert.ok(Math.abs(b.lat - 35.668) < 0.01);
+  const c = await geocode("瑞穂町箱根ケ崎"); assert.equal(c.pref, "東京都");
+});
