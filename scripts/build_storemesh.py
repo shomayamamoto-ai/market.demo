@@ -23,5 +23,9 @@ for k, rows in out.items():
     rows.sort()
     body = {"f": ["pop", "hh", "kids", "old", "emp", "retailEst", "retailEmp", "foodEst", "foodEmp"], "c": rows, "st": st.get(k, [])}
     (d / f"{k}.js").write_text("export default " + json.dumps(body, ensure_ascii=False, separators=(",", ":")) + ";\n"); total += (d / f"{k}.js").stat().st_size
-(d / "index.js").write_text("// scripts/build_storemesh.py が作るファイル。総務省 国勢調査2020・経済センサス2021 の地域メッシュ統計、国土数値情報 駅別乗降客数を加工。\nexport default " + json.dumps(sorted(out), separators=(",", ":")) + ";\n")
+tot = [0] * 9
+for rows in out.values():
+    for r in rows:
+        for j in range(9): tot[j] += r[j + 1]
+(d / "index.js").write_text("// scripts/build_storemesh.py が作るファイル。総務省 国勢調査2020・経済センサス2021 の地域メッシュ統計、国土数値情報 駅別乗降客数を加工。\nexport default " + json.dumps({"files": sorted(out), "fields": ["pop", "hh", "kids", "old", "emp", "retailEst", "retailEmp", "foodEst", "foodEmp"], "total": tot}, separators=(",", ":")) + ";\n")
 print(len(out), "files", total, "bytes total", max((d / f"{k}.js").stat().st_size for k in out), "max")
