@@ -717,3 +717,38 @@ test("報告書:結果の数字・出典が入り、文字はエスケープさ�
   const bad = buildReportHTML({ ...base, mapImg: 'x" onerror="alert(1)' });
   assert.ok(!bad.includes("<img") && !bad.includes("onerror") && bad.includes("地図の画像を作れませんでした"));
 });
+
+import { gvFlow, inWindow, PLATFORMS } from "../public/js/gvflow.js";
+import { splitReviews, readReview, repeatedWords, targetLine, adLine, PRESETS as VOICE_PRESETS } from "../public/js/voice.js";
+import { tierShares, unitProfit, tierCheck } from "../public/js/tiers.js";
+test("商品ページの閲覧と回遊:売れ筋だけのROASと、カテゴリ全体のROAS", () => {
+  const p = { ad: 100000, cpc: 50, starPrice: 3000, starCvr: 0.1, starMargin: 0.4, hop: 0.3, nurPrice: 8000, nurCvr: 0.02, later: 0.06, laterDays: 14, nurMargin: 0.45, window: 7 };
+  const r = gvFlow(p);
+  near(r.views, 2000, 1e-9); near(r.product.roas, 6, 1e-9); // 2000回×10%×3,000円÷10万円
+  near(r.share, 1 - Math.exp(-0.5), 1e-12); // 平均14日で買う人のうち7日以内
+  near(r.all.roas, (600000 + 600 * 0.02 * 8000 + 600 * 0.06 * 8000) / 100000, 1e-9);
+  assert.ok(r.product.roas < r.counted.roas && r.counted.roas < r.all.roas);
+  near(r.product.breakeven, 1 / 0.4, 1e-9); // 粗利率40%なら、黒字に必要なROASは250%
+  assert.equal(inWindow(0, 14), 0); assert.equal(inWindow(7, 0), 1);
+  assert.equal(PLATFORMS.amazon.window, 7); assert.equal(PLATFORMS.rakuten.window, null); // 確かめられた数字だけ入れる
+});
+test("口コミとターゲット:迷いと対応を拾い、一行と広告の一文にする", () => {
+  const rs = splitReviews("髪型を決めずに行ったら、写真を見ながら一緒に選んでくれた。\n\n初めてで不安だったけど、丁寧に説明してくれた。\n\n髪型が決まらず迷っていたのに、似合う長さを提案してくれた。").map(readReview);
+  assert.equal(rs.length, 3); assert.deepEqual(rs[0].worries, ["髪型を決めずに行ったら"]); assert.deepEqual(rs[0].answers, ["写真を見ながら一緒に選んでくれた"]);
+  assert.deepEqual(repeatedWords(rs)[0], { word: "髪型", n: 2 });
+  assert.equal(splitReviews("a\nb\n\n").length, 2); assert.equal(splitReviews("").length, 0);
+  assert.equal(targetLine(VOICE_PRESETS[1]), "英語を話したい。でも「間違えるのが恥ずかしい」で止まり、今は「単語アプリばかり使っている」人。");
+  assert.equal(adLine(VOICE_PRESETS[2]).startsWith("自宅で使えるか不安な人へ。"), true); // 「不安」には「な」をつける
+  assert.equal(targetLine({ want: "x", barrier: "", behavior: "y" }), "");
+});
+test("松竹梅の価格設計:選ばれる割合と、利益が残るかの確認", () => {
+  const plans = [{ price: 30000, cost: 2000, hours: 0, who: "自分で進めたい", change: "自分のペースで学べる" }, { price: 50000, cost: 2000, hours: 1.5, who: "添削してほしい", change: "修正点が分かる" }, { price: 100000, cost: 2000, hours: 3.5, who: "個別に相談したい", change: "進め方が決まる" }];
+  const all = tierShares([0.5, 0.35, 0.15], [1, 1, 1], 0); near(all[0], 0.5, 1e-12); near(all[1], 0.35, 1e-12); near(all[2], 0.15, 1e-12);
+  const vague = tierShares([0.5, 0.35, 0.15], [1, 0.2, 0.2], 0); assert.ok(vague[0] > 0.8, "上のプランの価値が伝わらないと、梅ばかりになる");
+  const comp = tierShares([0.5, 0.35, 0.15], [1, 1, 1], 0.1); near(comp.reduce((a, b) => a + b, 0), 1, 1e-12); near(comp[1], 0.35 + 0.05 + 0.015, 1e-12);
+  assert.equal(unitProfit(plans[1], 4000), 42000);
+  assert.equal(tierCheck(plans, all, 4000).length, 0);
+  const heavy = plans.map((p, i) => (i === 2 ? { ...p, hours: 20 } : p)); assert.ok(tierCheck(heavy, all, 4000).some((w) => w.includes("松")));
+  assert.ok(tierCheck(plans.map((p, i) => (i === 1 ? { ...p, change: "" } : p)), all, 4000).some((w) => w.includes("曖昧")));
+  assert.ok(tierCheck(plans, vague, 4000).some((w) => w.includes("梅ばかり")));
+});

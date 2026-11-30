@@ -39,8 +39,8 @@ const man = (v) => `${(v / 1e4).toLocaleString("ja-JP", { maximumFractionDigits:
 const F = [["sales", "月の売上(基準)", 3000000, "円"], ["growth", "売上の伸び(年)", 0, "%"], ["cogs", "売上原価率", 35, "%"], ["staff", "人数(常勤換算)", 4, "人"], ["wage", "1人あたりの月給", 250000, "円"],
   ["rent", "家賃(月)", 300000, "円"], ["other", "その他の固定費(月)", 300000, "円"], ["invest", "初期投資", 10000000, "円"], ["loan", "借入額", 8000000, "円"], ["rate", "金利(年)", 2, "%"], ["years", "返済年数", 7, "年"], ["cash", "手元資金", 3000000, "円"]];
 const W = [["price", "価格の変更", 0, "%"], ["customers", "客数の変化", 0, "%"], ["staff", "人数の増減", 0, "人"], ["wageUp", "賃上げ", 0, "%"], ["rentChange", "家賃の変化", 0, "%"], ["cogsPt", "原価率の変化", 0, "ポイント"]];
-const field = (id, label, v, unit) => `<label><span class="lbl">${esc(label)}${unit === "円" ? `<b data-fmt="${id}"></b>` : ""}</span><span class="unit-in"><input id="${id}" type="number" inputmode="decimal" value="${v}" step="any"><i>${esc(unit)}</i></span></label>`;
-const manShort = (v) => (Math.abs(v) >= 1e8 ? `${(v / 1e8).toLocaleString("ja-JP", { maximumFractionDigits: 2 })}億円` : Math.abs(v) >= 1e4 ? `${(v / 1e4).toLocaleString("ja-JP", { maximumFractionDigits: 1 })}万円` : `${Math.round(v).toLocaleString("ja-JP")}円`);
+export const field = (id, label, v, unit) => `<label><span class="lbl">${esc(label)}${unit === "円" ? `<b data-fmt="${id}"></b>` : ""}</span><span class="unit-in"><input id="${id}" type="number" inputmode="decimal" value="${v}" step="any"><i>${esc(unit)}</i></span></label>`;
+export const manShort = (v) => (Math.abs(v) >= 1e8 ? `${(v / 1e8).toLocaleString("ja-JP", { maximumFractionDigits: 2 })}億円` : Math.abs(v) >= 1e4 ? `${(v / 1e4).toLocaleString("ja-JP", { maximumFractionDigits: 1 })}万円` : `${Math.round(v).toLocaleString("ja-JP")}円`);
 export function mountWhatIf({ before }) {
   const el = document.createElement("section"); el.id = "tab-whatif"; el.className = "tab";
   el.innerHTML = `<div class="page-head"><h1>もしもの収支</h1><p>月ごとの売上・費用・借入から、36か月の損益と資金繰りを計算します。「価格を上げたら」「客が減ったら」「人を増やしたら」などを、基準と並べて比べます。</p></div>

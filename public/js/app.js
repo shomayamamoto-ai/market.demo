@@ -48,6 +48,9 @@ import { mountWhatIf } from "./whatif.js";
 import { mountABTest } from "./abtest.js";
 import { mountInterview } from "./interview.js";
 import { mountCases } from "./cases.js";
+import { mountGvFlow } from "./gvflow.js";
+import { mountVoice } from "./voice.js";
+import { mountTiers } from "./tiers.js";
 import { mountOrgDesign } from "./orgdesign.js";
 import { mountStoreForecast } from "./storefc.js";
 import { mountOrgEvidence } from "./orgevidence.js";
@@ -179,6 +182,7 @@ async function init() {
 const NAV = [
   { key: "home", label: "はじめに", tabs: [["home", "はじめに"]] },
   { key: "consult", label: "経営コンサル", tabs: [] },
+  { key: "promo", label: "マーケティング", tabs: [] },
   { key: "3d", label: "3Dで見る", tabs: [["visual", "3Dシミュレーション"]] },
   { key: "custom", label: "自分で試す", tabs: [["custom", "オリジナルの実験"]] },
   { key: "japan", label: "仮想の日本", tabs: [["people", "人口とペルソナ"], ["market", "市場の規模感"]] },
@@ -211,6 +215,10 @@ function buildNav() {
   NAV.find((g) => g.key === "consult").tabs.push(...mountInterview({ before: $("tab-score"), getSample: () => state.sample, onAIError: pageAIFailed }).tabs);
   NAV.find((g) => g.key === "consult").tabs.push(...mountWhatIf({ before: $("tab-score") }).tabs);
   NAV.find((g) => g.key === "consult").tabs.push(...mountCases({ before: $("tab-score") }).tabs);
+  // マーケティング:商品ページの閲覧と回遊(売り場を切り替え)、口コミからターゲットと広告の一文、松竹梅の価格設計
+  NAV.find((g) => g.key === "promo").tabs.push(...mountGvFlow({ before: $("tab-score") }).tabs);
+  NAV.find((g) => g.key === "promo").tabs.push(...mountVoice({ before: $("tab-score"), getSample: () => state.sample, onAIError: pageAIFailed }).tabs);
+  NAV.find((g) => g.key === "promo").tabs.push(...mountTiers({ before: $("tab-score") }).tabs);
   NAV.find((g) => g.key === "japan").tabs.push(...mountMind({ before: $("tab-score"), getPersonas: () => state.personas }).tabs);
   NAV.find((g) => g.key === "japan").tabs.push(...mountCvs({ before: $("tab-score"), getPersonas: () => state.personas }).tabs);
   NAV.find((g) => g.key === "japan").tabs.push(...mountEducation({ before: $("tab-score") }).tabs);
