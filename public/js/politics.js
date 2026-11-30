@@ -83,11 +83,14 @@ export function burdenTable(personas) {
   }).filter((r) => r.people > 0);
 }
 // 雇われて働く人の、年収階級ごとの所得税と社会保険料の割合(国税庁の統計と同じ区切りで比べる)。
-// 統計は令和7年分なので、税は同じ令和7年分のルールで計算する(rules で変えられる)
+// 統計は令和7年分なので、税は同じ令和7年分のルールで計算する(rules で変えられる)。
+// 統計の階級は「給与」(給料・手当・賞与。年金は入らない)の額で分け、割合も給与で割る(令和7年分 報告書「用語の説明」)。
+// 年金を受け取りながら働く人も、年金を除いた給与の額で分ける
+const wageOf = (p) => p.income - Math.min(p.income, p.pension ?? 0);
 export function employeeRates(personas, rules = TAX_RULES[2025]) {
   return P0.nta.filter((r) => r.income >= 250 && r.income <= 1000).map((r) => {
-    const g = personas.filter((p) => ["regular", "nonRegular", "exec"].includes(p.status) && p.income >= r.income * 0.9 && p.income < r.income * 1.1); let inc = 0, tax = 0, soc = 0;
-    for (const p of g) { const t = takeHome(p, rules); inc += p.weight * t.income; tax += p.weight * t.tax; soc += p.weight * t.social; }
+    const g = personas.filter((p) => ["regular", "nonRegular", "exec"].includes(p.status) && wageOf(p) >= r.income * 0.9 && wageOf(p) < r.income * 1.1); let inc = 0, tax = 0, soc = 0;
+    for (const p of g) { const t = takeHome(p, rules); inc += p.weight * wageOf(p) * 10000; tax += p.weight * t.tax; soc += p.weight * t.social; }
     return { label: r.label, income: r.income, n: g.length, tax: inc ? tax / inc : 0, social: inc ? soc / inc : 0, realTax: r.tax, realSocial: r.social };
   });
 }

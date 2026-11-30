@@ -380,6 +380,17 @@ test("所得税:年ごとの控除のルールで計算できる(国税庁 タ�
   assert.equal(Math.round(takeHome({ ...p, income: 170 }, TAX_RULES[2022]).tax), 19902);
 });
 
+import { employeeRates } from "../public/js/politics.js";
+test("国税庁の統計との照合:年金を受け取りながら働く人は、年金を除いた給与の額で階級を分ける", () => {
+  // 年収300万円(給与100万円+年金200万円)の68歳は、「300万円以下」(平均253万円)の階級に入らない。給与253万円の人は入る
+  const old = { income: 300, pension: 200, age: 68, status: "nonRegular", marital: "既婚", working: true, weight: 1 };
+  const young = { income: 253, age: 30, status: "regular", marital: "未婚", working: true, weight: 1 };
+  const row = (ps) => employeeRates(ps).find((r) => r.label === "300万円以下");
+  assert.equal(row([old]).n, 0);
+  assert.equal(row([old, young]).n, 1);
+  near(row([young]).social, takeHome(young, TAX_RULES[2025]).social / 2530000, 1e-9, "割合は給与で割る");
+});
+
 import { dhondt, prSeats, simulate, fitK, electionChecks } from "../public/js/elections.js";
 import ELECTIONS from "../public/js/election-data.js";
 test("得票と議席:ドント式と、過去の選挙の再現", () => {

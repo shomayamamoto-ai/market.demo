@@ -1270,8 +1270,8 @@ function buildGuide() {
         const rows = scoreboard(state.D, state.base, [{ basis: "動画の実験値", defs: LABS }, { basis: "理論", defs: THEORY_LABS }, { basis: "実験", defs: EXPERIMENT_LABS }, { basis: "公式推計", defs: [future] }], Number($("seed").value) || 1);
         rows.push(...psychologyChecks(), ...customChecks(state.base, Number($("seed").value) || 1), ...marketingChecks(state.D, state.base, Number($("seed").value) || 1));
         // 政治と経済:手取りの計算と投票率を、家計調査と公表値に照らす
-        for (const r of employeeRates(state.base)) { const src = "国税庁 民間給与実態統計調査 令和7年分 第17表(同じ年収の給与所得者の実績)";
-          rows.push({ basis: "公的統計", model: "手取りと負担", label: `年収${r.label}:社会保険料の割合`, a: `${(r.social * 100).toFixed(1)}%`, b: `${(r.realSocial * 100).toFixed(1)}%`, diff: r.social / r.realSocial - 1, source: src });
+        for (const r of employeeRates(state.base)) { const src = "国税庁 民間給与実態統計調査 令和7年分 第17表(同じ給与の階級の給与所得者の実績)。統計と同じく、年金を除いた給与の額で階級を分け、給与に対する割合で比べる";
+          rows.push({ basis: "公的統計", model: "手取りと負担", label: `年収${r.label}:社会保険料の割合`, a: `${(r.social * 100).toFixed(1)}%`, b: `${(r.realSocial * 100).toFixed(1)}%`, diff: r.social / r.realSocial - 1, source: `${src}。モデルは健康保険を全員、協会けんぽの料率で計算している。本人の負担が低めの健康保険組合(大企業に多い)を入れていないので、給与が高い階級ほど少し高めに出ると考えられる(推測、未確認)` });
           rows.push({ basis: "公的統計", model: "手取りと負担", label: `年収${r.label}:所得税の割合`, a: `${(r.tax * 100).toFixed(2)}%`, b: `${(r.realTax * 100).toFixed(2)}%`, diff: r.tax / r.realTax - 1, points: (r.tax - r.realTax) * 100, tol: 0.6, source: `${src}。照合は統計と同じ令和7年分の基礎控除・給与所得控除で計算(手取りの画面は令和8年分)。モデルはどの階級でも少し低めに出る。理由の一部は、統計の基礎控除の1人あたり平均が法律の額より低いこと(例:年収200万円超300万円以下で81.4万円。この階級では約7%の人に基礎控除が計上されていない)。残りの理由は未確認` }); }
         for (const r of burdenByAge(state.base)) rows.push({ basis: "調査", model: "手取りと負担", label: `${r.label}:税と社会保険料の割合`, a: `${(r.model * 100).toFixed(1)}%`, b: `${(r.real * 100).toFixed(1)}%`, diff: r.model / r.real - 1, points: (r.model - r.real) * 100, tol: 2,
           source: "厚生労働省「令和5年 所得再分配調査報告書」第9表(世帯員の年齢階級別、2022年の所得)。表の金額から割り算した値。所得税は調査と同じ2022年(令和4年分)の控除で計算(保険料率は今の値)。調査は世帯単位の等価所得で、税に固定資産税などを含むため、1人ずつのこの計算とは定義が少し違う。差2ポイント以内を合格とした" });

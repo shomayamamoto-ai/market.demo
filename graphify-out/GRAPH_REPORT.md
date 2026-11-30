@@ -1,23 +1,23 @@
 # Graph Report - market.demo  (2026-11-30)
 
 ## Corpus Check
-- 118 files · ~125,949 words
+- 118 files · ~126,038 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 2)
 
 ## Summary
-- 961 nodes · 2720 edges · 56 communities (47 shown, 9 thin omitted)
+- 962 nodes · 2723 edges · 53 communities (45 shown, 8 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 44 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `0569e685`
+- Built from commit: `4aa6ed77`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - app.js
-- storefc.js
+- storemap.js
 - abtest.js
 - leisure.js
 - server.js
@@ -44,7 +44,7 @@
 - multiLine
 - ent.js
 - labormkt.js
-- buildNav
+- tiers.js
 - build_data.py
 - cvs.js
 - insurance.js
@@ -53,20 +53,17 @@
 - build_cohort.py
 - saveCase
 - workfin.js
-- persist.js
+- storefc.js
 - guide.js
 - ask.js
 - gvflow.js
 - Documentation Lookup
 - voice.js
 - marriage.js
-- report.js
-- createStage
-- council.js
+- geocode.js
+- storereport.js
 - influence.js
-- island.js
 - CLAUDE.md
-- sim
 - .claude/CLAUDE.md
 - context7.md
 
@@ -97,15 +94,15 @@
 ## Import Cycles
 - None detected.
 
-## Communities (56 total, 9 thin omitted)
+## Communities (53 total, 8 thin omitted)
 
 ### Community 0 - "app.js"
 Cohesion: 0.06
-Nodes (112): aCard(), applyYear(), attachCopy(), breakdownTable(), buildHub(), busy(), chain3d(), chainCompare() (+104 more)
+Nodes (106): aCard(), applyYear(), attachCopy(), breakdownTable(), buildHub(), busy(), chain3d(), chainCompare() (+98 more)
 
-### Community 1 - "storefc.js"
-Cohesion: 0.05
-Nodes (68): attachAddressSuggest(), cache, cities(), geocode(), GEOCODE_CREDIT, half(), KAN, kanjiNum() (+60 more)
+### Community 1 - "storemap.js"
+Cohesion: 0.14
+Nodes (27): cache, cityLabels(), cityPop(), createMap3D(), tap(), createStoreMap(), tap(), decodePolyline() (+19 more)
 
 ### Community 2 - "abtest.js"
 Cohesion: 0.16
@@ -120,40 +117,40 @@ Cohesion: 0.07
 Nodes (37): dependencies, @anthropic-ai/sdk@^1.12.0, zod@^4.6.7, description, engines, node, name, private (+29 more)
 
 ### Community 6 - "model.test.js"
-Cohesion: 0.08
-Nodes (22): climb, CLIMB_ASSUMPTIONS, CUSTOM_ASSUMPTIONS, TEMPLATES, elders, labor, maker, regime (+14 more)
+Cohesion: 0.09
+Nodes (20): economy, elders, labor, maker, regime, shrink, TYPES, erlangC() (+12 more)
 
 ### Community 7 - "clamp"
-Cohesion: 0.21
-Nodes (11): economy, ECONOMY_ASSUMPTIONS, JAPAN_PATH, ELDERS_ASSUMPTIONS, LABOR_ASSUMPTIONS, MAKER_ASSUMPTIONS, REGIME_ASSUMPTIONS, makeRng() (+3 more)
+Cohesion: 0.10
+Nodes (25): climb, CLIMB_ASSUMPTIONS, COLOR, council, COUNCIL_ASSUMPTIONS, NAME, TYPES, ECONOMY_ASSUMPTIONS (+17 more)
 
 ### Community 8 - "market.js"
-Cohesion: 0.21
-Nodes (14): AGE_BANDS, ageBandOf(), CATEGORIES, CATEGORY_KEYS, aggregateReactions(), breakdown(), PRICE, segmentProb() (+6 more)
+Cohesion: 0.14
+Nodes (21): AGE_BANDS, ageBandOf(), CATEGORIES, CATEGORY_KEYS, CATEGORY_LABEL, aggregateReactions(), breakdown(), marketSize() (+13 more)
 
 ### Community 9 - "org.js"
-Cohesion: 0.12
-Nodes (25): createOrg(), ENTRANT_AGES, MODE_KEYS, MODES, nationalSeparation(), ORG_ASSUMPTIONS, PRESETS, runOrg() (+17 more)
+Cohesion: 0.13
+Nodes (23): createOrg(), ENTRANT_AGES, MODE_KEYS, MODES, nationalSeparation(), ORG_ASSUMPTIONS, PRESETS, runOrg() (+15 more)
 
 ### Community 10 - "composite.js"
 Cohesion: 0.18
 Nodes (17): lrain(), mountComposite(), rainEffects(), turnoutEffects(), YEARS, twoWay(), corr(), fit() (+9 more)
 
 ### Community 11 - "politics.js"
-Cohesion: 0.16
-Nodes (18): buildGuide(), findScreens(), leisureChecks(), BURDEN_BY_AGE, burdenByAge(), burdenTable(), CLASSES, consumptionTaxOf() (+10 more)
+Cohesion: 0.15
+Nodes (19): buildGuide(), findScreens(), leisureChecks(), BURDEN_BY_AGE, burdenByAge(), burdenTable(), CLASSES, consumptionTaxOf() (+11 more)
 
 ### Community 12 - "mind.js"
 Cohesion: 0.14
 Nodes (19): attachMind(), band10(), centerWithin(), CH, empKey(), HH, INC, K (+11 more)
 
 ### Community 13 - "custom.js"
-Cohesion: 0.30
-Nodes (16): anchor(), ANCHORS, COLORS, customChecks(), discount(), mountCustom(), opt(), psychologyChecks() (+8 more)
+Cohesion: 0.24
+Nodes (17): anchor(), ANCHORS, COLORS, CUSTOM_ASSUMPTIONS, customChecks(), discount(), mountCustom(), opt() (+9 more)
 
 ### Community 14 - "createVisual"
-Cohesion: 0.39
-Nodes (9): describePersona(), createVisual(), buildCrowd(), finish(), frame(), pick(), say(), setCrowd() (+1 more)
+Cohesion: 0.20
+Nodes (18): describePersona(), buildProp(), createStage(), apply(), applyTerrain(), frame(), placeDecor(), setFrames() (+10 more)
 
 ### Community 15 - "elections.js"
 Cohesion: 0.29
@@ -164,8 +161,8 @@ Cohesion: 0.21
 Nodes (14): analyzeSite(), distKm(), LINEAR, median(), meshCenter(), mountNewStation(), NS_ASSUMPTIONS, quant() (+6 more)
 
 ### Community 17 - "storecalib.js"
-Cohesion: 0.22
-Nodes (16): applyCalibration(), CALIB, checkCalibration(), fitCalibration(), half(), man(), matchType(), mean() (+8 more)
+Cohesion: 0.24
+Nodes (15): CALIB, checkCalibration(), fitCalibration(), half(), man(), matchType(), mean(), median() (+7 more)
 
 ### Community 18 - "build_storebench.py"
 Cohesion: 0.18
@@ -207,9 +204,9 @@ Nodes (9): vbar(), AGE_COLS, ageIdx(), entMonthly(), headAge(), KEYS, mountEnt()
 Cohesion: 0.33
 Nodes (7): beveridge(), last(), mountLaborMarket(), pts(), SC, WALL_BINS, wallCompare()
 
-### Community 29 - "buildNav"
-Cohesion: 0.16
-Nodes (18): buildNav(), COL, DEFAULT, mountTiers(), NAMES, pct(), TIER_ASSUMPTIONS, tierCheck() (+10 more)
+### Community 29 - "tiers.js"
+Cohesion: 0.31
+Nodes (9): COL, DEFAULT, mountTiers(), NAMES, pct(), TIER_ASSUMPTIONS, tierCheck(), tierShares() (+1 more)
 
 ### Community 31 - "cvs.js"
 Cohesion: 0.48
@@ -239,21 +236,21 @@ Nodes (16): caseSummary(), man(), mountCases(), blank(), deleteCase(), exportCas
 Cohesion: 0.47
 Nodes (4): flowFrom(), mountWorkFin(), stayShare(), yrs
 
-### Community 40 - "persist.js"
-Cohesion: 0.50
-Nodes (3): persist, PERSIST_ASSUMPTIONS, TYPES
+### Community 40 - "storefc.js"
+Cohesion: 0.14
+Nodes (18): GEOCODE_CREDIT, meshIndex(), applyCalibration(), askStore(), baseSales(), cnt(), EXAMPLES, fieldEst() (+10 more)
 
 ### Community 41 - "guide.js"
-Cohesion: 0.23
-Nodes (14): createSim(), DEFAULT_PLAN, mediaAffinity(), runMany(), BASIS_NOTE, CATALOG, marketingChecks(), scoreboard() (+6 more)
+Cohesion: 0.13
+Nodes (22): createSim(), sim, DEFAULT_PLAN, DIFFUSION_ASSUMPTIONS, mediaAffinity(), runMany(), BASIS_NOTE, CATALOG (+14 more)
 
 ### Community 42 - "ask.js"
 Cohesion: 0.21
 Nodes (12): api(), ASK_LIMITS, askBrief(), askReactions(), askReport(), AUDIENCE, checkBrief(), checkReactions() (+4 more)
 
 ### Community 43 - "gvflow.js"
-Cohesion: 0.29
-Nodes (12): flowSvg(), GV_ASSUMPTIONS, gvFlow(), IN, inWindow(), mountGvFlow(), n0(), PCT (+4 more)
+Cohesion: 0.16
+Nodes (22): buildNav(), flowSvg(), GV_ASSUMPTIONS, gvFlow(), IN, inWindow(), mountGvFlow(), n0() (+14 more)
 
 ### Community 44 - "Documentation Lookup"
 Cohesion: 0.17
@@ -267,42 +264,34 @@ Nodes (11): adLine(), askVoice(), HINTS, mountVoice(), PRESETS, readReview(), re
 Cohesion: 0.27
 Nodes (6): BANDS, future, FUTURE_ASSUMPTIONS, project(), mountMarriage(), tfrOf()
 
-### Community 47 - "report.js"
-Cohesion: 0.28
-Nodes (7): CATEGORY_LABEL, DIFFUSION_ASSUMPTIONS, buildReport(), monthlyPayment(), PURPOSES, reportMetrics(), SCENARIO_LABEL
+### Community 47 - "geocode.js"
+Cohesion: 0.21
+Nodes (17): attachAddressSuggest(), cache, cities(), geocode(), half(), KAN, kanjiNum(), loadPref() (+9 more)
 
-### Community 48 - "createStage"
-Cohesion: 0.42
-Nodes (9): buildProp(), createStage(), apply(), applyTerrain(), frame(), placeDecor(), setFrames(), setTerrain() (+1 more)
-
-### Community 49 - "council.js"
-Cohesion: 0.33
-Nodes (5): COLOR, council, COUNCIL_ASSUMPTIONS, NAME, TYPES
+### Community 48 - "storereport.js"
+Cohesion: 0.39
+Nodes (6): buildReportHTML(), isPng(), monthBars(), num(), openReport(), table()
 
 ### Community 50 - "influence.js"
 Cohesion: 0.40
 Nodes (4): AD_SETTING, AGES, mid(), mountInfluence()
 
-### Community 51 - "island.js"
-Cohesion: 0.33
-Nodes (4): COLOR, island, ISLAND_ASSUMPTIONS, LABEL
-
 ## Knowledge Gaps
-- **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `esc()` connect `app.js` to `storefc.js`, `abtest.js`, `leisure.js`, `clamp`, `org.js`, `composite.js`, `politics.js`, `mind.js`, `custom.js`, `elections.js`, `newstation.js`, `storecalib.js`, `hbar`, `esc`, `multiLine`, `ent.js`, `labormkt.js`, `buildNav`, `cvs.js`, `insurance.js`, `crime.js`, `saveCase`, `workfin.js`, `gvflow.js`, `voice.js`, `marriage.js`, `createStage`, `influence.js`?**
+- **Why does `esc()` connect `app.js` to `storemap.js`, `abtest.js`, `leisure.js`, `clamp`, `org.js`, `composite.js`, `politics.js`, `mind.js`, `custom.js`, `createVisual`, `elections.js`, `newstation.js`, `storecalib.js`, `hbar`, `esc`, `multiLine`, `ent.js`, `labormkt.js`, `tiers.js`, `cvs.js`, `insurance.js`, `crime.js`, `saveCase`, `workfin.js`, `storefc.js`, `guide.js`, `gvflow.js`, `voice.js`, `marriage.js`, `geocode.js`, `storereport.js`, `influence.js`?**
   _High betweenness centrality (0.078) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `esc()` (e.g. with `gatherCrowd()` and `openVisual()`) actually correct?**
   _`esc()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Should `app.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.057399230878792194 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06177606177606178 - nodes in this community are weakly interconnected._
 - **Are the 2 inferred relationships involving `buildNav()` (e.g. with `pageAIFailed()` and `showTab()`) actually correct?**
   _`buildNav()` has 2 INFERRED edges - model-reasoned connections that need verification._
-- **Should `storefc.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.05171907140758154 - nodes in this community are weakly interconnected._
+- **Should `storemap.js` be split into smaller, more focused modules?**
+  _Cohesion score 0.135632183908046 - nodes in this community are weakly interconnected._
 - **Should `leisure.js` be split into smaller, more focused modules?**
   _Cohesion score 0.06641604010025062 - nodes in this community are weakly interconnected._
 - **Should `server.js` be split into smaller, more focused modules?**

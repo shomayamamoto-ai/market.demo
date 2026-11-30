@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "public/js/app.js": {
-    "mtime": 1795997315.6276941,
-    "seen": 1795997690.1354675,
-    "ast_hash": "2c63bc13d73f685337aa7f8ba305c608",
+    "mtime": 1796043036.8559263,
+    "seen": 1796043255.0956218,
+    "ast_hash": "0fa5551add70e324db0c2a18067bb51b",
     "semantic_hash": ""
   },
   "public/js/ask.js": {
@@ -306,9 +306,9 @@
     "semantic_hash": ""
   },
   "public/js/politics.js": {
-    "mtime": 1795957829.820714,
-    "seen": 1795996486.2947154,
-    "ast_hash": "3a39062ddd12a5a331edc3ad0d85d03f",
+    "mtime": 1796043027.8719258,
+    "seen": 1796043255.0956926,
+    "ast_hash": "5a664ed51144af603809e6bfc31c72e6",
     "semantic_hash": ""
   },
   "public/js/purchase.js": {
@@ -654,9 +654,9 @@
     "semantic_hash": ""
   },
   "test/model.test.js": {
-    "mtime": 1795997390.9356852,
-    "seen": 1795997690.1356835,
-    "ast_hash": "fef733c0773c461712b9a647d47c3d87",
+    "mtime": 1796043042.4959266,
+    "seen": 1796043255.0957646,
+    "ast_hash": "e66752b947db995ec95cc2813b62d68b",
     "semantic_hash": ""
   },
   "README.md": {
